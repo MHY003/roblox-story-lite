@@ -1,4 +1,4 @@
-# Musik + weiche Effekte (alles selbst erzeugt) + Stimme -> assets/mix.wav, -14 LUFS.  uv run -q --with numpy python ../engine/sound.py
+# Musik + weiche Effekte (alles selbst erzeugt) + Stimme -> assets/mix.wav, -11.5 LUFS.  uv run -q --with numpy python ../engine/sound.py
 import os,json,subprocess,wave,numpy as np
 SR=44100; P=json.load(open('assets/plan.json')); D=P['duration']; N=int(D*SR); Sc=P['scenes']
 rng=np.random.default_rng(3)
@@ -19,6 +19,12 @@ voice=np.zeros(N); full=os.path.exists('voice/full.wav')
 if full: put(voice,rd('voice/full.wav'),0)
 else:
   for i,s in enumerate(Sc): put(voice,rd(f'voice/{i+1:02d}.wav'),s['t0'])
+# Stimme nach vorn: Sätze gleich laut, verdichtet, mehr Präsenz
+for z in Sc:
+    a,b_=int(z['t0']*SR),min(N,int((z['t0']+z['d'])*SR)); y=voice[a:b_]; l=np.abs(y)>.02
+    if l.any(): voice[a:b_]=y*min(6,.16/np.sqrt(np.mean(y[l]**2)))
+f=lambda x,af:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',af,'-f','f32le','-ar',str(SR),'-ac','1','-'],input=x.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32)
+voice=np.resize(f(voice,'highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=3.5,acompressor=threshold=-20dB:ratio=4:attack=4:release=90:makeup=2.5'),N).astype(float)
 mus=np.zeros(N); b=60/118; bar=4*b
 low=[(45,[57,60,64]),(45,[57,60,64]),(50,[57,62,65]),(40,[56,59,64])]     # a-Moll: schleichend
 hi=[(48,[60,64,67]),(43,[59,62,67]),(45,[60,64,69]),(41,[60,65,69])]      # C-Dur: Triumph ab Szene 16
@@ -32,7 +38,7 @@ for k in range(int(D/bar)+1):
     for j in range(4):
         m=(melH if W else mel)[(k%4)*4+j]
         if m and not q: put(mus,(bell if W else pizz)(m+(0 if W else 12),.17),t0+j*b)
-env=np.convolve(np.abs(voice),np.ones(6000)/6000,'same'); mus=mus/np.abs(mus).max()*.26*(1-.5*np.clip(env/.05,0,1))
+env=np.convolve(np.abs(voice),np.ones(6000)/6000,'same'); mus=mus/np.abs(mus).max()*.24*(1-.62*np.clip(env/.05,0,1))
 mus*=np.clip(np.arange(N)/(.15*SR),0,1)*np.clip((N-np.arange(N))/(.9*SR),0,1)
 fx=np.zeros(N); pop=lambda t,f=700,v=.22:put(fx,slide(f,f*1.7,.09,v,18),t); bonk=lambda t,v=.4:put(fx,slide(300,130,.25,v,12),t)
 ding=lambda t:(put(fx,bell(88,.18),t),put(fx,bell(93,.18),t+.09))
@@ -45,6 +51,10 @@ F=dict(pop=pop,bonk=bonk,ding=ding,coins=coins,rise=rise,ticks=ticks,whee=whee,r
 for kind,s,k,*o in P['fx']:
     z=Sc[s-1]; j=k if isinstance(k,int) else next(i for i,x in enumerate(z['k']) if x.startswith(k))
     F[kind](z['w'][j]+(o[0] if o else 0))
-mix=np.tanh((voice/np.abs(voice).max()*.9+mus+fx*.55)*1.05)
+mix=np.tanh((voice/np.abs(voice).max()*.9+mus+fx*.42)*1.05)
 with wave.open('voice/mix_raw.wav','wb') as o: o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(mix,-1,1)*32767).astype(np.int16).tobytes())
-subprocess.run(['ffmpeg','-y','-v','error','-i','voice/mix_raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-ac','2','assets/mix.wav'],check=True); print('mix ok',D)
+def lufs(p,af): return float(subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-af',af+'ebur128','-f','null','-'],capture_output=True,text=True).stderr.rsplit('I:',1)[1].split()[0])
+Z=-11.5; g=Z-lufs('voice/mix_raw.wav','')   # Ziel-Lautheit; Limiter fängt Spitzen ab
+L=lambda g:f'volume={g:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=0,'
+for _ in range(3): g+=Z-lufs('voice/mix_raw.wav',L(g))
+subprocess.run(['ffmpeg','-y','-v','error','-i','voice/mix_raw.wav','-af',L(g)+'anull','-ar','48000','-ac','2','assets/mix.wav'],check=True); print('mix ok',D,'LUFS',lufs('assets/mix.wav',''))

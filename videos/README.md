@@ -66,3 +66,10 @@ Mit mehr Ausdruck: Chatterbox mit Vorlagen aus dem Datensatz Thorsten-Voice (CC0
 Jeder Satz wird per Spracherkennung geprüft; Zeilen mit „PRÜFEN“ umformulieren (z. B. scheitert „Stundenkilometer“).
 
       python ../engine/voice_chatter.py regie.json voice/take.wav   # Python 3.11: chatterbox-tts, soundfile, faster-whisper, setuptools<80
+
+Bisher beste kostenlose Lösung: Qwen3-TTS VoiceDesign (Apache-2.0), Stimme und Gefühl per Beschreibung in `rollen.json`:
+
+      MODEL=<Modellordner> python ../engine/voice_qwen.py rollen.json voice/qw.wav 5   # Python 3.12: qwen-tts, faster-whisper
+      python ../engine/voice11.py voice/qw.wav voice/qw.words.json
+
+Modell: huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (4,5 GB). `sound.py` mischt jetzt auf rund -11,5 LUFS, Stimme verdichtet.

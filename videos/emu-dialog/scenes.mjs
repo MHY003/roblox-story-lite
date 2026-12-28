@@ -20,7 +20,7 @@ const sonne=(x,y,r=110)=>P(x,y,1,g('so',`<circle r="${r}" fill="${W}" ${st(13)}/
 const major=(o)=>char({hair:'feld',top:'uniform',bart:true,...o});
 export default [
 /*1*/{ svg:bg(Y)+rays(300,1200,W)+sol({id:'bote',x:330,y:1700,s:1.35,faces:['shock','talk'],look:14,L:[-170,-240],R:[170,-240]})+E(850,1640,.8,'em',1,'','b')+floor(1640)+P(800,860,1,g('ta',tag('1 : 0',400,140)),6) },
-/*2*/{ svg:bg(W)+dots(Y)+major({id:'maj',x:310,y:1690,s:1.3,faces:['neutral','think'],look:14,L:[-120,-30],R:[120,-30]})+floor(1640)+P(822,1440,.76,g('m1',mg()))+P(822,1130,.76,g('m2',mg()))+P(800,840,1,g('fr',T(0,60,230,Y,'?').replace('<text','<text stroke="'+K+'" stroke-width="16" paint-order="stroke"'))) },
+/*2*/{ svg:bg(W)+dots(Y)+major({id:'maj',x:310,y:1690,s:1.3,faces:['shock','angry'],look:14,L:[-120,-30],R:[120,-30]})+floor(1640)+P(822,1440,.76,g('m1',mg()))+P(822,1130,.76,g('m2',mg()))+P(800,840,1,g('fr',T(0,60,230,Y,'?').replace('<text','<text stroke="'+K+'" stroke-width="16" paint-order="stroke"'))) },
 /*3*/{ svg:bg(Y)+[800,960,1130,1400].map((y,i)=>g('ln',`<path d="M${200+i*150},${y} h280" ${st(16,W)}/>`)).join('')+g('zug',[0,1,2].map(i=>E(720-i*310,1640-(i%2)*30,.72-(i%2)*.08,'em')).join(''))+`<rect x="-60" y="1640" width="1200" height="340" fill="${K}"/>`+sol({id:'bot3',x:540,y:1960,s:.95,faces:['shock','yuck'],L:[-170,-240],R:[170,-240]})+P(540,850,1,g('zi',tag('WUUUSCH!',880,150)),-5) },
 /*4*/{ svg:bg(W)+rays(540,1200,Y)+major({id:'maj4',x:400,y:1690,s:1.35,faces:['tired','wink'],L:[-120,-30],R:[190,-200]})+P(660,1420,1.15,g('fa',fahne()))+E(1000,1640,.62,'em',1)+floor(1640)+P(540,1760,1,g('en',tag('FRIEDEN!',700,130,W,K))) },
 ];
