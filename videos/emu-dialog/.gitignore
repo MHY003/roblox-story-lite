@@ -1,0 +1,7 @@
+.hyperframes/
+voice/*.mp3
+voice/*.wav
+work-*/
+.*.hf-transaction-*/
+stills/
+voice/*.pkl

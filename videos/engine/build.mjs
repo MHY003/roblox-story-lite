@@ -6,7 +6,7 @@ const V=fs.existsSync('voice/timings.json')?JSON.parse(fs.readFileSync('voice/ti
 const PAD=fs.existsSync('voice/full.wav')?0:.16; let t=0; const DATA=[];
 script.forEach((s,i)=>{const toks=s.text.split(' ');let len,w;
  if(V){len=V[i].d;w=V[i].w;} else {const syl=x=>x.length+(/\d/.test(x)?8:1);const tot=toks.reduce((a,x)=>a+syl(x),0);len=.25+tot*.062;let p=0;w=toks.map(x=>{const r=.05+p/tot*(len-.1);p+=syl(x);return r});}
- const last=i===script.length-1; const d=+(len+PAD+(last?1.5:script[i].hold||0)).toFixed(3); DATA.push({k:toks,t0:+t.toFixed(3),d,w:w.map(x=>+(x+t).toFixed(3))}); t=+(t+d).toFixed(3);});
+ const last=i===script.length-1; const d=+(len+PAD+(script[i].hold??(last?1.5:0))).toFixed(3); DATA.push({k:toks,t0:+t.toFixed(3),d,w:w.map(x=>+(x+t).toFixed(3))}); t=+(t+d).toFixed(3);});
 fs.writeFileSync('assets/plan.json',JSON.stringify({duration:t,scenes:DATA,fx:m.fx,win:m.win,tense:m.tense}));
 const size=(n)=>n<20?190:n<36?134:n<50?112:n<66?104:95;
 const slides=scenes.map((s,i)=>{const D=DATA[i],k=script[i];

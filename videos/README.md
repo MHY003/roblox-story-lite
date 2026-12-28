@@ -1,6 +1,7 @@
 # TikTok-Storyvideos (HyperFrames, 1080×1920)
 
 - `pudding-mann/` – eigenständiges erstes Video
+- `emu-dialog/` – 10-Sekunden-Dialog mit zwei kostenlosen Stimmen (Dialog erfunden)
 - `bueroklammer/`, `pepsi-jet/`, `eiffelturm/`, `emu-krieg/` – nutzen gemeinsam `engine/` (Figuren, Animation, Stimme, Sound)
 
 Bauen (im Videoordner, `hyperframes` im PATH):
@@ -60,3 +61,8 @@ Jonas `de-AT-JonasNeural` (edge-tts, kostenlos). Betonung und Pausen je Sinnabsc
       python ../engine/voice11.py voice/take.wav voice/take.words.json
 
 Microsoft liefert für andere de-DE-Männernamen (Florian, Conrad, Killian) inzwischen nur noch Christoph.
+
+Mit mehr Ausdruck: Chatterbox mit Vorlagen aus dem Datensatz Thorsten-Voice (CC0, `engine/stimmen/`), 7 % höher, 9 % schneller.
+Jeder Satz wird per Spracherkennung geprüft; Zeilen mit „PRÜFEN“ umformulieren (z. B. scheitert „Stundenkilometer“).
+
+      python ../engine/voice_chatter.py regie.json voice/take.wav   # Python 3.11: chatterbox-tts, soundfile, faster-whisper, setuptools<80
