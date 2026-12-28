@@ -14,13 +14,13 @@ Dort hing ein uraltes Klassenfoto.
 Und er war darauf.
 Vor dreißig Jahren hat man ihn beim Ausflug vergessen.
 Niemand hat nachgezählt.
-Ich gab ihm die Hand und sagte: Sechs.
+Ich gab ihm die Hand und zählte: Fünf. Sechs.
 Da lächelte er.
 Am nächsten Morgen zählte die Lehrerin durch.
 Aber auf meinem Platz saß er.
 Dann sah ich auf den Boden.
 Ich hatte keinen Schatten mehr.
-Bitte, schreib eine Sechs in die Kommentare!
+Bitte, schreib die Zahl Sechs in die Kommentare!
 Damit mich jemand mitzählt."""
 I=["Male voice, 25 years old, native German speaker, standard German without accent. Medium-low pitch around 130 Hz, warm natural chest voice, slightly husky, conversational. He tells a true scary story close to the microphone: tense, nervous, breathy, with real fear and suspenseful pauses; near the end sad and pleading. Never announcer-like, never robotic.","Erwachsener Mann, Mitte zwanzig, tiefe, warme, leicht raue männliche Stimme, deutscher Muttersprachler ohne Akzent. Erzählt natürlich und nah am Mikrofon eine wahre Gruselgeschichte: angespannt, nervös, mit echter Angst und Spannungspausen, am Ende traurig und flehend."][seed%2]
 if len(sys.argv)>2: T="\n".join(T.split("\n")[:3])
