@@ -52,3 +52,11 @@ Vorgabe: natürliche Betonung und Pausen, nicht robotisch.
       node ../engine/build.mjs && python ../engine/sound.py               # nicht make.sh
 
 - Figuren-IDs dürfen nicht `s1`, `s2` … heißen, so heißen schon die Szenen
+
+## Ersatzstimme, wenn das ElevenLabs-Guthaben leer ist
+Jonas `de-AT-JonasNeural` (edge-tts, kostenlos). Betonung und Pausen je Sinnabschnitt in einer `regie.json`:
+
+      python ../engine/voice_edge.py regie.json voice/take.wav [staerke]   # edge-tts, numpy
+      python ../engine/voice11.py voice/take.wav voice/take.words.json
+
+Microsoft liefert für andere de-DE-Männernamen (Florian, Conrad, Killian) inzwischen nur noch Christoph.
