@@ -23,3 +23,10 @@ Die 750.000 $ stammen nur aus einer Quelle, daher „soll“. Jetwert je nach Qu
 - https://en.wikipedia.org/wiki/Leonard_v._Pepsico,_Inc.
 - https://www.salon.com/2022/11/19/pepsi-wheres-my-jet-netflix-pepsi-point-scandal/
 - https://www.newsweek.com/what-happened-john-leonard-sued-pepsi-wheres-my-jet-netflix-1760569
+
+## Stimme ab dem nächsten Video
+Vorgabe: natürliche Betonung und Pausen, nicht robotisch.
+- Skript am Stück sprechen lassen, nicht Satz für Satz; kein pauschales Beschleunigen
+- ElevenLabs `eleven_v4` mit Regie-Tags (`[pause]`, `[curious]` …) und sparsamen GROSSBUCHSTABEN; liefert Wortzeiten
+- Hörproben: Fiete `kHfXYCwbOq00KgBegten`, Markus `IeQubAjK1ujbppIdhJw4` (Auswahl offen)
+- Skript etwa ein Viertel kürzer planen, damit es mit Pausen bei rund 60 s bleibt
