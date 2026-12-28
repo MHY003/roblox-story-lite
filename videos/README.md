@@ -76,3 +76,14 @@ Qwen3-TTS VoiceDesign (Apache-2.0), Stimme und Gefühl per Beschreibung in `roll
       python ../engine/voice11.py voice/qw.wav voice/qw.words.json
 
 Modell: huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (4,5 GB). `sound.py` mischt jetzt auf rund -11,5 LUFS, Stimme verdichtet.
+
+**Ganze Story-Videos** mit fester Erzählerstimme (`engine/stimmen/erzaehler.flac`, mit VoiceDesign entworfen), Muster `tanzwut/`:
+
+      MODEL=<Ordner Qwen3-TTS-12Hz-1.7B-Base> python ../engine/voice_story.py 3   # rund 4 Minuten
+      python ../engine/voice11.py voice/story.wav voice/story.words.json
+
+Nicht das ganze Skript am Stück sprechen lassen: VoiceDesign verschluckt dann Sätze und macht lange Pausen.
+
+## Fakten: Flugzeug-Esser und Tanzwut (geprüft über Websuche, Quellseiten waren hier nicht direkt abrufbar)
+- Michel Lotito: Cessna 150 in rund zwei Jahren (1978–1980), rund 9 Tonnen Metall, Messingplakette gegessen, Bananen machten Sodbrennen (guinnessworldrecords.com, Wikipedia). Dass er das Flugzeug ganz aufaß, wird vereinzelt bezweifelt (allthatsinteresting.com). „Sechs Autos“ = 9 t / 1,5 t.
+- Tanzwut 1518: 34 Mittanzende nach einer Woche, bis zu 400 im August, „zu heißes Blut“, Musikverbot, Kapelle, Ende im September. Bühne und Musiker nur aus späteren Chroniken, daher „angeblich“. Todeszahlen und rote Schuhe weggelassen, unbelegt.
