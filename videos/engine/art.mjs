@@ -35,7 +35,7 @@ const hi=(d)=>`<path d="${d}" fill="none" ${st(7,W)}/>`;
 const HB={ // Haare hinten
  long:`<path d="M-165,-40 C-200,-190 -60,-225 10,-215 C130,-215 205,-120 188,10 C190,130 200,220 165,275 C120,300 90,250 70,200 L-80,200 C-110,270 -150,290 -178,250 C-205,170 -160,60 -165,-40Z" fill="${K}" ${st()}/>`,
  pig:`<path d="M-150,-60 C-250,-110 -275,10 -235,90 C-190,70 -165,20 -140,-20Z M150,-60 C250,-110 275,10 235,90 C190,70 165,20 140,-20Z" fill="${Y}" ${st()}/><path d="M-160,-50 L-140,-20 M160,-50 L140,-20" ${st(20)}/>`,
- bun:`<circle cx="0" cy="-190" r="62" fill="${W}" ${st()}/>`, short:'', cap:'', kurz:'', messy:'', bcap:'' };
+ bun:`<circle cx="0" cy="-190" r="62" fill="${W}" ${st()}/>`, short:'', cap:'', kurz:'', messy:'', bcap:'', hut:'', feld:'' };
 const HF={
  messy:`<path d="M-152,4 C-200,-40 -170,-90 -186,-120 C-150,-120 -160,-170 -150,-196 C-110,-176 -90,-216 -60,-232 C-40,-196 0,-226 30,-236 C40,-200 90,-216 120,-214 C116,-176 170,-170 178,-150 C158,-120 196,-60 152,6 C146,-40 130,-70 108,-92 C90,-70 70,-80 50,-104 C20,-70 -10,-84 -30,-108 C-60,-70 -90,-84 -104,-92 C-130,-70 -146,-40 -152,4Z" fill="${Y}" ${st()}/><path d="M-90,-150 Q-70,-176 -40,-180 M40,-184 Q80,-180 100,-160" fill="none" ${st(6)}/>`,
  bcap:`<path d="M-154,4 C-166,-30 -160,-60 -146,-76 L146,-76 C160,-60 166,-30 154,4 C146,-20 138,-40 124,-56 L-124,-56 C-138,-40 -146,-20 -154,4Z" fill="${K}" ${st()}/><path d="M-150,-70 C-160,-170 -90,-222 0,-222 C90,-222 160,-170 150,-70Z" fill="${Y}" ${st()}/><path d="M-60,-74 C-20,-128 180,-124 250,-66 C190,-48 40,-52 -60,-74Z" fill="${Y}" ${st()}/><circle cy="-222" r="13" fill="${K}"/><path d="M-20,-214 Q-70,-160 -64,-82" fill="none" ${st(6)}/>`,
@@ -44,6 +44,8 @@ const HF={
  pig:`<path d="M-152,6 C-170,-100 -110,-180 0,-182 C110,-180 170,-100 152,6 C130,-50 100,-78 0,-92 C-100,-78 -130,-50 -152,6Z" fill="${Y}" ${st()}/><path d="M0,-180 L0,-96" ${st(6)}/>`,
  bun:`<path d="M-152,0 C-170,-110 -100,-178 0,-178 C100,-178 170,-110 152,0 C130,-60 70,-100 0,-108 C-70,-100 -130,-60 -152,0Z" fill="${W}" ${st()}/><path d="M-70,-150 Q-100,-120 -112,-84 M70,-150 Q100,-120 112,-84 M0,-170 L0,-118" fill="none" ${st(6)}/>`,
  kurz:`<path d="M-152,-10 C-170,-120 -100,-176 0,-176 C100,-176 170,-120 152,-10 C130,-70 60,-96 0,-92 C-60,-96 -130,-70 -152,-10Z" fill="${Y}" ${st()}/>`,
+ hut:`<path d="M-150,-6 C-158,-50 -150,-80 -140,-90 H140 C150,-80 158,-50 150,-6 C140,-40 130,-52 120,-62 H-120 C-130,-52 -140,-40 -150,-6Z" fill="${K}" ${st()}/><path d="M-116,-84 C-126,-200 -110,-236 -50,-226 Q0,-204 50,-226 C110,-236 126,-200 116,-84Z" fill="${K}" ${st(9,W)}/><path d="M-120,-128 Q0,-104 120,-128 L118,-84 Q0,-62 -118,-84Z" fill="${Y}" ${st(6)}/><path d="M-206,-84 Q-190,-60 0,-54 Q190,-60 206,-84 Q120,-96 0,-92 Q-120,-96 -206,-84Z" fill="${K}" ${st(8,W)}/>`,
+ feld:`<path d="M-152,-4 C-160,-50 -150,-76 -140,-84 H140 C150,-76 160,-50 152,-4 C142,-36 130,-50 118,-58 H-118 C-130,-50 -142,-36 -152,-4Z" fill="${K}" ${st()}/><path d="M-112,-84 C-120,-190 -90,-226 0,-214 C90,-226 120,-190 112,-84Z" fill="${Y}" ${st()}/><path d="M-114,-116 Q0,-96 114,-116 L114,-84 Q0,-66 -114,-84Z" fill="${K}"/><path d="M-120,-60 L-190,-190 Q-150,-190 -104,-150" fill="${Y}" ${st()}/><path d="M-150,-84 Q0,-108 200,-80 Q214,-64 190,-56 Q0,-44 -140,-58Z" fill="${Y}" ${st()}/>`,
  cap:`<path d="M-150,-50 C-160,-90 -150,-120 -130,-130 C-190,-160 -150,-232 0,-232 C150,-232 190,-160 130,-130 C150,-120 160,-90 150,-50Z" fill="${K}" ${st()}/><path d="M-146,-96 Q0,-126 146,-96 L148,-58 Q0,-90 -148,-58Z" fill="${Y}" ${st(6)}/><path d="M-120,-62 Q0,-90 120,-62 Q90,-24 0,-30 Q-90,-24 -120,-62Z" fill="${K}" ${st(6,W)}/>` };
 const TOP={
  hoodie:(b)=>`${b(globalThis.PAL.hoodie==='W'?W:Y)}<path d="M-50,-166 Q0,-112 50,-166" fill="none" ${st(16)}/><path d="M-18,-138 V-86 M18,-138 V-86" ${st(6)}/><path d="M-36,-52 H36 L46,-10 H-46Z" fill="none" ${st(7)}/>`,
@@ -57,7 +59,7 @@ const arm=(id,side,hx,hy,hold='')=>{const sx=side*56,sy=-140,dx=hx-sx,dy=hy-sy,d
  let nx=-dy/d,ny=dx/d; const pick=(nx*side*1+ny*.6)>0?1:-1; const ex=sx+dx/2+nx*h*pick,ey=sy+dy/2+ny*h*pick;
  const an=Math.atan2(hy-ey,hx-ex)*180/Math.PI;
  return `<g id="${id}-${side<0?'L':'R'}" data-o="${sx} ${sy}"><path d="M${sx},${sy} L${ex.toFixed(1)},${ey.toFixed(1)} L${hx},${hy}" fill="none" ${st(17)}/>${hold?`<g transform="translate(${hx} ${hy})">${hold}</g>`:''}<g transform="translate(${hx} ${hy}) rotate(${an.toFixed(1)})"><g fill="${W}" ${st(7)}><path d="M4,-20 L12,-38" stroke-width="22"/><path d="M4,-20 L12,-38" stroke="${W}" stroke-width="10"/><path d="M14,-10 L42,-14 M16,2 L46,4 M12,14 L38,22" stroke-width="22"/><path d="M14,-10 L42,-14 M16,2 L46,4 M12,14 L38,22" stroke="${W}" stroke-width="10"/><circle r="25"/></g><circle cx="8" r="19" fill="${W}"/></g></g>`};
-export function char({id,x,y,s=1,hair='short',top='shirt',faces=['neutral'],look=0,L=[-150,-30],R=[150,-30],glasses=false,holdL='',holdR='',legs=false,cheeks=globalThis.PAL.cheeks!==false,shades=false}){
+export function char({id,x,y,s=1,hair='short',top='shirt',faces=['neutral'],look=0,L=[-150,-30],R=[150,-30],glasses=false,holdL='',holdR='',legs=false,cheeks=globalThis.PAL.cheeks!==false,shades=false,bart=false}){
  const b=(c)=>`<path d="M-62,4 C-52,-60 -74,-120 -56,-166 Q0,-180 56,-166 C74,-120 52,-60 62,4Z" fill="${c}" ${st()}/>`;
  const g=glasses?`<g fill="none" ${st(8)}><circle cx="-52" cy="0" r="45"/><circle cx="52" cy="0" r="45"/><path d="M-8,-4 Q0,-12 8,-4 M-97,-6 L-140,-16 M97,-6 L140,-16"/></g>`:'';
  const sh=shades?`<path class="shades" d="M-104,-30 L104,-30 L98,14 Q60,44 14,10 L6,-6 L-6,-6 L-14,10 Q-60,44 -98,14Z" fill="${K}" ${st()}/>`:'';
@@ -66,7 +68,7 @@ export function char({id,x,y,s=1,hair='short',top='shirt',faces=['neutral'],look
  <g class="hb" id="${id}-hb" data-o="0 -170"><g transform="translate(0 -310)">${HB[hair]}</g></g>
  ${TOP[top](b)}
  <g id="${id}-H" data-o="0 -170" class="head"><g transform="translate(0 -310)"><circle r="152" fill="${W}" ${st()}/>
-  <g transform="translate(${look} 6)">${cheeks?`<circle cx="-98" cy="42" r="17" fill="${Y}"/><circle cx="98" cy="42" r="17" fill="${Y}"/>`:''}${faces.map((f,i)=>`<g id="${id}-f${i}" ${i?'opacity="0"':''}>${face(f)}</g>`).join('')}${g}${sh}</g>
+  <g transform="translate(${look} 6)">${cheeks?`<circle cx="-98" cy="42" r="17" fill="${Y}"/><circle cx="98" cy="42" r="17" fill="${Y}"/>`:''}${faces.map((f,i)=>`<g id="${id}-f${i}" ${i?'opacity="0"':''}>${face(f)}</g>`).join('')}${g}${sh}${bart?`<path d="M0,40 C-20,24 -56,34 -72,50 C-50,60 -20,60 0,48 C20,60 50,60 72,50 C56,34 20,24 0,40Z" fill="${K}"/>`:''}</g>
   ${HF[hair]}</g></g>
  ${arm(id,-1,...L,holdL)}${arm(id,1,...R,holdR)}</g></g>`}
 export const box=(w=200,h=130)=>`<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="${Y}" ${st()}/><path d="M${-w/2},${-h*.72} L${w/2},${-h*.72}" ${st(6)}/><rect x="-22" y="${-h}" width="44" height="${h*.42}" fill="${W}" ${st(6)}/>`;

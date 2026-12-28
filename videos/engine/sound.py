@@ -1,5 +1,5 @@
 # Musik + weiche Effekte (alles selbst erzeugt) + Stimme -> assets/mix.wav, -14 LUFS.  uv run -q --with numpy python ../engine/sound.py
-import json,subprocess,wave,numpy as np
+import os,json,subprocess,wave,numpy as np
 SR=44100; P=json.load(open('assets/plan.json')); D=P['duration']; N=int(D*SR); Sc=P['scenes']
 rng=np.random.default_rng(3)
 def rd(p):
@@ -15,8 +15,10 @@ def pizz(m,v,d=.4): t=T(d); f=hz(m); return v*sum(np.sin(2*np.pi*f*k*t)/k**1.5*n
 def bass(m,v,d=.45): t=T(d); f=hz(m); return v*(np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t)*np.exp(-t*8))*np.exp(-t*5)
 def bell(m,v,d=.7): t=T(d); f=hz(m); return v*(np.sin(2*np.pi*f*t)+.4*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*6))*np.exp(-t*5)
 def slide(a,b,d,v,k=8): t=T(d); f=a+(b-a)*t/d; return v*np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*k)
-voice=np.zeros(N)
-for i,s in enumerate(Sc): put(voice,rd(f'voice/{i+1:02d}.wav'),s['t0'])
+voice=np.zeros(N); full=os.path.exists('voice/full.wav')
+if full: put(voice,rd('voice/full.wav'),0)
+else:
+  for i,s in enumerate(Sc): put(voice,rd(f'voice/{i+1:02d}.wav'),s['t0'])
 mus=np.zeros(N); b=60/118; bar=4*b
 low=[(45,[57,60,64]),(45,[57,60,64]),(50,[57,62,65]),(40,[56,59,64])]     # a-Moll: schleichend
 hi=[(48,[60,64,67]),(43,[59,62,67]),(45,[60,64,69]),(41,[60,65,69])]      # C-Dur: Triumph ab Szene 16

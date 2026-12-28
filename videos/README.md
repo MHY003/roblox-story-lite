@@ -1,7 +1,7 @@
 # TikTok-Storyvideos (HyperFrames, 1080×1920)
 
 - `pudding-mann/` – eigenständiges erstes Video
-- `bueroklammer/`, `pepsi-jet/` – nutzen gemeinsam `engine/` (Figuren, Animation, Stimme, Sound)
+- `bueroklammer/`, `pepsi-jet/`, `eiffelturm/`, `emu-krieg/` – nutzen gemeinsam `engine/` (Figuren, Animation, Stimme, Sound)
 
 Bauen (im Videoordner, `hyperframes` im PATH):
 
@@ -24,9 +24,31 @@ Die 750.000 $ stammen nur aus einer Quelle, daher „soll“. Jetwert je nach Qu
 - https://www.salon.com/2022/11/19/pepsi-wheres-my-jet-netflix-pepsi-point-scandal/
 - https://www.newsweek.com/what-happened-john-leonard-sued-pepsi-wheres-my-jet-netflix-1760569
 
-## Stimme ab dem nächsten Video
+## Fakten: Der Mann, der den Eiffelturm verkaufte
+Betrug 1925, Käufer André Poisson, gefälschtes Regierungspapier, Schmiergeld, Flucht nach Österreich, zweiter
+Versuch flog auf, später Alcatraz. Genehmigung des Turms ursprünglich 20 Jahre. Die offizielle Turm-Seite
+nennt die Geschichte wahr; Einzelheiten beruhen aber auf Erzählungen und sind wohl ausgeschmückt.
+- https://www.toureiffel.paris/en/news/history-and-culture/who-sold-eiffel-tower
+- https://www.smithsonianmag.com/history/the-smoothest-con-man-that-ever-lived-29861908/
+- https://en.wikipedia.org/wiki/Victor_Lustig
+
+## Fakten: Der Krieg gegen die Emus
+Major Meredith, zwei Lewis-Gewehre, 10.000 Schuss, rund 20.000 Emus; nach einer Woche 2.500 Schuss verbraucht
+bei 50 bis 200 toten Emus; Rückzug 10.12.1932. „Überall“ beim Spitznamen des Ministers ist zugespitzt.
+Nicht im Video: Meredith meldete am Ende 986 tote Emus (umstritten).
+- https://en.wikipedia.org/wiki/Emu_War
+- https://www.nationalgeographic.com/history/article/australian-emu-war-history
+- https://www.scientificamerican.com/blog/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/
+
+## Stimme (ab Eiffelturm)
 Vorgabe: natürliche Betonung und Pausen, nicht robotisch.
-- Skript am Stück sprechen lassen, nicht Satz für Satz; kein pauschales Beschleunigen
-- ElevenLabs `eleven_v4` mit Regie-Tags (`[pause]`, `[curious]` …) und sparsamen GROSSBUCHSTABEN; liefert Wortzeiten
-- Hörproben: Fiete `kHfXYCwbOq00KgBegten`, Markus `IeQubAjK1ujbppIdhJw4` (Auswahl offen)
-- Skript etwa ein Viertel kürzer planen, damit es mit Pausen bei rund 60 s bleibt
+- Skript am Stück sprechen lassen, nicht Satz für Satz; höchstens 5 % schneller
+- ElevenLabs `eleven_v4`, Stimme Fiete `kHfXYCwbOq00KgBegten`, Regie-Tags (`[pause]`, `[curious]` …), wenige GROSSBUCHSTABEN
+- Aufnahme als `voice/take.mp3` ablegen, dann im Videoordner:
+
+      python ../engine/voice.py && mv voice/timings.json voice/ref.json   # nur Referenz für die Wortzeiten (edge-tts)
+      python ../engine/align.py voice/take.mp3 [tempo]                    # numpy, numba
+      python ../engine/voice11.py voice/full_src.wav voice/words.json
+      node ../engine/build.mjs && python ../engine/sound.py               # nicht make.sh
+
+- Figuren-IDs dürfen nicht `s1`, `s2` … heißen, so heißen schon die Szenen

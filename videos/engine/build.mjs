@@ -3,7 +3,7 @@ import fs from 'fs'; const here=process.cwd(); const m=await import(here+'/scrip
 const {K,W,Y}=m.PAL; const scenes=(await import(here+'/scenes.mjs')).default; const E=new URL('.',import.meta.url).pathname; fs.cpSync(E+'assets','assets',{recursive:true});
 if(scenes.length!==script.length) throw Error(`${scenes.length} Szenen, ${script.length} Sätze`);
 const V=fs.existsSync('voice/timings.json')?JSON.parse(fs.readFileSync('voice/timings.json')):null;
-const PAD=.16; let t=0; const DATA=[];
+const PAD=fs.existsSync('voice/full.wav')?0:.16; let t=0; const DATA=[];
 script.forEach((s,i)=>{const toks=s.text.split(' ');let len,w;
  if(V){len=V[i].d;w=V[i].w;} else {const syl=x=>x.length+(/\d/.test(x)?8:1);const tot=toks.reduce((a,x)=>a+syl(x),0);len=.25+tot*.062;let p=0;w=toks.map(x=>{const r=.05+p/tot*(len-.1);p+=syl(x);return r});}
  const last=i===script.length-1; const d=+(len+PAD+(last?1.5:script[i].hold||0)).toFixed(3); DATA.push({k:toks,t0:+t.toFixed(3),d,w:w.map(x=>+(x+t).toFixed(3))}); t=+(t+d).toFixed(3);});
