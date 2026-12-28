@@ -1,0 +1,27 @@
+import asyncio, json, re, subprocess, edge_tts, os
+import edge_tts.communicate as _c
+if os.environ.get('SSL_CERT_FILE') and hasattr(_c,'_SSL_CTX'): _c._SSL_CTX.load_verify_locations(os.environ['SSL_CERT_FILE'])
+VOICE=os.environ.get('VOICE','de-DE-FlorianMultilingualNeural'); RATE=os.environ.get('RATE','+18%')
+js=subprocess.run(['node','-e','import("./script.mjs").then(m=>console.log(JSON.stringify(m.default)))'],capture_output=True,text=True,check=True).stdout
+S=json.loads(js); n=lambda x:re.sub(r'[^0-9a-zäöüß]','',x.lower())
+Z={'12.000':'zwölftausend','1999':'Neunzehnhundertneunundneunzig','10':'zehn','500':'fünfhundert','25':'fünfundzwanzig','2,50':'zweieinhalb','1.000':'tausend','60':'sechzig','2000.“':'zweitausend.“','3.140':'dreitausendeinhundertvierzig','1':'eine','2016':'Zweitausendsechzehn','43':'dreiundvierzig'}
+async def one(i,s):
+    toks=[Z.get(t,t) for t in s['text'].split(' ')]
+    c=edge_tts.Communicate(' '.join(toks),VOICE,rate=RATE,boundary='WordBoundary',proxy=os.environ.get('HTTPS_PROXY') or None); W=[]; raw=f'voice/{i:02d}.mp3'
+    with open(raw,'wb') as f:
+        async for ch in c.stream():
+            if ch['type']=='audio': f.write(ch['data'])
+            elif ch['type']=='WordBoundary': W.append((ch['text'],ch['offset']/1e7,(ch['offset']+ch['duration'])/1e7))
+    lead=max(0,W[0][1]-.04); end=W[-1][2]+.08
+    # Buchstaben-Position -> Zeit
+    chars=[]; 
+    for w,a,b in W:
+        k=n(w); chars+= [a+(b-a)*j/len(k) for j in range(len(k))]
+    p=0; out=[]
+    for t in toks: out.append(round(chars[min(p,len(chars)-1)]-lead,3)); p+=len(n(t))
+    ok=p==len(chars)
+    subprocess.run(['ffmpeg','-y','-v','error','-i',raw,'-ss',str(lead),'-t',str(end-lead),'-ar','44100','-ac','1',f'voice/{i:02d}.wav'],check=True)
+    print(i,'ok' if ok else 'ZEITEN PRÜFEN',round(end-lead,2),[w for w,_,_ in W] if not ok else '')
+    return {'d':round(end-lead,3),'w':out}
+async def main(): json.dump(await asyncio.gather(*[one(i+1,s) for i,s in enumerate(S)]),open('voice/timings.json','w'))
+asyncio.run(main())

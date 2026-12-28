@@ -1,0 +1,23 @@
+// Ein Satz = eine Szene. key = farbiges Wort. Zahlen spricht voice.py ausgeschrieben.
+export default [
+ { text: 'Dieser Mann kauft 12.000 Becher Pudding.', key: ['12.000'] },
+ { text: 'Aber nicht, weil er Pudding liebt.', key: ['liebt.'] },
+ { text: '1999 steht David Phillips im Supermarkt und liest das Kleingedruckte.', key: ['Kleingedruckte.'] },
+ { text: 'Für 10 Strichcodes schenkt ihm eine Marke 500 Flugmeilen.', key: ['500','Flugmeilen.'] },
+ { text: 'Und im Mai gibt’s sogar das Doppelte!', key: ['Doppelte!'] },
+ { text: 'Dann findet er den billigsten Artikel: Schokopudding für 25 Cent.', key: ['25','Cent.'] },
+ { text: 'David ist Ingenieur, also rechnet er: 2,50 Dollar sind 1.000 Meilen.', key: ['1.000','Meilen.'] },
+ { text: 'Er fährt 10 Läden ab und kauft die Regale leer.', key: ['leer.'] },
+ { text: 'Dann bestellt er noch 60 Kisten nach.', key: ['60','Kisten'] },
+ { text: 'Wenn jemand fragt, sagt er: „Vorrat fürs Jahr 2000.“', key: ['2000.“'] },
+ { text: 'Doch dann das Problem: 12.000 Etiketten, und die Frist läuft ab.', key: ['Frist'] },
+ { text: 'Seine Familie knibbelt und knibbelt, aber es reicht nicht.', key: ['reicht','nicht.'] },
+ { text: 'Also fragt er die Heilsarmee: „Ihr löst die Etiketten, ihr kriegt den Pudding.“', key: ['Heilsarmee:'] },
+ { text: 'Und die Spende setzt er auch noch von der Steuer ab!', key: ['Steuer'] },
+ { text: 'Der ganze Spaß kostet ihn 3.140 Dollar.', key: ['3.140','Dollar.'] },
+ { text: 'Und dann kommen über 1 Million Flugmeilen.', key: ['1','Million'] },
+ { text: '2016 hat er schon 43 Länder bereist.', key: ['43','Länder'] },
+ { text: 'Sogar ein Hollywoodfilm greift seine Geschichte auf.', key: ['Hollywoodfilm'] },
+ { text: 'Und du?', key: ['du?'] },
+ { text: 'Du wirfst den Becher einfach weg.', key: ['weg.'] },
+];
