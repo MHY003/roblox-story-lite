@@ -55,7 +55,9 @@ Vorgabe: natürliche Betonung und Pausen, nicht robotisch.
 - Figuren-IDs dürfen nicht `s1`, `s2` … heißen, so heißen schon die Szenen
 
 ## Ersatzstimme, wenn das ElevenLabs-Guthaben leer ist
-Jonas `de-AT-JonasNeural` (edge-tts, kostenlos). Betonung und Pausen je Sinnabschnitt in einer `regie.json`:
+**Festgelegt: Qwen3-TTS VoiceDesign** (siehe unten, Muster: `emu-dialog/rollen.json`). Jonas und Chatterbox wurden als zu leblos verworfen.
+
+Verworfen: Jonas `de-AT-JonasNeural` (edge-tts, kostenlos). Betonung und Pausen je Sinnabschnitt in einer `regie.json`:
 
       python ../engine/voice_edge.py regie.json voice/take.wav [staerke]   # edge-tts, numpy
       python ../engine/voice11.py voice/take.wav voice/take.words.json
@@ -67,7 +69,8 @@ Jeder Satz wird per Spracherkennung geprüft; Zeilen mit „PRÜFEN“ umformuli
 
       python ../engine/voice_chatter.py regie.json voice/take.wav   # Python 3.11: chatterbox-tts, soundfile, faster-whisper, setuptools<80
 
-Bisher beste kostenlose Lösung: Qwen3-TTS VoiceDesign (Apache-2.0), Stimme und Gefühl per Beschreibung in `rollen.json`:
+### Qwen3-TTS (gewählt)
+Qwen3-TTS VoiceDesign (Apache-2.0), Stimme und Gefühl per Beschreibung in `rollen.json`:
 
       MODEL=<Modellordner> python ../engine/voice_qwen.py rollen.json voice/qw.wav 5   # Python 3.12: qwen-tts, faster-whisper
       python ../engine/voice11.py voice/qw.wav voice/qw.words.json
