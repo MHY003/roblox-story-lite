@@ -1,5 +1,5 @@
 # Narrator with Qwen3-TTS on the CPU (about 5-10 min). Needs: uv pip install qwen-tts soundfile
-# and the model Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (huggingface.co) in ./m. Run: python erzaehler_qwen.py 2
+# and the model Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (huggingface.co) in ./m. Run: python erzaehler_qwen.py 6
 # Even seeds use the English voice description (about 130 Hz, matches the earlier narrator). Add "x" for a short test.
 import sys,torch,time,soundfile as sf
 from qwen_tts import Qwen3TTSModel
