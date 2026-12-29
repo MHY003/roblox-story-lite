@@ -87,3 +87,8 @@ Nicht das ganze Skript am Stück sprechen lassen: VoiceDesign verschluckt dann S
 ## Fakten: Flugzeug-Esser und Tanzwut (geprüft über Websuche, Quellseiten waren hier nicht direkt abrufbar)
 - Michel Lotito: Cessna 150 in rund zwei Jahren (1978–1980), rund 9 Tonnen Metall, Messingplakette gegessen, Bananen machten Sodbrennen (guinnessworldrecords.com, Wikipedia). Dass er das Flugzeug ganz aufaß, wird vereinzelt bezweifelt (allthatsinteresting.com). „Sechs Autos“ = 9 t / 1,5 t.
 - Tanzwut 1518: 34 Mittanzende nach einer Woche, bis zu 400 im August, „zu heißes Blut“, Musikverbot, Kapelle, Ende im September. Bühne und Musiker nur aus späteren Chroniken, daher „angeblich“. Todeszahlen und rote Schuhe weggelassen, unbelegt.
+
+## Fakten: Huhn ohne Kopf und toter Papst (nur über Websuche geprüft)
+- Mike, Fruita (Colorado), 10.9.1945 bis März 1947, 18 Monate, Pipette, 25 Cent, bis 4.500 $ im Monat, jährliches Fest: belegt. Erstickungstod im Motel: offizielle Version, umstritten. Körner picken und Nachahmer: in der Suche nicht bestätigt.
+- Leichensynode 897: ausgegraben, Gewand, Thron, Diakon, Urteil ungültig, Tiber, Stephan in Haft erwürgt, Verbot 898: belegt. Anbrüllen: nur Überlieferung. Erdbeben: laut manchen Quellen schon während des Prozesses.
+- `voice/wahl.json` ({"Abschnitt":Fassung}) überstimmt die automatische Auswahl von `voice_story.py`.

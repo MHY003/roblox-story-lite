@@ -30,6 +30,15 @@ if todo:
         print('Stapel',i,round(time.time()-t),'s',flush=True)
     del m
 asr=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
+class Wort:
+    def __init__(s,w,a,b): s.word,s.start,s.end=w,a,b
+def hoer(y):  # Wortteile ohne Leerzeichen davor (z. B. "19"+"47") gehören zum vorigen Wort
+    o=[]
+    for s in asr.transcribe(y,language='de',word_timestamps=True)[0]:
+        for v in s.words:
+            if o and not v.word.startswith(' '): o[-1].word+=v.word; o[-1].end=v.end
+            else: o.append(Wort(v.word,v.start,v.end))
+    return o
 def kurz(w,sr,mx=.42):  # zu lange Pausen kürzen, Ränder abschneiden
     f=int(.01*sr); e=np.array([np.abs(w[i:i+f]).max() for i in range(0,len(w)-f,f)])>.012; ix=np.where(e)[0]; e=e[ix[0]:ix[-1]+5]; w=w[ix[0]*f:]; o=[];r=0
     for i,v in enumerate(e):
@@ -40,17 +49,27 @@ T=.0;P=[];W=[]
 for g,ss in enumerate(G):
     B=[]
     for k in range(K):
-        w,sr=sf.read(key(g,k)+'.wav'); w=kurz(w,sr); y=librosa.resample(w,orig_sr=sr,target_sr=16000).astype(np.float32)
-        ws=[v for s in asr.transcribe(y,language='de',word_timestamps=True)[0] for v in s.words]; q=difflib.SequenceMatcher(None,n(' '.join(ss)),n(''.join(v.word for v in ws))).ratio()
+        w,sr=sf.read(key(g,k)+'.wav')
+        if np.abs(w).max()<.05 or len(w)<sr: B.append((False,-1.,k,w,[],0)); print(g,k,'stumm, übersprungen'); continue
+        w=kurz(w,sr); y=librosa.resample(w,orig_sr=sr,target_sr=16000).astype(np.float32)
+        ws=hoer(y); q=difflib.SequenceMatcher(None,n(' '.join(ss)),n(''.join(v.word for v in ws))).ratio()
         f,v,_=librosa.pyin(y,fmin=65,fmax=500,sr=16000); h=12*np.log2(f[v]); a=float(np.percentile(h,92)-np.percentile(h,8)); B.append((q>.98,q if q<=.98 else a,k,w,ws,round(float(np.median(f[v])))))
         print(g,k,'Text',round(q,3),'Umfang',round(a,1),'Ton',B[-1][5],'Hz',round(len(w)/sr,1),'s',''if q>.98 else '| PRÜFEN: '+''.join(v.word for v in ws),flush=True)
     wahl=json.load(open('voice/wahl.json')).get(str(g)) if os.path.exists('voice/wahl.json') else None
     ok,_,k,w,ws,_=B[wahl] if wahl is not None else max(B,key=lambda b:b[:2]); print('  gewählt',g,k,flush=True)
-    ch=[v.start+(v.end-v.start)*i/len(n(v.word)) for v in ws if n(v.word) for i in range(len(n(v.word)))]; full=n(' '.join(ss)); hr=n(''.join(v.word for v in ws)); mp={}
+    ch=[v.start+(v.end-v.start)*i/len(n(v.word)) for v in ws if n(v.word) for i in range(len(n(v.word)))]; full=n(' '.join(ss)); hr=''.join(n(v.word) for v in ws); mp={}
     for a,b,l in difflib.SequenceMatcher(None,full,hr,autojunk=False).get_matching_blocks():
         for i in range(l): mp[a+i]=ch[b+i]
     pos=0;ts=[]
     for t in ' '.join(ss).split(' '): ts.append(next((mp[i] for i in range(pos,len(full)) if i in mp),len(w)/sr-.1)); pos+=len(n(t))
+    f=int(.01*sr); e=np.array([np.abs(w[i:i+f]).max() for i in range(0,len(w)-f,f)])<.02; st=[];b=None
+    for i,v in enumerate(list(e)+[False]):  # Pausen ab 0,1 s
+        if v and b is None: b=i
+        if not v and b is not None: st+=[(b/100,i/100)] if i-b>=10 else []; b=None
+    for i in range(1,len(ts)):  # Wortanfang hinter die Pause setzen
+        nx=ts[i+1] if i+1<len(ts) else len(w)/sr
+        for a,b in st:
+            if ts[i]-.05<=a<=ts[i]+.2 and b<nx-.03 or a<=ts[i]<b<nx-.03: ts[i]=b-.02
     L=len(w)/sr; w=w*(.12/np.sqrt(np.mean(w[np.abs(w)>.02]**2))); w[-300:]*=np.linspace(1,0,300)
     W+=[{'text':t,'start':T+a,'end':T+max(a+.05,min(b-.03,a+.09*len(t)+.12))} for t,a,b in zip(' '.join(ss).split(' '),ts,ts[1:]+[L])]
     p=.34; P+=[w,np.zeros(int(p*sr))]; T+=L+int(p*sr)/sr
