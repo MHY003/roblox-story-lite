@@ -15,6 +15,9 @@ const arm=(id,s,r,t,d=.25,n=0)=>{const e=document.getElementById(`${id}-${s}`);t
 const pop=(e,t,o={})=>tl.fromTo(e,{scale:0,svgOrigin:o.o||'0 0'},{scale:1,svgOrigin:o.o||'0 0',duration:o.duration||.32,ease:'back.out(2.2)'},t);
 const count=(el,a,b,t,d,f,ez='power2.out')=>{const o={v:a};tl.to(o,{v:b,duration:d,ease:ez,onUpdate:()=>{el.textContent=f(Math.round(o.v))}},t)};
 const de=(n)=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const folgeKlick=(i,t)=>{const O={svgOrigin:'0 0'},b=q(i,'.fbtn'),f=q(i,'.fing');tl.from(f,{x:420,y:700,duration:.35,ease:'power2.out'},t-.5);
+ tl.to(f,{scale:.82,...O,duration:.09,yoyo:true,repeat:1},t-.05);tl.to(b,{scale:.86,...O,duration:.09},t-.02);tl.to(b,{scale:1.08,...O,duration:.25,ease:'back.out(3)'},t+.09);
+ tl.set(q(i,'.fa'),{opacity:0},t+.08);tl.set(q(i,'.fb'),{opacity:1},t+.08);tl.to(f,{x:500,y:1000,duration:.4,ease:'power2.in'},t+.35)};
 const hop=(id,t,h=40)=>tl.to('#'+id,{y:-h,duration:.14,yoyo:true,repeat:1,ease:'power2.out'},t);
 // Standard-Drehpunkt: Nullpunkt der jeweiligen P-Gruppe
 gsap.set(gsap.utils.toArray('.cam g[class]:not([data-o]):not(.char):not(.eyes)'),{svgOrigin:'0 0'});

@@ -47,7 +47,10 @@ def rise(t): [put(fx,bell(m,.15),t+k*.09) for k,m in enumerate((72,76,79,84,88))
 def ticks(t,n=10): [put(fx,bell(96 if k%2 else 91,.05,.1),t+k*.2) for k in range(n)]
 def whee(t): put(fx,slide(260,760,.7,.16,2.5),t)
 def rumble(t): put(fx,slide(70,95,1.4,.3,1.2),t)
-F=dict(pop=pop,bonk=bonk,ding=ding,coins=coins,rise=rise,ticks=ticks,whee=whee,rumble=rumble)
+def bumm(t):  # Explosion: tiefer Schlag + dumpfes Rauschen
+    n=np.convolve(rng.standard_normal(int(1.8*SR)),np.ones(60)/60,'same'); x=T(1.8)
+    put(fx,1.6*n*np.exp(-x*2.6)*3+slide(110,34,1.8,.9,2.6)[:len(x)],t)
+F=dict(pop=pop,bonk=bonk,ding=ding,coins=coins,rise=rise,ticks=ticks,whee=whee,rumble=rumble,bumm=bumm)
 for kind,s,k,*o in P['fx']:
     z=Sc[s-1]; j=k if isinstance(k,int) else next(i for i,x in enumerate(z['k']) if x.startswith(k))
     F[kind](z['w'][j]+(o[0] if o else 0))
