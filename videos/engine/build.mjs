@@ -14,6 +14,7 @@ const slides=scenes.map((s,i)=>{const D=DATA[i],k=script[i];
  const edge=i%2?'0,0 1080,0 1080,625 0,670':'0,0 1080,0 1080,670 0,625';
  return `<section id="s${i+1}" class="clip scene" data-start="${D.t0}" data-duration="${D.d}" data-track-index="0"><svg viewBox="0 0 1080 1920" width="1080" height="1920"><g class="cam">${s.svg}</g>${s.dark?'':`<polygon points="${edge}" fill="${K}"/>`}</svg><h1 style="font-size:${(k.size||size(k.text.length))}px">${words}</h1></section>`}).join('\n');
 const audio=`<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="${t}" data-track-index="1" data-volume="1"></audio>`; // immer einbinden, sonst wird ein neues Video stumm
+{const all=slides.match(/ id="([^"]+)"/g),dop=all.filter((x,i)=>all.indexOf(x)!==i);if(dop.length) throw Error('Doppelte Namen: '+dop);}
 fs.writeFileSync('index.html',`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920"><title>${m.title}</title>
 <script src="assets/gsap.min.js"></script><style>
 @font-face{font-family:"Lilita One";src:url("assets/LilitaOne-Regular.ttf") format("truetype");font-weight:400}

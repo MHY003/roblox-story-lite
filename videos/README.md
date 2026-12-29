@@ -92,3 +92,10 @@ Nicht das ganze Skript am Stück sprechen lassen: VoiceDesign verschluckt dann S
 - Mike, Fruita (Colorado), 10.9.1945 bis März 1947, 18 Monate, Pipette, 25 Cent, bis 4.500 $ im Monat, jährliches Fest: belegt. Erstickungstod im Motel: offizielle Version, umstritten. Körner picken und Nachahmer: in der Suche nicht bestätigt.
 - Leichensynode 897: ausgegraben, Gewand, Thron, Diakon, Urteil ungültig, Tiber, Stephan in Haft erwürgt, Verbot 898: belegt. Anbrüllen: nur Überlieferung. Erdbeben: laut manchen Quellen schon während des Prozesses.
 - `voice/wahl.json` ({"Abschnitt":Fassung}) überstimmt die automatische Auswahl von `voice_story.py`.
+
+## Aufforderung zum Folgen
+`folgen(x,y,s)` in scenes.mjs zeichnet den Knopf, `folgeKlick(i,zeit)` in anim-scenes.js lässt ihn auf GEFOLGT springen. Zweimal je Video: direkt vor dem Höhepunkt und im letzten Satz. `bumm` ist der Explosionston.
+
+## Fakten: explodierender Wal und Soldat Bär (nur über Websuche geprüft)
+- Wal, Florence (Oregon), 12.11.1970: acht Tonnen, halbe Tonne Dynamit (20 Kisten), Auto rund 400 m entfernt zerstört, Großteil blieb liegen, Park seit 2020: belegt. 20 Stangen als Rat: „soll“. Auto: je nach Quelle vom Warner selbst oder seinem Vater, deshalb „Familie“.
+- Wojtek: Kauf 1942 im Iran, Bier, Ringen, Schiff nach Italien, Wappen, Zoo Edinburgh: belegt. Offizielle Aufnahme, Beförderung: mehrere Quellen, teils Legende. Munition tragen: umstritten („soll“). Besuche im Zoo: „sollen“. Zigaretten absichtlich weggelassen.
