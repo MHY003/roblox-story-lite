@@ -26,6 +26,8 @@ Stimmen (`voices`): für saubere Aussprache nur `de-*` nehmen. Wirklich verschie
 - `who: "erzaehler"` spricht aus dem Off. Umgebung ohne Figuren: `shot` `sky`, `swing`, `house` (Park).
 - **Mitmachen**: Karte `choice` (`a`, `b`, `onA`, `onB`, `win`) und `timer: 3` auf `choice` oder `drawing`; dazu eine `gap` von rund 3,3 s. Am Ende eine echte Zwickmühle ohne richtige Antwort.
 - `deadline` mit `text` zeigt einen festen Text statt des Countdowns.
+- **Folgen**: Karte `follow` (`on`: "folge"), höflich formuliert, einmal pro Video. `"look": "cam"`: Figur schaut den Zuschauer an.
+- Gericht (`stories/leo-gericht`): Szenen strasse_tag gehweg gehweg2 gericht · Figuren dame richterin anwalt · Posen reach teddy letter, `sit: "<Figur>"` (sitzt gestürzt am Boden) · Karten key note follow · `shot` `stuhl`
 - Szenen: strasse wohnung flughafen park park2 · Figur: nadine · Karten: ticket drawing choice
 
 Prüfen: `node toon/render.mjs <story> sheet` (ein Bild je Zeile) oder `... stills 3.5,7.2`.
