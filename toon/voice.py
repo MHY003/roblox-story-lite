@@ -10,9 +10,16 @@ SR, FPS = 44100, 30
 D = pathlib.Path(sys.argv[1]); OUT = D / 'out'; C = OUT / 'voice'; C.mkdir(parents=True, exist_ok=True)
 S = json.load(open(D / 'toon.json')); L = S['lines']
 
+# Aufeinanderfolgende Zeilen einer Figur werden zusammen gesprochen: natürliche Satzmelodie statt Einzelsätze
+G = []
+for i, l in enumerate(L):
+    if G and L[i - 1]['who'] == l['who'] and 'scene' not in l: G[-1]['say'] += ' ' + l['say']; G[-1]['parts'].append(l)
+    else: G.append({'who': l['who'], 'say': l['say'], 'parts': [l]})
+SPK = S.get('speak', {})  # Aussprachehilfe: Untertitel zeigt das Original
+spoken = lambda z: re.sub(r'[\wäöüÄÖÜß]+', lambda m: SPK.get(m[0], m[0]), z)
 def key(l):
     v = S['voices'][l['who']]
-    return hashlib.sha1(json.dumps([l['say'], v['voice'], v.get('rate'), v.get('pitch')]).encode()).hexdigest()[:12]
+    return hashlib.sha1(json.dumps([spoken(l['say']), v['voice'], v.get('rate'), v.get('pitch')]).encode()).hexdigest()[:12]
 async def speak(l, sem):
     k = key(l); mp3, js = C / f'{k}.mp3', C / f'{k}.json'
     if js.exists() and mp3.stat().st_size: return
@@ -21,7 +28,7 @@ async def speak(l, sem):
         for n in range(4):
             try:
                 words, audio = [], b''
-                async for ch in edge_tts.Communicate(l['say'], v['voice'], rate=v.get('rate', '+0%'), pitch=v.get('pitch', '+0Hz'), boundary='WordBoundary').stream():
+                async for ch in edge_tts.Communicate(spoken(l['say']), v['voice'], rate=v.get('rate', '+0%'), pitch=v.get('pitch', '+0Hz'), boundary='WordBoundary').stream():
                     if ch['type'] == 'audio': audio += ch['data']
                     elif ch['type'] == 'WordBoundary': words.append([ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7])
                 mp3.write_bytes(audio); js.write_text(json.dumps(words)); return
@@ -29,7 +36,7 @@ async def speak(l, sem):
                 if n == 3: raise
                 await asyncio.sleep(2 ** n)
 async def all_():
-    sem = asyncio.Semaphore(6); await asyncio.gather(*(speak(l, sem) for l in L))
+    sem = asyncio.Semaphore(6); await asyncio.gather(*(speak(l, sem) for l in G))
 asyncio.run(all_())
 
 def pcm(p, af):
@@ -37,15 +44,24 @@ def pcm(p, af):
     return np.frombuffer(r, np.int16).astype(np.float32) / 32768
 norm = lambda s: re.sub(r'[^\wäöüß.]', '', s.lower()).strip('.')
 t, chunks, lines = 0.0, [], []
-for i, l in enumerate(L):
-    k = key(l); x = pcm(C / f'{k}.mp3', 'highpass=f=350,lowpass=f=3200' if l.get('phoneVoice') else 'highpass=f=70')
-    words = json.load(open(C / f'{k}.json'))
-    loud = np.where(np.abs(x) > 0.012)[0]; a = max(0, loud[0] - int(.03 * SR)); b = min(len(x), loud[-1] + int(.06 * SR))
-    x = x[a:b].copy(); x *= 0.11 / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-6)
-    x[:200] *= np.linspace(0, 1, 200); x[-900:] *= np.linspace(1, 0, 900)
+segs = []
+for g in G:
+    k = key(g); x = pcm(C / f'{k}.mp3', 'highpass=f=350,lowpass=f=3200' if g['parts'][0].get('phoneVoice') else 'highpass=f=70')
+    x *= 0.11 / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-6)  # Lautstärke je Atemzug, nicht je Satz
+    words = json.load(open(C / f'{k}.json')); q = 0; s0 = 0.0
+    for n, l in enumerate(g['parts']):
+        need = len(l['say'].split()); mine = []
+        while q < len(words) and sum(len(w[0].split()) for w in mine) < need: mine.append(words[q]); q += 1
+        s1 = len(x) / SR if q >= len(words) else (mine[-1][2] + words[q][1]) / 2
+        if q < len(words):  # an der leisesten Stelle zwischen den Sätzen trennen
+            c = range(int(mine[-1][2] * SR) - 1500, int(words[q][1] * SR) + 1500, 220); s1 = min(c, key=lambda z: np.sum(x[z - 400:z + 400] ** 2)) / SR
+        segs.append((l, x[int(s0 * SR):int(s1 * SR)], [[w, p - s0, e - s0] for w, p, e in mine])); s0 = s1
+for l, x, words in segs:
+    loud = np.where(np.abs(x) > 0.008)[0]; a = max(0, loud[0] - int(.04 * SR)); b = min(len(x), loud[-1] + int(.12 * SR))
+    x = x[a:b].copy(); x[:300] *= np.linspace(0, 1, 300); r = min(len(x), int(.06 * SR)); x[-r:] *= np.linspace(1, 0, r)
     # Pausen im Satz kürzen (Tempo), Wortzeiten mitziehen
-    keep = 0.30 if l.get('quiet') else 0.15; h = int(.01 * SR)
-    e = np.array([np.max(np.abs(x[q:q + h])) for q in range(0, len(x), h)]) < 0.014; cuts = []; q = 0
+    keep = 0.45 if l.get('quiet') else 0.24; h = int(.01 * SR)
+    e = np.array([np.max(np.abs(x[q:q + h])) for q in range(0, len(x), h)]) < 0.008; cuts = []; q = 0
     while q < len(e):
         r = q
         while r < len(e) and e[r]: r += 1
@@ -55,15 +71,17 @@ for i, l in enumerate(L):
     for c0, c1 in cuts: mask[c0:c1] = False
     def tm(sec):
         p = sec * SR - a; return max(0.0, (p - sum(max(0, min(p, c1) - c0) for c0, c1 in cuts)) / SR)
+    f = int(.008 * SR)  # Schnitte in der Stille weich überblenden
+    for c0, c1 in cuts: x[c0 - f:c0] *= np.linspace(1, 0, f); x[c1:c1 + f] *= np.linspace(0, 1, f)
     x = x[mask]; d = len(x) / SR; toks = l['say'].split(); W = []; j = 0
     # geschriebene Wörter (mit Satzzeichen) auf die Wortzeiten legen; die Stimme fasst manche zusammen ("4.800 Euro")
     for w, s0, s1 in words:
         n = len(w.split()); part = toks[j:j + n]; j += n; tot = sum(len(z) for z in part) or 1; c = 0
-        if norm(''.join(part)) != norm(''.join(w.split())): print('  ! Wort passt nicht:', part, w)
+        if norm(spoken(''.join(part))) != norm(''.join(w.split())): print('  ! Wort passt nicht:', part, w)
         s0, s1 = tm(s0), tm(s1)
         for z in part: W.append([z, s0 + (s1 - s0) * c / tot, s0 + (s1 - s0) * (c + len(z)) / tot]); c += len(z)
     if j != len(toks): print('  ! Wörter übrig:', toks[j:])
-    gap = l.get('gap', 0.13)
+    gap = l.get('gap', 0.10)
     lines.append({**l, 't0': t, 't1': t + d, 'end': t + d + gap, 'words': [[w[0], round(t + max(0, w[1]), 3), round(t + w[2], 3)] for w in W]})
     chunks += [x, np.zeros(int(round((t + d + gap) * SR)) - int(round(t * SR)) - len(x), np.float32)]; t += d + gap
 v = np.concatenate(chunks); n = int(t * FPS)

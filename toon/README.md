@@ -12,10 +12,12 @@
 ## Felder je Zeile
 `who`, `say`, `shot` (`two`, `three` oder ein Name = Einzelbild), `face`, `pose`, `gap` (Pause danach, s), `zoom`, `ring` (Handgelenk einkreisen),
 `quiet`, `phoneVoice`, `tension` 0-4, `card` { kind, title, big, sub, `on`: Wort, bei dem sie erscheint, `hold`, `focus` },
-`deadline` { on, label, target, done, off }, `badge` "TEIL 1|TITEL". Zu Szenenbeginn: `scene`, `clock`, `cast`, `place`.
+`deadline` { on, label, target, done, off }, `badge` "LABEL|TITEL" (optional). Zu Szenenbeginn: `scene`, `clock`, `cast`, `place`.
 - Figuren: leo, brandt, sandra, polizei, mia (`chars.js`) · Szenen: buero, umkleide, markt (`scenes.js`)
 - Gesichter: neutral happy sad cry worried shock scared angry smug evil think
 - Posen: down point open heart cross watch paper hide envelope finger hands cheer phone call cash cuffs wrist
 - Karten: money photo list envelope cctv deleted phonecam bank call
+
+Stimmen (`voices`): nur wirklich verschiedene nehmen. Der Dienst liefert Conrad = Florian und Katja = Amala = Seraphina; dazu passen Andrew, Brian, William, Emma, Ava (Multilingual). Höchstens ca. +15 % Tempo und keine starke Tonhöhe, sonst klingt es nach Roboter. `speak` ist die Aussprachehilfe.
 
 Prüfen: `node toon/render.mjs <story> sheet` (ein Bild je Zeile) oder `... stills 3.5,7.2`.
