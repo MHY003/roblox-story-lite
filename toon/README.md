@@ -1,0 +1,21 @@
+# Toon: 2D-Dialogvideos (9:16, deutsch) nach dem Dopamin-Loop
+
+`toon/make.sh stories/<name>` macht aus `stories/<name>/toon.json` das fertige `out/<name>.mp4`
+(braucht Node, Playwright mit Chromium, ffmpeg, uv). Beispiel: `stories/leo-tresor`.
+
+## Der Loop
+1. **Figur + Risiko + Frist**: Hauptfigur in jeder Szene, etwas steht auf dem Spiel, `deadline` zeigt den Countdown.
+2. **Große Frage**: Wer war es? Was ist im Umschlag? Wer ist auf der Aufnahme?
+3. **Finte**: Alles deutet auf A (Karten, Gesichter), dann B. Die Zeile der Wendung bekommt `"quiet": true` (Musik weg), die davor eine längere `gap`.
+4. **Rehook**: Die letzte Zeile einer Szene öffnet schon die nächste Frage. Das Ende startet eine neue Frist.
+
+## Felder je Zeile
+`who`, `say`, `shot` (`two`, `three` oder ein Name = Einzelbild), `face`, `pose`, `gap` (Pause danach, s), `zoom`, `ring` (Handgelenk einkreisen),
+`quiet`, `phoneVoice`, `tension` 0-4, `card` { kind, title, big, sub, `on`: Wort, bei dem sie erscheint, `hold`, `focus` },
+`deadline` { on, label, target, done, off }, `badge` "TEIL 1|TITEL". Zu Szenenbeginn: `scene`, `clock`, `cast`, `place`.
+- Figuren: leo, brandt, sandra, polizei, mia (`chars.js`) · Szenen: buero, umkleide, markt (`scenes.js`)
+- Gesichter: neutral happy sad cry worried shock scared angry smug evil think
+- Posen: down point open heart cross watch paper hide envelope finger hands cheer phone call cash cuffs wrist
+- Karten: money photo list envelope cctv deleted phonecam bank call
+
+Prüfen: `node toon/render.mjs <story> sheet` (ein Bild je Zeile) oder `... stills 3.5,7.2`.
