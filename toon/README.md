@@ -18,6 +18,6 @@
 - Posen: down point open heart cross watch paper hide envelope finger hands cheer phone call cash cuffs wrist
 - Karten: money photo list envelope cctv deleted phonecam bank call
 
-Stimmen (`voices`): nur wirklich verschiedene nehmen. Der Dienst liefert Conrad = Florian und Katja = Amala = Seraphina; dazu passen Andrew, Brian, William, Emma, Ava (Multilingual). Höchstens ca. +15 % Tempo und keine starke Tonhöhe, sonst klingt es nach Roboter. `speak` ist die Aussprachehilfe.
+Stimmen (`voices`): für saubere Aussprache nur `de-*` nehmen. Wirklich verschieden sind sechs: Florian (= Conrad, Killian, Christoph), Jonas (AT), Jan (CH), Seraphina (= Katja, Amala, Tanja), Ingrid (AT), Leni (CH). Höchstens ca. +15 % Tempo, Tonhöhe nicht verstellen. Jede Zeile wird automatisch gleich laut gemacht. `speak` ist eine optionale Aussprachehilfe.
 
 Prüfen: `node toon/render.mjs <story> sheet` (ein Bild je Zeile) oder `... stills 3.5,7.2`.

@@ -43,13 +43,16 @@ for b in range(int(P['duration'] / (4 * beat)) + 1):
         if k == 0: put(m, note(ch[q % 3] + 24, .8, 'bell', .08), t)
 fx = np.zeros(len(m))
 for i, l in enumerate(L):
-    if l.get('quiet') and not (i and L[i - 1].get('quiet')) and not l.get('phoneVoice'): put(fx, note(33, 1.6, 'boom', .30), l['t0'])
+    if l.get('quiet') and not (i and L[i - 1].get('quiet')) and not l.get('phoneVoice'): put(fx, note(33, 1.6, 'boom', .16), l['t0'])
     if l.get('phoneVoice'):  # sanftes Klingeln vor dem Anruf
-        for r in range(4): put(fx, note(81 + 5 * (r % 2), .5, 'bell', .12), l['t0'] - .52 + r * .13)
+        for r in range(4): put(fx, note(81 + 5 * (r % 2), .5, 'bell', .07), l['t0'] - .52 + r * .13)
 m, fx = m[:N], fx[:N]
-duck = 1 - .5 * np.clip(uniform_filter1d(np.abs(v), int(.2 * SR)) / .04, 0, 1)
-m = m / np.max(np.abs(m)) * .26 * duck; end = np.ones(N); end[-int(.5 * SR):] = np.linspace(1, 0, int(.5 * SR)); mix = (v + (m + fx) * 1) * end
-mix = np.tanh(mix * 1.05); raw = O / '_raw.wav'
+duck = 1 - .3 * np.clip(uniform_filter1d(np.abs(v), int(1.2 * SR)) / .04, 0, 1)  # träge, damit die Musik nicht pumpt
+m = m / np.max(np.abs(m)) * .17 * duck; end = np.ones(N); end[-int(.5 * SR):] = np.linspace(1, 0, int(.5 * SR)); mix = (v + (m + fx) * 1) * end
+raw = O / '_raw.wav'
 with wave.open(str(raw), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(raw), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), '-ac', '2', str(O / 'mix.wav')], check=True); raw.unlink()
+# EINE feste Verstärkung fürs ganze Video (-14 LUFS); die dynamische loudnorm-Regelung macht Zeilen verschieden laut
+r = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(raw), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+gain = -14 - float(r.rsplit('I:', 1)[1].split('LUFS')[0])
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(raw), '-af', f'volume={gain:.2f}dB,alimiter=limit=0.84:attack=4:release=80:level=0', '-ar', str(SR), '-ac', '2', str(O / 'mix.wav')], check=True); raw.unlink()
 va = np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); print(f'mix.wav  Stimme/Musik {20 * np.log10(va / np.sqrt(np.mean(m ** 2))):.0f} dB')

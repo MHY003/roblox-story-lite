@@ -1,8 +1,9 @@
 # voice.py — Stimmen (Microsoft Edge, kostenlos) + Wortzeiten + Zeitplan für ein 2D-Dialogvideo.
-#   uv run -q --with edge-tts --with numpy python toon/voice.py <story-dir>
+#   uv run -q --with edge-tts --with numpy --with scipy python toon/voice.py <story-dir>
 # Liest toon.json, schreibt out/voice.wav und out/plan.json. Jede Zeile wird nach Inhalt zwischengespeichert.
 import asyncio, hashlib, json, os, pathlib, re, subprocess, sys, wave
 import numpy as np, edge_tts
+from scipy.signal import lfilter
 from edge_tts import communicate
 ca = os.environ.get('SSL_CERT_FILE') or os.environ.get('REQUESTS_CA_BUNDLE')
 if ca and os.path.exists(ca): communicate.SSL_CTX.load_verify_locations(ca)  # hinter einem Firmen-/Cloud-Proxy
@@ -42,11 +43,14 @@ asyncio.run(all_())
 def pcm(p, af):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(p), '-af', af, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], check=True, capture_output=True).stdout
     return np.frombuffer(r, np.int16).astype(np.float32) / 32768
+def loudness(x):  # gehörte Lautheit (K-Bewertung wie LUFS, 44,1 kHz), Pausen zählen nicht
+    y = lfilter([1.5308412300, -2.6509799952, 1.1690790799], [1, -1.6636551132, 0.7125954281], x); y = lfilter([1, -2, 1], [1, -1.9891696736, 0.9891990358], y)
+    h = int(.1 * SR); e = np.array([np.mean(y[i:i + h] ** 2) for i in range(0, max(1, len(y) - h), h // 2)]); return 10 * np.log10(np.mean(e[e > e.max() * .03]) + 1e-12)
 norm = lambda s: re.sub(r'[^\wäöüß.]', '', s.lower()).strip('.')
 t, chunks, lines = 0.0, [], []
 segs = []
 for g in G:
-    k = key(g); x = pcm(C / f'{k}.mp3', 'highpass=f=350,lowpass=f=3200' if g['parts'][0].get('phoneVoice') else 'highpass=f=70')
+    k = key(g); x = pcm(C / f'{k}.mp3', ('highpass=f=220,lowpass=f=5200' if g['parts'][0].get('phoneVoice') else 'highpass=f=70') + ',acompressor=threshold=-26dB:ratio=3:attack=6:release=140:knee=6')
     x *= 0.11 / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-6)  # Lautstärke je Atemzug, nicht je Satz
     words = json.load(open(C / f'{k}.json')); q = 0; s0 = 0.0
     for n, l in enumerate(g['parts']):
@@ -73,7 +77,8 @@ for l, x, words in segs:
         p = sec * SR - a; return max(0.0, (p - sum(max(0, min(p, c1) - c0) for c0, c1 in cuts)) / SR)
     f = int(.008 * SR)  # Schnitte in der Stille weich überblenden
     for c0, c1 in cuts: x[c0 - f:c0] *= np.linspace(1, 0, f); x[c1:c1 + f] *= np.linspace(0, 1, f)
-    x = x[mask]; d = len(x) / SR; toks = l['say'].split(); W = []; j = 0
+    x = x[mask]; x *= 10 ** ((-19 - loudness(x)) / 20)  # jede Zeile gleich laut
+    d = len(x) / SR; toks = l['say'].split(); W = []; j = 0
     # geschriebene Wörter (mit Satzzeichen) auf die Wortzeiten legen; die Stimme fasst manche zusammen ("4.800 Euro")
     for w, s0, s1 in words:
         n = len(w.split()); part = toks[j:j + n]; j += n; tot = sum(len(z) for z in part) or 1; c = 0
