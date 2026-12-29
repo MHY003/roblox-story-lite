@@ -25,7 +25,48 @@ function wallClock(g, x, y, r, min) {
   const h = min / 720 * 2 * Math.PI, m = (min % 60) / 60 * 2 * Math.PI, s = (min * 60 % 60) / 60 * 2 * Math.PI
   line(g, `M${x},${y} L${x + Math.sin(h) * r * .45},${y - Math.cos(h) * r * .45}`, INK, 12); line(g, `M${x},${y} L${x + Math.sin(m) * r * .66},${y - Math.cos(m) * r * .66}`, INK, 8); line(g, `M${x},${y} L${x + Math.sin(s) * r * .7},${y - Math.cos(s) * r * .7}`, '#d2382f', 4); ell(g, x, y, 7, 7, '#d2382f', 0)
 }
+function nightSky(g, t) {
+  const gr = g.createLinearGradient(0, -100, 0, FLOOR); gr.addColorStop(0, '#121a3c'); gr.addColorStop(1, '#3d3f78'); g.fillStyle = gr; g.fillRect(-400, -400, 1900, FLOOR + 400)
+  for (let i = 0; i < 46; i++) { g.globalAlpha = .5 + .5 * Math.sin(t * 1.5 + i); ell(g, -200 + (i * 173) % 1500, -200 + (i * 97) % 800, i % 5 ? 3 : 5, i % 5 ? 3 : 5, '#fff', 0) } g.globalAlpha = 1
+}
+function lamp(g, x) { const gl = g.createRadialGradient(x, 560, 10, x, 560, 330); gl.addColorStop(0, '#ffe9a0aa'); gl.addColorStop(1, '#ffe9a000'); g.fillStyle = gl; g.fillRect(x - 340, 220, 680, 680); line(g, `M${x},1066 V590`, INK, 24); line(g, `M${x},1066 V590`, '#5b6170', 10); shape(g, `M${x - 40},590 L${x - 28},520 H${x + 28} L${x + 40},590 Z`, '#fff1b8', 9) }
+function tree(g, x, s, col = '#24524a') { g.save(); g.translate(x, 1066); g.scale(s, s); rr(g, -22, -240, 44, 244, 6, '#5a3b2c'); const p = new Path2D(); for (const [a, b, r] of [[0, -400, 120], [-90, -310, 96], [90, -310, 96], [0, -280, 110]]) { p.moveTo(a + r, b); p.arc(a, b, r, 0, 7) } g.strokeStyle = INK; g.lineWidth = 18; g.stroke(p); g.fillStyle = col; g.fill(p); g.restore() }
+function plane(g, x, y, s, t) { g.save(); g.translate(x, y); g.scale(s, s); shape(g, 'M-190,6 C-190,-30 -150,-34 -110,-34 H120 C176,-34 206,-8 206,8 C206,26 170,34 120,34 H-130 C-170,34 -190,26 -190,6 Z', '#f4f6fa'); shape(g, 'M-184,-10 L-214,-92 H-172 L-118,-32 Z', '#c8322a'); shape(g, 'M10,12 L-60,86 H-18 L74,14 Z', '#c9ced9'); for (let i = 0; i < 8; i++) ell(g, -88 + i * 30, -8, 7, 8, '#ffe07a', 4); shape(g, 'M150,-20 q30,4 40,18 h-44 Z', '#7fd3e6', 5); if (Math.sin(t * 6) > 0) ell(g, -10, 40, 9, 9, '#ff4338', 0); g.restore() }
+function suitcase(g, x, y, col) { rr(g, x - 26, y - 206, 52, 60, 10, null, 9); rr(g, x - 58, y - 160, 116, 146, 16, col); line(g, `M${x - 24},${y - 146} v116 M${x + 24},${y - 146} v116`, '#0004', 8); ell(g, x - 36, y - 6, 12, 12, '#2b2b33', 6); ell(g, x + 36, y - 6, 12, 12, '#2b2b33', 6) }
+function park(g, t, min, o) {
+  nightSky(g, t); ell(g, 800, 250, 74, 74, '#fff3c9', 0); ell(g, 772, 234, 14, 14, '#ecdca6', 0); ell(g, 826, 276, 20, 20, '#ecdca6', 0)
+  if (o.shot === 'sky') plane(g, 120 + o.u * 90, 560 - o.u * 34, 1, t)
+  for (let i = 0; i < 9; i++) ell(g, -240 + i * 200, 1000, 170, 150 + (i * 37) % 60, '#1c3440', 0)
+  tree(g, 480, 1.2); tree(g, -120, 1.25, '#1e463f'); tree(g, 1190, 1.2, '#1e463f'); lamp(g, 560)
+  floor(g, '#3f6b4c', '#33593f', 'none'); g.fillStyle = '#b79c72'; g.fill(P('M420,1060 H640 L860,2000 H120 Z'))
+  // Schaukel, leer, bewegt sich
+  line(g, 'M30,1090 L90,650 H390 L450,1090 M90,650 L60,1060 M390,650 L420,1060', INK, 30); line(g, 'M30,1090 L90,650 H390 L450,1090', '#d98a3c', 14); g.save(); g.translate(240, 656); g.rotate(Math.sin(t * 1.9) * .24); line(g, 'M-52,0 V330 M52,0 V330', '#d9dde6', 6); rr(g, -74, 326, 148, 24, 6, '#c8322a'); g.restore()
+  // rotes Spielhaus
+  rr(g, 690, 770, 320, 310, 8, '#c8322a'); for (let i = 1; i < 5; i++) line(g, `M700,${770 + i * 62} H1000`, '#9e2620', 6); shape(g, 'M650,780 L850,610 L1050,780 Z', '#7d2a24'); rr(g, 884, 900, 96, 182, 8, '#5a2018'); rr(g, 722, 842, 124, 112, 8, '#1b1626'); ell(g, 850, 716, 26, 26, '#ffd34d', 7)
+  if (o.line.peek) { const k = outBack((o.u - .1) / .5); g.save(); const c = new Path2D(); c.rect(726, 700, 116, 250); g.clip(c); g.translate(784, 1010 - 100 * k); g.scale(.44, .44); g.lineCap = g.lineJoin = 'round'; hairBack(g, 'mia'); face(g, CAST.mia, { name: 'mia', f: FACES.worried, dir: -1, look: [-.7, 0], blink: 0, mouth: o.mouth, t }); g.restore() }
+  line(g, 'M722,842 h124 v112 h-124 Z', INK, 10); rr(g, 712, 948, 144, 20, 5, '#7d2a24', 7)
+}
 const SCENES = {
+  strasse(g, t, min) {
+    nightSky(g, t); for (let i = 0; i < 6; i++) { const x = -260 + i * 270, h = 380 + (i * 83) % 190; rr(g, x, FLOOR - h, 250, h, 4, ['#4a4a72', '#5a4568', '#3f5270'][i % 3]); for (let q = 0; q < 8; q++) rr(g, x + 34 + (q % 2) * 110, FLOOR - h + 40 + (q >> 1) * 92, 68, 54, 4, (i * 5 + q * 3) % 4 < 2 ? '#ffd873' : '#2f3354', 6) }
+    rr(g, 580, 500, 560, 566, 8, '#e9d3a6'); rr(g, 640, 820, 210, 180, 6, '#ffeeb0'); rr(g, 890, 810, 130, 252, 6, '#8fc7d6'); line(g, 'M745,820 v180', INK, 8); rr(g, 600, 540, 330, 84, 12, '#a8432f'); text(g, 'MARKTKORB', 765, 585, 48, '#fff3d0')
+    lamp(g, 150); floor(g, '#6b6d80', '#5a5c6e', 'tile'); line(g, 'M-400,1062 H1500', INK, 12)
+  },
+  wohnung(g, t, min) {
+    wall(g, '#69708f', '#565b7c', '#3a3e58'); sky(g, 90, 360, 300, 330, 1100); line(g, 'M90,360 h300 v330 h-300 Z M240,360 v330', INK, 24); line(g, 'M90,360 h300 v330 h-300 Z M240,360 v330', '#cfd3e4', 10)
+    // offene Tür mit Licht aus dem Flur
+    rr(g, 740, 420, 270, 640, 4, '#ffe3a1'); shape(g, 'M740,420 L650,470 V1100 L740,1060 Z', '#8a5a3c'); ell(g, 668, 780, 10, 10, '#ffd34d', 5); g.fillStyle = '#ffe3a133'; g.fill(P('M740,1060 H1010 L1200,1500 H520 Z'))
+    rr(g, 470, 330, 120, 150, 6, '#fff6df'); text(g, 'MIA', 530, 360, 30, INK); ell(g, 530, 420, 32, 32, '#ffd34d', 6); line(g, 'M516,424 q14,16 28,0', INK, 5)
+    floor(g, '#77637a', '#5f4d63'); g.fillStyle = '#ffe3a144'; g.fill(P('M740,1060 H1010 L1200,1560 H560 Z'))
+    rr(g, -120, 900, 440, 40, 8, '#a5633f'); line(g, 'M-60,940 V1170 M270,940 V1170', INK, 34); line(g, 'M-60,940 V1166 M270,940 V1166', '#8a4f33', 18); g.save(); g.translate(90, 888); g.rotate(-.1); rr(g, -56, -14, 112, 24, 3, '#fffdf4', 6); g.restore(); rr(g, 176, 872, 100, 22, 3, '#8fd0f0', 6)
+  },
+  flughafen(g, t, min) {
+    wall(g, '#dfe6ee', '#c3cfdc', '#53617a'); g.save(); g.beginPath(); g.rect(-400, 470, 1900, 480); g.clip(); nightSky(g, t); g.fillStyle = '#2b3048'; g.fillRect(-400, 850, 1900, 120); for (let i = 0; i < 12; i++) ell(g, -300 + i * 160, 880, 8, 8, i % 2 ? '#7fd3e6' : '#ffd34d', 0); plane(g, 560, 780, 1.5, t); g.restore()
+    line(g, 'M-400,470 H1500 M-400,950 H1500 M100,470 V950 M540,470 V950 M980,470 V950', INK, 26); line(g, 'M-400,470 H1500 M-400,950 H1500 M100,470 V950 M540,470 V950 M980,470 V950', '#eef2f7', 11)
+    rr(g, 170, 286, 740, 160, 12, '#1a1f30'); text(g, 'LISSABON', 210, 334, 46, '#ffd34d', 'left'); text(g, '20:15', 870, 334, 46, '#ffd34d', 'right'); text(g, 'LETZTER AUFRUF', 210, 402, 40, Math.sin(t * 5) > -.4 ? '#ff6a5c' : '#5b2a30', 'left'); text(g, 'GATE 7', 870, 402, 40, '#fff', 'right'); line(g, 'M260,286 V-400 M820,286 V-400', INK, 8)
+    floor(g, '#d5dae3', '#b4bccb', 'tile'); suitcase(g, 985, 1300, '#e2653b'); suitcase(g, 1090, 1322, '#4d9a9c')
+  },
+  park, park2: park,
   buero(g, t, min) {
     wall(g, '#f3dfb8', '#ecc994', '#8a5a3c', '#b98457')
     sky(g, 40, 330, 380, 420, min); line(g, 'M40,330 h380 v420 h-380 Z M230,330 v420 M40,540 h380', INK, 26); line(g, 'M40,330 h380 v420 h-380 Z M230,330 v420 M40,540 h380', '#fdf6e6', 11); rr(g, 14, 748, 432, 28, 6, '#fdf6e6')
@@ -76,7 +117,7 @@ function cctv(g, w, h, t, focus, k, frozen) { // Aufnahme: Person von hinten in 
   if (Math.sin(t * 7) > -.3) ell(g, -w / 2 + 34, -h / 2 + 32, 10, 10, '#ff4338', 0); text(g, 'REC', -w / 2 + 54, -h / 2 + 33, 25, '#fff', 'left'); text(g, '06:12', w / 2 - 22, -h / 2 + 33, 25, '#fff', 'right')
   if (focus && k > .6) { g.lineWidth = 9; g.strokeStyle = '#ff4338'; g.beginPath(); g.ellipse(0, 0, focus === 'watch' ? 84 : 96, 74, 0, 0, 7 * clamp((k - .6) / .4)); g.stroke() } g.restore(); rr(g, -w / 2, -h / 2, w, h, 12, null, 8)
 }
-const CARD_H = { money: 236, photo: 330, list: 300, envelope: 290, cctv: 400, deleted: 400, phonecam: 380, bank: 280, call: 250 }
+const CARD_H = { money: 236, photo: 330, list: 300, envelope: 290, cctv: 400, deleted: 400, phonecam: 380, bank: 280, call: 250, ticket: 280, drawing: 360, choice: 260 }
 function card(g, c, t, k) { // k: Sekunden seit Erscheinen
   if (c.kind === 'money') { frame(g, 540, 236, c.title); text(g, c.big, 0, 12, 88, '#c8322a'); text(g, c.sub, 0, 82, 29, '#5a5563') }
   if (c.kind === 'photo') { g.translate(0, -26); g.scale(.84, .84); g.rotate(-.035); rr(g, -142, -157, 300, 330, 8, '#0004', 0); rr(g, -150, -165, 300, 330, 8, '#fffdf7', 10); g.save(); const p = new Path2D(); p.rect(-128, -143, 256, 232); g.clip(p); g.fillStyle = '#9fd8ef'; g.fillRect(-128, -143, 256, 232); ell(g, 78, -98, 30, 30, '#ffe07a', 0); ell(g, 0, 140, 260, 90, '#8ed391', 0); drawChar(g, { name: 'mia', x: 0, y: 240, s: .56, dir: 1, f: FACES.happy, pose: ['down', 'down', 1], mouth: .5, blink: 0, look: [0, 0], t: 1 }); g.restore(); rr(g, -128, -143, 256, 232, 2, null, 7); text(g, c.title, 0, 128, 42, INK) }
@@ -85,6 +126,16 @@ function card(g, c, t, k) { // k: Sekunden seit Erscheinen
   if (c.kind === 'cctv') cctv(g, 660, 400, t, c.focus, clamp((k - .1) / .5), c.focus === 'watch')
   if (c.kind === 'deleted') { const off = k < .22; if (off) cctv(g, 660, 400, t, null, 0); else { rr(g, -330, -200, 660, 400, 12, '#15151b', 8); g.globalAlpha = .12; for (let i = 0; i < 60; i++) { g.fillStyle = '#fff'; g.fillRect(-320 + ((i * 97 + t * 900) % 560), -190 + (i * 53) % 370, 80, 4) } g.globalAlpha = 1; g.save(); g.rotate(-.07); rr(g, -270, -62, 540, 124, 14, '#c8322a', 9); text(g, c.big, 0, 4, 84, '#fff'); g.restore() } }
   if (c.kind === 'phonecam') { rr(g, -318, -178, 652, 380, 44, '#0004', 0); rr(g, -326, -190, 652, 380, 44, '#22222c', 9); g.save(); g.translate(-10, 0); g.scale(.86, .86); cctv(g, 610, 390, t, null, 0); g.restore(); ell(g, 290, 0, 15, 15, '#fff', 0); rr(g, -190, 108, 360, 56, 12, '#2f8f6b', 7); text(g, c.title, -10, 137, 34, '#fff') }
+  if (c.kind === 'ticket') { rr(g, -322, -128, 660, 280, 26, '#0004', 0); rr(g, -330, -140, 660, 280, 26, '#fffaf0', 10); g.save(); const p = new Path2D(); p.roundRect(-330, -140, 660, 70, [26, 26, 0, 0]); g.fillStyle = '#2f6fb0'; g.fill(p); g.restore(); rr(g, -330, -140, 660, 280, 26, null, 10); text(g, 'BORDKARTE', -290, -103, 34, '#fff', 'left'); g.setLineDash([12, 12]); line(g, 'M150,-66 V136', INK, 6); g.setLineDash([]); text(g, 'NACH', -290, -34, 28, '#8a8494', 'left'); text(g, c.title, -290, 20, 62, INK, 'left'); text(g, 'NUR HINFLUG', -290, 92, 38, '#c8322a', 'left'); text(g, '20:15', 240, 0, 54, INK); text(g, 'GATE 7', 240, 70, 36, '#5a5563') }
+  if (c.kind === 'drawing') { // Kinderzeichnung mit Wachsmalstiften; unten rechts versteckt: drei Menschen Hand in Hand
+    const s = c.big ? 1.12 : .98; g.scale(s, s); if (c.big) g.translate(0, 24); g.rotate(-.02); rr(g, -292, -168, 600, 360, 6, '#0004', 0); rr(g, -300, -180, 600, 360, 6, '#fffdf4', 9); const cr = (d, col, w = 9) => { line(g, d, col, w); g.save(); g.translate(2, 3); g.globalAlpha = .5; line(g, d, col, w * .6); g.restore() }
+    ell(g, 236, -122, 28, 28, '#ffd34d', 0); cr('M236,-164 v-10 M194,-122 h-12 M206,-92 l-9,9 M266,-92 l9,9', '#ffc21a'); cr('M-290,138 q40,-16 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0', '#58a55c', 10)
+    g.fillStyle = '#e2424f'; g.fill(P('M-240,-20 L-90,-26 L-86,130 L-236,132 Z')); cr('M-240,-20 L-90,-26 L-86,130 L-236,132 Z', '#b8202c'); g.fillStyle = '#8f2a1e'; g.fill(P('M-262,-18 L-166,-112 L-66,-26 Z')); cr('M-262,-18 L-166,-112 L-66,-26 Z', '#6e1d14'); g.fillStyle = '#ffe07a'; g.fillRect(-216, 10, 46, 42); cr('M-216,10 h46 v42 h-46 Z M-140,130 v-66 h36 v64', '#5a2018', 6)
+    cr('M-6,134 V30', '#7a4a2b', 17); g.fillStyle = '#6fbf73'; for (const [x, y, r] of [[-6, -20, 44], [-38, 8, 32], [28, 6, 34]]) ell(g, x, y, r, r, '#6fbf73', 0); cr('M-60,14 q-10,-44 30,-54 q40,-40 70,6 q40,20 12,52', '#3f8f48', 7)
+    cr('M66,134 L88,-10 H168 L188,134', '#d98a3c'); cr('M110,-8 L104,74 M146,-8 L148,74 M96,76 H156', '#5a5563', 6)
+    for (const [x, h, col] of [[206, 60, '#a34a26'], [237, 40, '#f06fa0'], [270, 66, '#2f8f6b']]) { const y = 142; ell(g, x, y - h - 8, h > 50 ? 11 : 9, h > 50 ? 11 : 9, '#ffe3cc', 4); cr(`M${x},${y - h + 4} V${y - 18} M${x},${y - 18} l-8,18 M${x},${y - 18} l8,18`, col, 6) } cr('M206,108 L237,120 L270,106', '#5a5563', 5); text(g, 'MIA', -252, 160, 28, '#7a5bd0')
+    if (c.circleOn && t > c.circleOn) { g.strokeStyle = '#ff4338'; g.lineWidth = 11; g.beginPath(); g.ellipse(238, 104, 64, 72, 0, -1.5, -1.5 + 6.6 * ease((t - c.circleOn) / .5)); g.stroke() } }
+  if (c.kind === 'choice') { const box = (x, on, L, s, col) => { if (t < on) return; const q = outBack((t - on) / .3) * (c.win === L ? 1 + .04 * Math.sin(t * 6) : 1); g.save(); g.translate(x, 0); g.scale(q, q); if (c.win && c.win !== L) g.globalAlpha = .45; rr(g, -216, -118, 440, 250, 30, '#0004', 0); rr(g, -222, -128, 444, 250, 30, col, 10); if (c.letters !== false) text(g, c.win === L ? '✓ ' + L : L, 0, -42, 118, '#fff'); text(g, s, 0, c.letters === false ? 6 : 68, c.letters === false ? 60 : 46, '#fff', 'center', 410); g.restore() }; box(-240, c.tA, 'A', c.a, '#2f6fb0'); box(240, c.tB, 'B', c.b, '#c8322a') }
   if (c.kind === 'bank') { frame(g, 640, 280, c.title, '#2f6f57'); text(g, c.big, 0, 0, 92, '#2c8a4d'); text(g, c.sub, 0, 90, 44, '#c8322a') }
   if (c.kind === 'call') { rr(g, -312, -113, 640, 250, 44, '#0004', 0); rr(g, -320, -125, 640, 250, 44, '#22222c', 9); g.save(); const p = new Path2D(); p.arc(-205, 0, 84, 0, 7); g.fillStyle = '#9fd8ef'; g.fill(p); g.clip(p); drawChar(g, { name: 'mia', x: -205, y: 300, s: .62, dir: 1, f: FACES.scared, pose: ['down', 'down', 1], mouth: c.mouth || 0, blink: 0, look: [0, 0], t: 1 }); g.restore(); ell(g, -205, 0, 84, 84, null, 8); text(g, c.title, -90, -28, 70, '#fff', 'left'); text(g, c.sub, -90, 36, 34, '#b9b6c6', 'left'); g.save(); g.translate(246, 0); g.rotate(Math.sin(t * 30) * .12); ell(g, 0, 0, 42, 42, '#3dbb6b', 7); line(g, 'M-15,-12 C-12,8 -4,16 14,16', '#fff', 13); g.restore() }
 }

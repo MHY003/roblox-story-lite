@@ -20,4 +20,12 @@
 
 Stimmen (`voices`): für saubere Aussprache nur `de-*` nehmen. Wirklich verschieden sind sechs: Florian (= Conrad, Killian, Christoph), Jonas (AT), Jan (CH), Seraphina (= Katja, Amala, Tanja), Ingrid (AT), Leni (CH). Höchstens ca. +15 % Tempo, Tonhöhe nicht verstellen. Jede Zeile wird automatisch gleich laut gemacht. `speak` ist eine optionale Aussprachehilfe.
 
+## Gefühlvolle Stimmen und ruhige Erzählweise (Beispiel: `stories/leo-mia`)
+- `"engine": "qwen"`: Qwen3-TTS (Apache 2.0) lokal auf der CPU, etwa 5 s Rechenzeit je Sekunde Ton. Jede Figur hat `design` (Beschreibung der Stimme, englisch oder deutsch), `ref` (Satz, aus dem die Stimme entsteht) und `seed`. Jeder Satz wird mit Whisper gegengelesen und bei Fehlern neu gesprochen. Anderer Versuch für einen Satz: `"takes": { "Satzgruppe": 42 }`.
+- `"style": { "calm": true, "fade": 0.35, "pause": 0.45 }`: ruhige Musik, Blenden zwischen Orten, natürliche Pausen.
+- `who: "erzaehler"` spricht aus dem Off. Umgebung ohne Figuren: `shot` `sky`, `swing`, `house` (Park).
+- **Mitmachen**: Karte `choice` (`a`, `b`, `onA`, `onB`, `win`) und `timer: 3` auf `choice` oder `drawing`; dazu eine `gap` von rund 3,3 s. Am Ende eine echte Zwickmühle ohne richtige Antwort.
+- `deadline` mit `text` zeigt einen festen Text statt des Countdowns.
+- Szenen: strasse wohnung flughafen park park2 · Figur: nadine · Karten: ticket drawing choice
+
 Prüfen: `node toon/render.mjs <story> sheet` (ein Bild je Zeile) oder `... stills 3.5,7.2`.

@@ -14,12 +14,13 @@ S = json.load(open(D / 'toon.json')); L = S['lines']
 # Aufeinanderfolgende Zeilen einer Figur werden zusammen gesprochen: natürliche Satzmelodie statt Einzelsätze
 G = []
 for i, l in enumerate(L):
-    if G and L[i - 1]['who'] == l['who'] and 'scene' not in l: G[-1]['say'] += ' ' + l['say']; G[-1]['parts'].append(l)
+    if G and L[i - 1]['who'] == l['who'] and 'scene' not in l and (S.get('engine') != 'qwen' or L[i - 1].get('gap', .1) < .55 and len(G[-1]['say'].split()) < 24): G[-1]['say'] += ' ' + l['say']; G[-1]['parts'].append(l)
     else: G.append({'who': l['who'], 'say': l['say'], 'parts': [l]})
 SPK = S.get('speak', {})  # Aussprachehilfe: Untertitel zeigt das Original
 spoken = lambda z: re.sub(r'[\wäöüÄÖÜß]+', lambda m: SPK.get(m[0], m[0]), z)
 def key(l):
     v = S['voices'][l['who']]
+    if S.get('engine') == 'qwen': return hashlib.sha1(json.dumps([l['say'], v, S.get('takes', {}).get(l['say'])]).encode()).hexdigest()[:12]
     return hashlib.sha1(json.dumps([spoken(l['say']), v['voice'], v.get('rate'), v.get('pitch')]).encode()).hexdigest()[:12]
 async def speak(l, sem):
     k = key(l); mp3, js = C / f'{k}.mp3', C / f'{k}.json'
@@ -38,7 +39,20 @@ async def speak(l, sem):
                 await asyncio.sleep(2 ** n)
 async def all_():
     sem = asyncio.Semaphore(6); await asyncio.gather(*(speak(l, sem) for l in G))
-asyncio.run(all_())
+def qwen():  # Stimmen entwerfen, dann alle fehlenden Sätze sprechen (QWEN_PY: Python mit qwen-tts und faster-whisper)
+    py = os.environ.get('QWEN_PY', 'uv run -q --python 3.12 --with qwen-tts --with faster-whisper --with soundfile python').split(); tool = str(pathlib.Path(__file__).with_name('qwen_voice.py')); refs = {}
+    for w, v in S['voices'].items(): refs[w] = C / ('ref_' + w + '_' + hashlib.sha1(json.dumps(v).encode()).hexdigest()[:8] + '.wav')
+    d = [{'text': v['ref'], 'instruct': v['design'], 'seed': v.get('seed', 7), 'out': str(refs[w])} for w, v in S['voices'].items() if not refs[w].exists()]
+    s = [{'text': spoken(g['say']), 'check': g['say'], 'ref': str(refs[g['who']]), 'ref_text': S['voices'][g['who']]['ref'], 'seed': S.get('takes', {}).get(g['say'], 7), 'out': str(C / (key(g) + '.wav'))} for g in G if not (C / (key(g) + '.json')).exists()]
+    for mode, jobs in (('design', d), ('speak', s)):
+        if not jobs: continue
+        N = min(int(os.environ.get('QWEN_JOBS', 1)), len(jobs)); ps = []
+        for n in range(N):
+            f = C / f'_{mode}{n}.json'; f.write_text(json.dumps(jobs[n::N])); ps.append(subprocess.Popen([*py, tool, mode, str(f)], env={**os.environ, 'QWEN_THREADS': str(max(1, (os.cpu_count() or 4) // N))}))
+        if any([p.wait() for p in ps]): sys.exit('Stimme fehlgeschlagen')
+if S.get('engine') == 'qwen': qwen()
+else: asyncio.run(all_())
+EXT = 'wav' if S.get('engine') == 'qwen' else 'mp3'; ST = S.get('style', {})
 
 def pcm(p, af):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(p), '-af', af, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], check=True, capture_output=True).stdout
@@ -50,7 +64,7 @@ norm = lambda s: re.sub(r'[^\wäöüß.]', '', s.lower()).strip('.')
 t, chunks, lines = 0.0, [], []
 segs = []
 for g in G:
-    k = key(g); x = pcm(C / f'{k}.mp3', ('highpass=f=220,lowpass=f=5200' if g['parts'][0].get('phoneVoice') else 'highpass=f=70') + ',acompressor=threshold=-26dB:ratio=3:attack=6:release=140:knee=6')
+    k = key(g); x = pcm(C / f'{k}.{EXT}', ('highpass=f=220,lowpass=f=5200' if g['parts'][0].get('phoneVoice') else 'highpass=f=70') + ',acompressor=threshold=-26dB:ratio=' + ('2' if S.get('engine') == 'qwen' else '3') + ':attack=6:release=140:knee=6')
     x *= 0.11 / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-6)  # Lautstärke je Atemzug, nicht je Satz
     words = json.load(open(C / f'{k}.json')); q = 0; s0 = 0.0
     for n, l in enumerate(g['parts']):
@@ -64,7 +78,7 @@ for l, x, words in segs:
     loud = np.where(np.abs(x) > 0.008)[0]; a = max(0, loud[0] - int(.04 * SR)); b = min(len(x), loud[-1] + int(.12 * SR))
     x = x[a:b].copy(); x[:300] *= np.linspace(0, 1, 300); r = min(len(x), int(.06 * SR)); x[-r:] *= np.linspace(1, 0, r)
     # Pausen im Satz kürzen (Tempo), Wortzeiten mitziehen
-    keep = 0.45 if l.get('quiet') else 0.24; h = int(.01 * SR)
+    keep = ST.get('pause') and ST['pause'] + .15 * bool(l.get('quiet')) or (0.45 if l.get('quiet') else 0.24); h = int(.01 * SR)
     e = np.array([np.max(np.abs(x[q:q + h])) for q in range(0, len(x), h)]) < 0.008; cuts = []; q = 0
     while q < len(e):
         r = q
@@ -92,5 +106,5 @@ for l, x, words in segs:
 v = np.concatenate(chunks); n = int(t * FPS)
 hop = SR / FPS; env = [float(np.sqrt(np.mean(v[int(f * hop):int((f + 1) * hop)] ** 2) + 1e-12)) for f in range(n)]
 with wave.open(str(OUT / 'voice.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes())
-json.dump({'title': S['title'], 'keys': S['keys'], 'fps': FPS, 'frames': n, 'duration': t, 'env': [round(e, 4) for e in env], 'lines': lines}, open(OUT / 'plan.json', 'w'), ensure_ascii=False)
+json.dump({'style': ST, 'title': S['title'], 'keys': S['keys'], 'fps': FPS, 'frames': n, 'duration': t, 'env': [round(e, 4) for e in env], 'lines': lines}, open(OUT / 'plan.json', 'w'), ensure_ascii=False)
 print(f'{len(L)} Zeilen, {t:.1f} s, {sum(len(l["words"]) for l in lines) / t * 60:.0f} Wörter/min')

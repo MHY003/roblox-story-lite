@@ -26,7 +26,7 @@ T, tens = [], 1
 for l in L: tens = l.get('tension', tens); T.append(tens)
 def at(t):
     i = max(i for i, l in enumerate(L) if l['t0'] <= t + 1e-6); return T[i], L[i].get('quiet', False)
-m = np.zeros(N + SR * 6); beat = 60 / 104; prog = [(50, 53, 57), (46, 50, 53), (43, 46, 50), (45, 49, 52)]; maj = [(53, 57, 60), (48, 52, 55)]
+m = np.zeros(N + SR * 6); calm = (P.get('style') or {}).get('calm'); beat = 60 / (72 if calm else 104); prog = [(50, 53, 57), (46, 50, 53), (43, 46, 50), (45, 49, 52)]; maj = [(53, 57, 60), (48, 52, 55)]
 for b in range(int(P['duration'] / (4 * beat)) + 1):
     t0 = b * 4 * beat; k, _ = at(t0); ch = maj[b % 2] if k == 0 else prog[b % 4]
     for n in ch: put(m, note(n, 4 * beat + .8, 'pad', .10), t0)
@@ -36,9 +36,10 @@ for b in range(int(P['duration'] / (4 * beat)) + 1):
         k, quiet = at(t)
         if quiet: continue
         ch = maj[b % 2] if k == 0 else prog[b % 4]
-        put(m, note(ch[[0, 1, 2, 1][q % 4]] + 12, .5, 'pluck', .10 + .015 * k), t)
-        if k >= 2: put(m, note(ch[0] - 12, .4, 'pulse', .20 + .04 * k), t)
-        if k >= 3: put(m, note(ch[[2, 0, 1, 2][q % 4]] + 24, .4, 'pluck', .06), t + beat / 4)
+        put(m, note(ch[[0, 1, 2, 1][q % 4]] + 12, 1.1 if calm else .5, 'bell' if calm else 'pluck', .07 if calm else .10 + .015 * k), t)
+        if calm and q in (0, 5): put(m, note(ch[[2, 1][q > 0]] + 24, 1.6, 'bell', .05), t)
+        if k >= (3 if calm else 2): put(m, note(ch[0] - 12, .4, 'pulse', .20 + .04 * k), t)
+        if k >= 3 and not calm: put(m, note(ch[[2, 0, 1, 2][q % 4]] + 24, .4, 'pluck', .06), t + beat / 4)
         if k >= 4 and q % 4 in (0, 1): put(m, note(33, .5, 'pulse', .5), t)
         if k == 0: put(m, note(ch[q % 3] + 24, .8, 'bell', .08), t)
 fx = np.zeros(len(m))

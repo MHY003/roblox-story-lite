@@ -1,0 +1,54 @@
+{
+ "title": "Leo sucht Mia",
+ "engine": "qwen",
+ "voices": {
+  "erzaehler": {"design": "Native German speaker, standard High German, no foreign accent. Male audiobook narrator in his thirties, warm intimate voice close to the microphone, emotional, gentle, suspenseful, unhurried, natural breaths.", "ref": "Weißt du, manchmal passiert etwas, das alles verändert. Er stand da, ganz allein, und hatte nur noch einen einzigen Gedanken: Hoffentlich ist es nicht zu spät.", "seed": 7},
+  "leo": {"design": "Male, 32, native German speaker from Hannover. Normal low male speaking voice, honest, warm, a little shaky with worry. Natural everyday talking.", "ref": "Bitte, du musst mir glauben. Ich habe überall gesucht, wirklich überall. Ich weiß einfach nicht mehr weiter.", "seed": 11},
+  "nadine": {"design": "Native German woman, mid thirties, standard High German, soft slightly husky voice, close to tears, regretful and frightened, realistic film acting.", "ref": "Es tut mir so leid. Ich hatte solche Angst, und dann habe ich einen Fehler gemacht. Bitte, hör mir einfach zu.", "seed": 7},
+  "mia": {"design": "Kleines deutsches Mädchen, fünf Jahre alt, sehr hohe, zarte Kinderstimme, schüchtern und traurig, spricht leise und langsam.", "ref": "Ich hab euch beide so lieb. Könnt ihr bitte aufhören zu streiten? Ich will doch nur nach Hause.", "seed": 21}
+ },
+ "style": { "calm": true, "fade": 0.35, "pause": 0.45 },
+ "keys": ["Leo", "Tochter", "Mia", "geweint", "Immer", "20", "15", "Gericht", "Flugticket", "Zeichnung", "A", "B", "Kommentare", "Nadine", "weggelaufen", "Spielhaus", "Schaukel", "leer", "Drei", "Hand", "zusammen", "Wahrheit", "Schweigen", "10.000"],
+ "lines": [
+  { "scene": "strasse", "clock": "18:10", "cast": ["leo"], "tension": 1,
+    "who": "erzaehler", "say": "Das ist Leo. Vor zehn Minuten hat ihn seine Tochter angerufen.", "shot": "leo", "face": { "leo": "worried" }, "pose": { "leo": "phone" }, "card": { "kind": "photo", "title": "MIA, 6", "on": "Tochter" }, "gap": 0.35 },
+  { "who": "erzaehler", "say": "Mia ist sechs Jahre alt. Und sie hat geweint.", "shot": "leo", "face": { "leo": "sad" }, "pose": { "leo": "heart" }, "card": { "kind": "photo", "title": "MIA, 6", "hold": true }, "gap": 0.5 },
+  { "who": "mia", "say": "Papa? Mama sagt, wir fliegen heute weg. Für immer.", "shot": "leo", "phoneVoice": true, "quiet": true, "face": { "leo": "shock" }, "pose": { "leo": "call" }, "card": { "kind": "call", "title": "MIA", "sub": "vor 10 Minuten", "on": "Papa" }, "gap": 0.6 },
+  { "who": "erzaehler", "say": "Der Flug geht um 20 Uhr 15. Leo hat also zwei Stunden, um seine Tochter zu finden.", "shot": "leo", "face": { "leo": "worried" }, "pose": { "leo": "down" }, "deadline": { "on": "20", "label": "ABFLUG UM 20:15", "target": "20:15" }, "gap": 0.7 },
+
+  { "scene": "wohnung", "clock": "18:52", "place": "NADINES WOHNUNG", "cast": ["leo"], "tension": 2,
+    "who": "erzaehler", "say": "Er fährt sofort zu Nadine, Mias Mutter. Die Tür steht offen, aber es ist niemand da.", "shot": "all", "face": { "leo": "worried" }, "pose": { "leo": "down" }, "gap": 0.5 },
+  { "who": "erzaehler", "say": "Auf dem Küchentisch liegen zwei Dinge. Ein Flugticket nach Lissabon.", "shot": "leo", "face": { "leo": "think" }, "pose": { "leo": "paper" }, "card": { "kind": "ticket", "title": "LISSABON", "on": "Flugticket" }, "gap": 0.45 },
+  { "who": "erzaehler", "say": "Und eine Zeichnung von Mia. Ein rotes Haus, ein Baum und eine Schaukel.", "shot": "leo", "face": { "leo": "think" }, "pose": { "leo": "paper" }, "card": { "kind": "drawing", "on": "Zeichnung" }, "gap": 0.7 },
+  { "who": "erzaehler", "say": "Jetzt bist du dran. Wo würdest du zuerst suchen?", "shot": "leo", "face": { "leo": "worried" }, "pose": { "leo": "open" }, "quiet": true, "gap": 0.3 },
+  { "who": "erzaehler", "say": "Am Flughafen? Das ist A. Oder beim roten Haus? Das ist B. Schreib es in die Kommentare.", "shot": "leo", "face": { "leo": "worried" }, "pose": { "leo": "open" }, "quiet": true, "card": { "kind": "choice", "a": "FLUGHAFEN", "b": "ROTES HAUS", "onA": "Flughafen", "onB": "roten", "timer": 3 }, "gap": 3.4 },
+  { "who": "leo", "say": "Das Ticket ist eindeutig. Ich muss zum Flughafen!", "shot": "leo", "face": { "leo": "angry" }, "pose": { "leo": "point" }, "gap": 0.6 },
+
+  { "scene": "flughafen", "clock": "19:38", "place": "FLUGHAFEN", "cast": ["leo", "nadine"], "tension": 3,
+    "who": "erzaehler", "say": "Um kurz nach halb acht rennt Leo durch die Halle. Und dann sieht er sie.", "shot": "leo", "face": { "leo": "scared" }, "pose": { "leo": "down" }, "gap": 0.35 },
+  { "who": "erzaehler", "say": "Nadine. Mit zwei Koffern. Aber ohne Mia.", "shot": "nadine", "face": { "nadine": "scared" }, "pose": { "nadine": "down" }, "gap": 0.5 },
+  { "who": "leo", "say": "Nadine! Wo ist unsere Tochter?", "shot": "two", "face": { "leo": "angry", "nadine": "scared" }, "pose": { "leo": "point", "nadine": "down" }, "gap": 0.35 },
+  { "who": "nadine", "say": "Wieso fragst du mich das? Ich dachte, sie ist bei dir!", "shot": "nadine", "face": { "nadine": "shock" }, "pose": { "nadine": "open" }, "quiet": true, "gap": 0.7 },
+  { "who": "erzaehler", "say": "Leo glaubt ihr kein Wort. Doch dann sieht er ihre Hände. Sie zittern.", "shot": "two", "face": { "leo": "think", "nadine": "sad" }, "pose": { "leo": "down", "nadine": "heart" }, "quiet": true, "gap": 0.5 },
+  { "who": "nadine", "say": "Sie ist weggelaufen, Leo. Vor einer Stunde. Sie wollte nicht ohne dich fliegen.", "shot": "nadine", "face": { "nadine": "cry" }, "pose": { "nadine": "hands" }, "deadline": { "on": "weggelaufen", "label": "MIA IST ALLEIN", "text": "SEIT 1 STUNDE" }, "gap": 0.7 },
+  { "who": "erzaehler", "say": "Mia ist also gar nicht am Flughafen. Sie ist ganz allein da draußen. Im Dunkeln.", "shot": "leo", "face": { "leo": "scared" }, "pose": { "leo": "hands" }, "gap": 0.7 },
+  { "who": "erzaehler", "say": "Da fällt Leo die Zeichnung wieder ein. Schau sie dir noch einmal genau an. Was hat er übersehen?", "shot": "leo", "face": { "leo": "think" }, "pose": { "leo": "paper" }, "quiet": true, "card": { "kind": "drawing", "big": true, "on": "Zeichnung", "timer": 3 }, "gap": 3.3 },
+  { "who": "erzaehler", "say": "Drei Menschen. Hand in Hand. Mama, Papa und Mia.", "shot": "leo", "face": { "leo": "sad" }, "pose": { "leo": "paper" }, "quiet": true, "card": { "kind": "drawing", "big": true, "hold": true, "circle": "Drei" }, "gap": 0.6 },
+  { "who": "leo", "say": "Das ist kein Haus. Das ist das Spielhaus im Park! Da waren wir früher immer zusammen.", "shot": "two", "face": { "leo": "shock", "nadine": "shock" }, "pose": { "leo": "finger", "nadine": "heart" }, "gap": 0.4 },
+  { "who": "erzaehler", "say": "Wenn du B geschrieben hast, hattest du von Anfang an recht.", "shot": "two", "face": { "leo": "worried", "nadine": "worried" }, "card": { "kind": "choice", "a": "FLUGHAFEN", "b": "ROTES HAUS", "win": "B", "on": "B" }, "gap": 0.7 },
+
+  { "scene": "park", "clock": "20:15", "place": "STADTPARK", "cast": ["leo", "nadine"], "tension": 3,
+    "who": "erzaehler", "say": "20 Uhr 15. Das Flugzeug hebt ab. Ohne Nadine und ohne Mia.", "shot": "sky", "face": { "leo": "scared", "nadine": "scared" }, "deadline": { "t": 1, "label": "MIA IST ALLEIN", "text": "SEIT 1 STD 40 MIN" }, "gap": 0.5 },
+  { "who": "leo", "say": "Mia! Mia, wo bist du?", "shot": "two", "face": { "leo": "scared", "nadine": "scared" }, "pose": { "leo": "hands", "nadine": "heart" }, "gap": 0.6 },
+  { "who": "erzaehler", "say": "Keine Antwort. Nur die Schaukel bewegt sich. Aber sie ist leer.", "shot": "swing", "quiet": true, "gap": 0.9 },
+  { "who": "erzaehler", "say": "Und dann, ganz leise, aus dem kleinen roten Spielhaus.", "shot": "house", "quiet": true, "gap": 0.5 },
+  { "who": "mia", "say": "Papa? Mama? Seid ihr beide da?", "shot": "house", "quiet": true, "peek": true, "gap": 0.6 },
+  { "scene": "park2", "cast": ["leo", "mia", "nadine"], "tension": 0,
+    "who": "leo", "say": "Ja, mein Schatz. Wir sind beide da.", "shot": "three", "face": { "leo": "cry", "mia": "sad", "nadine": "cry" }, "pose": { "leo": "heart", "mia": "down", "nadine": "heart" }, "deadline": { "done": true, "label": "GEFUNDEN" }, "gap": 0.5 },
+  { "who": "mia", "say": "Ich wollte doch nur, dass ihr einmal zusammen nach mir sucht.", "shot": "mia", "face": { "mia": "sad" }, "pose": { "mia": "heart" }, "deadline": { "off": true }, "gap": 1.0 },
+  { "who": "erzaehler", "say": "Hier könnte die Geschichte zu Ende sein. Aber dann nimmt Nadine Leo zur Seite.", "shot": "three", "tension": 1, "face": { "leo": "happy", "mia": "happy", "nadine": "sad" }, "pose": { "leo": "down", "mia": "down", "nadine": "heart" }, "gap": 0.5 },
+  { "who": "nadine", "say": "Leo, die 10.000 Euro an deinen Chef, damit er dich feuert. Das war ich. Ich hatte solche Angst, Mia zu verlieren.", "shot": "nadine", "tension": 2, "face": { "nadine": "cry" }, "pose": { "nadine": "heart" }, "gap": 0.8 },
+  { "who": "erzaehler", "say": "Morgen früh um neun fragt ihn das Gericht. Sagt Leo die Wahrheit, verliert Mia ihre Mama. Schweigt er, verliert er vielleicht Mia.", "shot": "leo", "face": { "leo": "sad" }, "pose": { "leo": "down" }, "deadline": { "on": "Gericht", "label": "GERICHT", "text": "MORGEN 9:00" }, "gap": 0.7 },
+  { "who": "erzaehler", "say": "Was würdest du an seiner Stelle tun? Wahrheit oder Schweigen? Schreib es in die Kommentare.", "shot": "leo", "quiet": true, "face": { "leo": "worried" }, "pose": { "leo": "open" }, "card": { "kind": "choice", "a": "WAHRHEIT", "b": "SCHWEIGEN", "letters": false, "onA": "Wahrheit", "onB": "Schweigen" }, "gap": 1.8 }
+ ]
+}
