@@ -42,7 +42,7 @@ X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32))
 MOVES={'rein':(1.05,.16,0,0,0,0),'raus':(1.17,-.11,0,0,0,0),'links':(1.13,.03,70,-70,0,0),'rechts':(1.13,.03,-70,70,0,0),'hoch':(1.14,.03,0,0,-80,80),'runter':(1.14,.03,0,0,80,-80),'schock':(1.02,.34,0,0,0,0)}
 def welle(t,a): return a*(math.sin(t*7.3)+.6*math.sin(t*12.7+1)+.4*math.sin(t*19.1+2))/2
 def klumpen(n):
-    im=cv2.imread(f'bilder/{n}.png').astype(np.float32); b,g,r=im[...,0],im[...,1],im[...,2]; a=np.clip((np.maximum(r,b)*1.0-g+25)/50,0,1); im[...,1]=np.minimum(g,np.maximum(r,b)); a=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3))),(0,0),1)
+    im=cv2.imread(f'bilder/{n}.png').astype(np.float32); b,g,r=im[...,0],im[...,1],im[...,2]; a=np.clip((r-g-8)/45,0,1); im[...,1]=np.minimum(g,np.maximum(r,b)); a=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3))),(0,0),1)
     y,x=np.where(a>.5); m=slice(max(0,y.min()-6),y.max()+6),slice(max(0,x.min()-6),x.max()+6); return np.dstack([im[m],a[m]*255])
 def lege(fr,sp,x,y,s,r,weich=0,vy=0):
     h,w=sp.shape[:2]; M=cv2.getRotationMatrix2D((w/2,h/2),r,s); q=int(math.hypot(w,h)*s)+8+int(abs(vy)); M[0,2]+=q/2-w/2; M[1,2]+=q/2-h/2
@@ -83,12 +83,13 @@ class Film:
         fr=cv2.remap(B.im,mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
         for q in range(z.get('regen',0)):
             r=np.random.default_rng(k*100+q); P=.55+.5*r.random(); f=((u+P*r.random())%P)/P; g2=.25+r.random()**2*.9; m=s.kl[q%len(s.kl)]; y=-300+(H+600)*(f**1.4); x=W*r.random()+ (r.random()-.5)*200*f
+            if z.get('frei'): x=(x*.2-40) if q%2 else W-x*.2+40   # Gesicht in der Mitte bleibt frei
             lege(fr,m,x,y,g2*520/max(m.shape[:2]),r.random()*360+f*200*(r.random()-.5),weich=max(0,(g2-.75)*14),vy=g2*34)
         if z.get('rauch'):  # Dunst zieht durchs Bild
             r=np.random.default_rng(3); n=cv2.resize(r.random((14,9),np.float32),(W,H*2),interpolation=cv2.INTER_CUBIC); o=int(t*90)%H; m=np.clip(n[o:o+H]-.45,0,1)[...,None]*z['rauch']; fr=np.clip(fr*(1-m)+np.array(z.get('rauchfarbe',[205,212,216]))*m,0,255).astype(np.uint8)
         fr=fr.astype(np.float32)*s.vig; bl=math.exp(-u*(7 if z.get('blitz') else 1e9)) if z.get('blitz') else 0
         if bl>.01: fr=fr*(1-bl)+np.array([190,235,255])*bl*1.05
-        fr=(fr-128)*1.06+131+np.random.default_rng(int(t*F)).normal(0,4.2,(H//2,W//2)).astype(np.float32).repeat(2,0).repeat(2,1)[...,None]
+        fr=(fr-128)*1.06+131+np.random.default_rng(int(t*F)).normal(0,3,(H//2,W//2)).astype(np.float32).repeat(2,0).repeat(2,1)[...,None]
         fr=np.clip(fr,0,255).astype(np.uint8)
         for a,b,x in s.cap:
             if a<=t<b:
@@ -104,7 +105,7 @@ class Film:
         else: d.text((360,109),'+ FOLGEN',font=f,anchor='mm',fill=c)
         SCH['knopf',ja]=np.array(im).astype(np.float32)[...,[2,1,0,3]]; return SCH['knopf',ja]
 def teil(a,b,o):
-    f=Film(); p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-threads','1','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE)
+    f=Film(); p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-c:v','libx264','-preset','veryfast','-crf','23','-threads','1','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE)
     for i in range(a,b): p.stdin.write(f.frame(i/F).tobytes())
     p.stdin.close(); assert p.wait()==0
 if __name__=='__main__':

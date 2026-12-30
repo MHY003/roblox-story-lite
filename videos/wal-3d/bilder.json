@@ -7,19 +7,28 @@
  "held": "a living realistic human skeleton character with big round expressive eyeballs, wearing a bright yellow raincoat and a red beanie",
  "bilder": {
   "01": "Extreme close-up of HELD, terrified, jaw wide open, looking up at the sky, big chunks of pink blubber falling from the sky around him, sandy beach and grey ocean behind.",
-  "02": "Low angle wide shot of an enormous dead sperm whale lying on a sandy beach, HELD standing small in front of it seen from behind, dramatic scale, waves behind.",
+  "02": {
+   "p": "Side view of an enormous dead sperm whale with a huge square blunt head, narrow lower jaw, tiny closed eye, wrinkled dark grey skin and tail fluke, lying on its belly on a wide sandy beach, filling the frame. In the foreground a small person in a yellow raincoat and red beanie seen from behind looks at it. Waves behind.",
+   "seed": 3
+  },
   "03": "Close-up of HELD pinching his nose hole with bony fingers, disgusted, flies buzzing around, huge dark whale skin wall behind him.",
   "04": "Close-up of a proud 1970s highway engineer man with white hard hat, orange vest and mustache, grinning confidently and raising one finger as if having a genius idea, beach behind.",
   "05": "Close-up of hands of a construction worker holding a bundle of red dynamite sticks with a fuse toward the camera, a giant dead whale blurred in the background on the beach.",
   "06": "Close-up of a worried 1970s man in a brown suit on a beach, eyes wide, shouting a warning with both hands raised toward the camera.",
   "07": "A huge pile of twenty wooden crates full of red dynamite sticks stacked on a sandy beach next to a giant dead sperm whale, workers with hard hats carrying more crates.",
-  "08": "HELD standing next to an absurdly tall stack of wooden dynamite crates on the beach, looking directly into the camera with a doubtful raised eyebrow expression.",
+  "08": {
+   "p": "Exactly one single character alone: HELD, close-up at the left side, looking at the camera skeptically. Behind at the right an absurdly tall tower of wooden crates filled with red dynamite sticks on the beach.",
+   "seed": 5
+  },
   "09": "Close-up of HELD leaning toward the camera, pointing his bony finger straight at the viewer, excited grin, a giant dead whale on the beach behind him.",
   "10": "Macro close-up of a burning fuse with bright sparks on red dynamite sticks lying in sand, dark blurry whale behind.",
   "11": "Extreme close-up of a 1970s engineer's hands pushing down a red wooden plunger detonator box on a beach, tense moment.",
   "12": "Gigantic explosion on a beach, huge column of sand and orange fire and smoke shooting a hundred meters into the sky, tiny 1970s spectators watching from sand dunes in the foreground.",
   "13": "Crowd of 1970s spectators on sand dunes looking up at the sky in horror, mouths open, large pink chunks of blubber falling toward them from a smoky sky.",
-  "14": "HELD running for his life toward the camera on a beach, screaming, arms up, big pink chunks of blubber crashing into the sand behind him, spectators fleeing, motion blur.",
+  "14": {
+   "p": "HELD with long black rubber boots and yellow rain trousers running for his life straight toward the camera on a beach, screaming with jaw wide open, arms up, big pink chunks of blubber crashing into the sand behind him, spectators fleeing in the background, motion blur.",
+   "seed": 4
+  },
   "15": "A shiny 1970 Oldsmobile sedan car parked in a gravel parking lot near dunes, a gigantic pink chunk of whale blubber falling right above its roof.",
   "16": "A 1970 Oldsmobile sedan with its roof completely crushed flat by a gigantic slab of pink blubber lying on top, broken windows, parking lot near beach dunes.",
   "17": "Extreme close-up of an angry 1970s man in a brown suit, face speckled with sand, staring silently into the camera, crushed car behind him.",
@@ -28,11 +37,8 @@
   "20": "A modern sunny seaside park with a big wooden sign with a carved whale shape on it, no letters, green grass, families, HELD standing beside the sign giving a thumbs up.",
   "21": "Close-up of HELD smiling and winking at the camera, pointing downwards with his bony finger, sunset beach behind.",
   "k1": {
-   "p": "A single chunk of raw pink whale blubber with fatty white marbling, floating, centered, whole object visible, isolated on a perfectly uniform pure bright green chroma key background, studio light."
-  },
-  "k2": {
-   "p": "A single thick slab of raw pink blubber with dark grey skin on one side, floating, centered, whole object visible, isolated on a perfectly uniform pure bright green chroma key background, studio light.",
-   "seed": 11
+   "p": "One irregular torn lumpy chunk of wet pink whale blubber with jagged edges, glossy, flying through the air, centered, whole object visible, no shadow, isolated on a perfectly uniform pure bright green chroma key background.",
+   "seed": 21
   }
  }
 }

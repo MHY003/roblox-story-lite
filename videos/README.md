@@ -99,3 +99,9 @@ Nicht das ganze Skript am Stück sprechen lassen: VoiceDesign verschluckt dann S
 ## Fakten: explodierender Wal und Soldat Bär (nur über Websuche geprüft)
 - Wal, Florence (Oregon), 12.11.1970: acht Tonnen, halbe Tonne Dynamit (20 Kisten), Auto rund 400 m entfernt zerstört, Großteil blieb liegen, Park seit 2020: belegt. 20 Stangen als Rat: „soll“. Auto: je nach Quelle vom Warner selbst oder seinem Vater, deshalb „Familie“.
 - Wojtek: Kauf 1942 im Iran, Bier, Ringen, Schiff nach Italien, Wappen, Zoo Edinburgh: belegt. Offizielle Aufnahme, Beförderung: mehrere Quellen, teils Legende. Munition tragen: umstritten („soll“). Besuche im Zoo: „sollen“. Zigaretten absichtlich weggelassen.
+
+## Kinobild-Stil (ab `wal-3d`)
+
+Fotorealistische Bilder statt Zeichnungen, Skelett in gelber Regenjacke als wiederkehrende Hauptfigur, Du-Perspektive, 40 bis 45 s, Untertitel mit 1 bis 2 Wörtern.
+Ablauf im Videoordner: `script.mjs` → `engine/voice_story.py` + `voice11.py` (Stimme), `bilder.json` → `engine/bilder.py` (Bilder), `engine/film.py tiefe` (Tiefenkarten), `szenen.json` (welches Bild ab welchem Wort) → `engine/klang.py` → `engine/film.py film name.mp4`.
+Realistische KI-Bilder: beim Hochladen auf TikTok den Schalter „KI-generierter Inhalt“ einschalten.
