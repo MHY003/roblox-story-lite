@@ -84,7 +84,7 @@ const SCENES = {
     if (k < .5) { const x = 858 - w / 2, q = w / 170; for (let i = 0; i < 4; i++) line(g, `M${x - 38 * q},${380 + i * 20} h${76 * q}`, '#0006', 8); ell(g, x, 520, 44 * q, 44, '#ffd98a', 6); g.save(); g.translate(x, 523); g.scale(q, 1); text(g, '7', 0, 0, 58, INK); g.restore(); ell(g, x - 52 * q, 690, 11 * q, 14, INK, 0); line(g, `M${x - 20 * q},940 q${20 * q},14 ${44 * q},-6`, '#b5764a', 8) }
   },
   regal(g, t, min, o) { // Verkaufsraum bei Tag; hinter dem Regal die rote Tür
-    const l = o?.line, m = l?.regal, k = m === 'weg' ? 1 : m === 'schiebt' ? (ease((o.u - .5) / 1.1) * .28 + ease((o.u - 2.1) / 1.3) * .72) : 0, auf = l?.tuer ? ease((o.u - l.tuer) / 1.2) : 0
+    const l = o?.line, m = l?.regal, k = m === 'weg' ? 1 : m === 'schiebt' ? (ease((o.u - 1.4) / .9) * .28 + ease((o.u - 3) / 1.2) * .72) : 0, auf = l?.tuer ? ease((o.u - l.tuer) / 1.2) : 0
     wall(g, '#f7e9cf', '#f1d6a9', '#a8432f'); sky(g, -190, 400, 330, 480, 700); line(g, 'M-190,400 h330 v480 h-330 Z M-25,400 v480', INK, 26); line(g, 'M-190,400 h330 v480 h-330 Z M-25,400 v480', '#fdf6e6', 11)
     g.fillStyle = '#e8c48f'; g.fillRect(250, 420, 580, 640); rotTuer(g, 540, 1060)
     if (auf) { g.fillStyle = '#ffe3a1'; const w = 196 * auf; g.fillRect(638 - w, 580, w, 480); shape(g, `M442,580 L${442 + 0 * w},580 L${442 + 196 * (1 - auf) + 1},${580 - 16 * auf} V${1060 + 16 * auf} L442,1060 Z`, '#a82820'); g.globalAlpha = .35 * auf; g.fillStyle = '#ffe3a1'; g.fill(P('M442,1060 H638 L820,1560 H260 Z')); g.globalAlpha = 1 }
