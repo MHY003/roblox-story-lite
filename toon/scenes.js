@@ -56,7 +56,53 @@ function tag(g, t, gericht) { // Straße bei Tag; mit gericht: Säulengebäude
   } else { for (let i = 0; i < 4; i++) { const x = -160 + i * 330; rr(g, x, 540 + (i % 2) * 70, 300, 520 - (i % 2) * 70, 4, ['#e9b48a', '#cfd8b0', '#e7c9d0', '#bcd3dc'][i]); for (let q = 0; q < 4; q++) rr(g, x + 44 + (q % 2) * 130, 660 + (q >> 1) * 150, 80, 92, 4, '#8fc7d6', 7) } tree(g, 500, .9, '#5f9e62'); tree(g, 1010, .8, '#5f9e62') }
   floor(g, '#c9c4bd', '#aaa49c', 'tile'); line(g, 'M-400,1062 H1500', INK, 10)
 }
+function laden(g, t, min, o) { // Marktkorb von außen bei Tag, davor der Bagger
+  tag(g, t, false); const run = o?.line?.motor !== false, sh = run ? Math.sin(t * 38) * 1.6 : 0
+  rr(g, -60, 470, 800, 590, 6, '#f1d6a9'); rr(g, -90, 440, 860, 130, 14, '#a8432f'); rr(g, -74, 455, 828, 100, 8, null, 5); text(g, 'MARKTKORB', 340, 506, 92, '#fff3d0')
+  rr(g, -20, 690, 290, 290, 6, '#bfe0ee'); rr(g, 470, 690, 230, 290, 6, '#bfe0ee'); rr(g, 300, 660, 140, 400, 4, '#7a4a35'); rr(g, 318, 690, 104, 200, 4, '#bfe0ee', 7); ell(g, 418, 900, 9, 9, '#ffd34d', 5)
+  for (const [x, w] of [[-20, 290], [470, 230]]) for (let i = 0; i < w / 58 - .5; i++) rr(g, x + 12 + i * 56, 890, 44, 78, 8, ['#e2653b', '#f2c14e', '#4d9a9c', '#8ed391', '#c65b83'][i % 5], 6)
+  for (let i = 0; i < 14; i++) shape(g, `M${-68 + i * 58},572 h58 v66 q-29,30 -58,0 Z`, i % 2 ? '#fff6e2' : '#d2503c', 6)
+  g.save(); g.translate(585, 792); g.rotate(-.05); rr(g, -104, -62, 208, 124, 6, '#fff6b8', 7); text(g, o?.line?.gerettet ? 'BLEIBT!' : 'ABRISS', 0, -20, 46, o?.line?.gerettet ? '#2f8f6b' : '#c8322a'); text(g, o?.line?.gerettet ? '♥' : 'HEUTE 12:00', 0, 28, 28, INK); g.restore()
+  // Bagger
+  g.save(); g.translate(0, sh); line(g, 'M960,800 L870,560 L740,700', INK, 60); line(g, 'M960,800 L870,560 L740,700', '#f5b921', 42); line(g, 'M930,740 L880,620', '#8b8f9a', 14); shape(g, 'M700,690 L786,690 L776,790 L700,806 L664,760 Z', '#6e7686'); for (let i = 0; i < 3; i++) line(g, `M${676 + i * 22},${776 + i * 12} l-10,24`, INK, 12)
+  rr(g, 900, 800, 380, 170, 20, '#f5b921'); rr(g, 960, 640, 170, 180, 14, '#f5b921'); rr(g, 980, 660, 126, 110, 8, '#8fd0f0', 7); line(g, 'M905,900 H1270', '#c98a12', 10); rr(g, 1180, 730, 30, 76, 6, '#4a4656', 7); g.restore()
+  rr(g, 880, 970, 420, 100, 50, '#3a3a45'); for (let i = 0; i < 5; i++) ell(g, 934 + i * 78, 1020, 27, 27, '#8b8f9a', 7)
+  if (run) for (let i = 0; i < 4; i++) { const q = (t * .6 + i / 4) % 1; g.globalAlpha = .45 * (1 - q); ell(g, 1195 + q * 40, 720 - q * 190, 18 + q * 44, 18 + q * 44, '#8c8a94', 0) } g.globalAlpha = 1
+}
+function altesRegal(g, x) { // das große Regal, das die Tür verdeckt
+  const col = ['#e2653b', '#f2c14e', '#4d9a9c', '#8ed391', '#c65b83', '#7a8fd6']; rr(g, x, 420, 580, 650, 6, '#8a5a3c')
+  for (let r = 0; r < 4; r++) { g.fillStyle = '#5f3b27'; g.fillRect(x + 12, 434 + r * 152, 556, 138); for (let i = 0; i < 8; i++) { const q = x + 26 + i * 67, h = 78 + ((i * 31 + r * 17) % 34), y = 566 + r * 152 - h; if ((i + r) % 3) { rr(g, q, y, 52, h, 6, col[(i + r * 2) % 6], 6); rr(g, q + 8, y + h * .36, 36, h * .32, 3, '#fff8e5', 0) } else { rr(g, q + 15, y - 6, 22, 24, 4, '#fff', 5); rr(g, q + 4, y + 14, 44, h - 14, 14, col[(i * 2 + r) % 6], 6) } } rr(g, x, 566 + r * 152, 580, 18, 3, '#b98457', 7) }
+}
+function rotTuer(g, x, y, k = 1) { g.save(); g.translate(x, y); g.scale(k, k); rr(g, -118, -500, 236, 500, 6, '#7a4a35'); rr(g, -98, -480, 196, 480, 4, '#c8322a'); rr(g, -72, -450, 144, 170, 4, '#a82820', 6); rr(g, -72, -220, 144, 180, 4, '#a82820', 6); ell(g, 0, -366, 42, 42, '#ffd98a', 6); text(g, '7', 0, -363, 58, INK); ell(g, 74, -250, 15, 15, '#e0ac40', 6); ell(g, 74, -212, 6, 8, INK, 0); g.restore() }
 const SCENES = {
+  laden: (g, t, min, o) => laden(g, t, min, o), laden2: (g, t, min, o) => laden(g, t, min, o),
+  buero2: (g, t, min) => SCENES.buero(g, t, min, null, { zu: true }),
+  spind(g, t, min, o) {
+    SCENES.umkleide(g, t, min); const l = o?.line, k = l?.offen ? 1 : l?.oeffnet ? ease((o.u - l.oeffnet) / .9) : 0
+    rr(g, 688, 326, 170, 700, 8, '#8b8f9a'); if (k > .02) { rr(g, 702, 342, 142, 668, 4, '#2a2832', 6); line(g, 'M704,560 H842', '#5b5868', 10); g.save(); g.translate(770, 968); g.rotate(-.12); rr(g, -46, -34, 92, 66, 3, '#fffdf4', 6); rr(g, -36, -26, 72, 46, 2, '#d9b98d', 0); g.restore() }
+    const w = 170 * lerp(1, .22, k), y = 26 * k; shape(g, `M858,326 L${858 + (k > .5 ? 1 : -1) * w * (k > .5 ? .9 : 1)},${326 - y} V${1026 + y} L858,1026 Z`, k > .5 ? '#7d818c' : '#9aa0ab')
+    if (k < .5) { const x = 858 - w / 2, q = w / 170; for (let i = 0; i < 4; i++) line(g, `M${x - 38 * q},${380 + i * 20} h${76 * q}`, '#0006', 8); ell(g, x, 520, 44 * q, 44, '#ffd98a', 6); g.save(); g.translate(x, 523); g.scale(q, 1); text(g, '7', 0, 0, 58, INK); g.restore(); ell(g, x - 52 * q, 690, 11 * q, 14, INK, 0); line(g, `M${x - 20 * q},940 q${20 * q},14 ${44 * q},-6`, '#b5764a', 8) }
+  },
+  regal(g, t, min, o) { // Verkaufsraum bei Tag; hinter dem Regal die rote Tür
+    const l = o?.line, m = l?.regal, k = m === 'weg' ? 1 : m === 'schiebt' ? (ease((o.u - .5) / 1.1) * .28 + ease((o.u - 2.1) / 1.3) * .72) : 0, auf = l?.tuer ? ease((o.u - l.tuer) / 1.2) : 0
+    wall(g, '#f7e9cf', '#f1d6a9', '#a8432f'); sky(g, -190, 400, 330, 480, 700); line(g, 'M-190,400 h330 v480 h-330 Z M-25,400 v480', INK, 26); line(g, 'M-190,400 h330 v480 h-330 Z M-25,400 v480', '#fdf6e6', 11)
+    g.fillStyle = '#e8c48f'; g.fillRect(250, 420, 580, 640); rotTuer(g, 540, 1060)
+    if (auf) { g.fillStyle = '#ffe3a1'; const w = 196 * auf; g.fillRect(638 - w, 580, w, 480); shape(g, `M442,580 L${442 + 0 * w},580 L${442 + 196 * (1 - auf) + 1},${580 - 16 * auf} V${1060 + 16 * auf} L442,1060 Z`, '#a82820'); g.globalAlpha = .35 * auf; g.fillStyle = '#ffe3a1'; g.fill(P('M442,1060 H638 L820,1560 H260 Z')); g.globalAlpha = 1 }
+    line(g, 'M320,280 V-400 M760,280 V-400', INK, 7); rr(g, 240, 280, 600, 108, 18, '#a8432f'); text(g, 'MARKTKORB', 540, 337, 70, '#fff3d0')
+    floor(g, '#d8cfc0', '#b3a794', 'tile'); if (auf) { g.globalAlpha = .5 * auf; g.fillStyle = '#ffe3a1'; g.fill(P('M442,1060 H638 L800,1560 H280 Z')); g.globalAlpha = 1 }
+    altesRegal(g, 250 + 600 * k + (k > 0 && k < 1 ? Math.sin(t * 40) * 2 : 0))
+  },
+  geheim(g, t, min, o) { // Opas vergessenes Büro
+    wall(g, '#8a6a52', '#7a5b45', '#4e382c', '#5f4536'); const li = g.createRadialGradient(330, 700, 40, 330, 700, 760); li.addColorStop(0, '#ffdf9acc'); li.addColorStop(1, '#ffdf9a00'); g.fillStyle = li; g.fillRect(-400, -200, 1900, 1300)
+    rr(g, 770, 420, 230, 260, 6, '#d9a53a'); rr(g, 792, 442, 186, 216, 2, '#f3dfb8', 6); g.save(); g.beginPath(); g.rect(792, 442, 186, 216); g.clip(); g.translate(885, 574); g.scale(.46, .46); hairBack(g, 'opa'); face(g, CAST.opa, { name: 'opa', f: FACES.happy, dir: -1, look: [0, 0], blink: 0, mouth: 0, t: 0 }); g.restore()
+    rr(g, 60, 420, 270, 24, 4, '#5f4030'); for (let i = 0; i < 7; i++) rr(g, 74 + i * 35, 330 + (i * 23) % 26, 30, 90 - (i * 23) % 26, 3, ['#8f3b32', '#3f6b63', '#b98a3a', '#54507e'][i % 4], 6)
+    for (const [x, d] of [[-60, 1], [1130, -1]]) { g.strokeStyle = '#ffffff55'; g.lineWidth = 4; for (let i = 1; i < 5; i++) { g.beginPath(); g.moveTo(x, 200 + i * 50); g.quadraticCurveTo(x + d * i * 26, 200 + i * 26, x + d * i * 50, 200); g.stroke() } }
+    floor(g, '#7d5a40', '#62442f')
+    rr(g, 130, 900, 820, 48, 8, '#a5633f'); rr(g, 170, 948, 200, 210, 4, '#8a4f33'); rr(g, 710, 948, 200, 210, 4, '#8a4f33'); ell(g, 270, 1040, 10, 10, '#ffd34d', 5); ell(g, 810, 1040, 10, 10, '#ffd34d', 5)
+    line(g, 'M330,896 V770', INK, 22); line(g, 'M330,896 V770', '#c9a24a', 9); shape(g, 'M268,776 L296,690 H364 L392,776 Z', '#3f8f6b'); rr(g, 288, 884, 84, 20, 6, '#c9a24a', 7)
+    g.save(); g.translate(560, 890); g.rotate(-.04); rr(g, -96, -22, 192, 34, 3, '#fff8df', 7); ell(g, 0, -6, 13, 11, '#a8322a', 5); g.restore(); rr(g, 760, 856, 110, 44, 4, '#54507e', 7); rr(g, 770, 826, 90, 32, 4, '#8f3b32', 7)
+    for (let i = 0; i < 26; i++) { const x = 60 + (i * 173 + t * (6 + i % 5)) % 960, y = 300 + (i * 97 + t * (9 + i % 4)) % 700; g.globalAlpha = .28 + .2 * Math.sin(t + i); ell(g, x, y, 4, 4, '#fff0c4', 0) } g.globalAlpha = 1
+  },
   strasse_tag: (g, t) => tag(g, t, false), gehweg: (g, t) => tag(g, t, true), gehweg2: (g, t) => tag(g, t, true),
   gericht(g, t, min, solo, o) {
     wall(g, '#d9b98d', '#c69f6f', '#5a3426', '#8a5539'); for (const x of [-60, 900]) { sky(g, x, 330, 220, 400, 540); line(g, `M${x},330 h220 v400 h-220 Z M${x + 110},330 v400`, INK, 24); line(g, `M${x},330 h220 v400 h-220 Z M${x + 110},330 v400`, '#fff6e2', 10) }
@@ -86,7 +132,7 @@ const SCENES = {
     floor(g, '#d5dae3', '#b4bccb', 'tile'); suitcase(g, 985, 1300, '#e2653b'); suitcase(g, 1090, 1322, '#4d9a9c')
   },
   park, park2: park,
-  buero(g, t, min) {
+  buero(g, t, min, solo, o) {
     wall(g, '#f3dfb8', '#ecc994', '#8a5a3c', '#b98457')
     sky(g, 40, 330, 380, 420, min); line(g, 'M40,330 h380 v420 h-380 Z M230,330 v420 M40,540 h380', INK, 26); line(g, 'M40,330 h380 v420 h-380 Z M230,330 v420 M40,540 h380', '#fdf6e6', 11); rr(g, 14, 748, 432, 28, 6, '#fdf6e6')
     for (let i = 0; i < 4; i++) rr(g, 28, 300 + i * 17, 404, 13, 4, '#d9b183', 5)
@@ -94,8 +140,9 @@ const SCENES = {
     // Chef lobt sich selbst
     rr(g, 690, 330, 200, 236, 6, '#8a5a3c'); rr(g, 710, 350, 160, 196, 2, '#fff6df', 6); text(g, 'CHEF DES JAHRES', 790, 372, 15, INK); g.save(); g.translate(790, 462); g.scale(.36, .36); hairBack(g, 'brandt'); face(g, CAST.brandt, { name: 'brandt', f: FACES.smug, dir: 1, look: [0, 0], blink: 0, mouth: 0, t: 0 }); g.restore()
     // Tresor, offen und leer
-    rr(g, 730, 700, 300, 330, 14, '#6e7686'); rr(g, 756, 726, 248, 278, 8, '#22252f', 8); line(g, 'M760,862 H1000', '#555c6b', 12); rr(g, 786, 838, 34, 20, 3, '#8ed391', 5)
-    shape(g, 'M1030,706 L1160,672 L1160,1052 L1030,1024 Z', '#858da0'); ell(g, 1098, 862, 34, 42, '#c9ced9', 8); line(g, 'M1098,826 V898 M1068,862 H1128', INK, 8); text(g, 'LEER!', 880, 930, 44, '#f04b3e')
+    if (o?.zu) { rr(g, 730, 700, 310, 330, 14, '#6e7686'); rr(g, 754, 724, 262, 282, 10, '#858da0', 8); ell(g, 880, 850, 62, 62, '#c9ced9', 8); line(g, 'M880,796 V904 M826,850 H934', INK, 12); ell(g, 880, 850, 20, 20, '#8b8f9a', 6); ell(g, 966, 950, 15, 15, '#e0ac40', 6); ell(g, 966, 950, 5, 7, INK, 0); for (const y of [770, 940]) rr(g, 742, y, 18, 44, 4, '#5b6170', 6) }
+    else { rr(g, 730, 700, 300, 330, 14, '#6e7686'); rr(g, 756, 726, 248, 278, 8, '#22252f', 8); line(g, 'M760,862 H1000', '#555c6b', 12); rr(g, 786, 838, 34, 20, 3, '#8ed391', 5)
+    shape(g, 'M1030,706 L1160,672 L1160,1052 L1030,1024 Z', '#858da0'); ell(g, 1098, 862, 34, 42, '#c9ced9', 8); line(g, 'M1098,826 V898 M1068,862 H1128', INK, 8); text(g, 'LEER!', 880, 930, 44, '#f04b3e') }
     floor(g, '#c98f5e', '#a56d42')
     // Schreibtisch
     rr(g, -160, 890, 330, 46, 8, '#8a4f33'); rr(g, -140, 936, 290, 200, 4, '#a5633f'); rr(g, 20, 960, 110, 56, 6, '#8a4f33', 7); ell(g, 75, 988, 9, 9, '#ffd34d', 5); rr(g, 20, 744, 138, 104, 10, '#2b2f3c'); rr(g, 34, 758, 110, 76, 4, '#7fd3e6', 0); line(g, 'M88,848 V886 M54,888 H124', INK, 16)
@@ -136,7 +183,7 @@ function cctv(g, w, h, t, focus, k, frozen) { // Aufnahme: Person von hinten in 
   if (Math.sin(t * 7) > -.3) ell(g, -w / 2 + 34, -h / 2 + 32, 10, 10, '#ff4338', 0); text(g, 'REC', -w / 2 + 54, -h / 2 + 33, 25, '#fff', 'left'); text(g, '06:12', w / 2 - 22, -h / 2 + 33, 25, '#fff', 'right')
   if (focus && k > .6) { g.lineWidth = 9; g.strokeStyle = '#ff4338'; g.beginPath(); g.ellipse(0, 0, focus === 'watch' ? 84 : 96, 74, 0, 0, 7 * clamp((k - .6) / .4)); g.stroke() } g.restore(); rr(g, -w / 2, -h / 2, w, h, 12, null, 8)
 }
-const CARD_H = { money: 236, photo: 330, list: 300, envelope: 290, cctv: 400, deleted: 400, phonecam: 380, bank: 280, call: 250, ticket: 280, key: 320, note: 330, follow: 250, drawing: 360, choice: 260 }
+const CARD_H = { money: 236, photo: 330, list: 300, envelope: 290, cctv: 400, deleted: 400, phonecam: 380, bank: 280, call: 250, ticket: 280, key: 320, note: 330, follow: 250, opafoto: 400, urkunde: 400, drawing: 360, choice: 260 }
 function card(g, c, t, k) { // k: Sekunden seit Erscheinen
   if (c.kind === 'money') { frame(g, 540, 236, c.title); text(g, c.big, 0, 12, 88, '#c8322a'); text(g, c.sub, 0, 82, 29, '#5a5563') }
   if (c.kind === 'photo') { g.translate(0, -26); g.scale(.84, .84); g.rotate(-.035); rr(g, -142, -157, 300, 330, 8, '#0004', 0); rr(g, -150, -165, 300, 330, 8, '#fffdf7', 10); g.save(); const p = new Path2D(); p.rect(-128, -143, 256, 232); g.clip(p); g.fillStyle = '#9fd8ef'; g.fillRect(-128, -143, 256, 232); ell(g, 78, -98, 30, 30, '#ffe07a', 0); ell(g, 0, 140, 260, 90, '#8ed391', 0); drawChar(g, { name: 'mia', x: 0, y: 240, s: .56, dir: 1, f: FACES.happy, pose: ['down', 'down', 1], mouth: .5, blink: 0, look: [0, 0], t: 1 }); g.restore(); rr(g, -128, -143, 256, 232, 2, null, 7); text(g, c.title, 0, 128, 42, INK) }
@@ -146,7 +193,15 @@ function card(g, c, t, k) { // k: Sekunden seit Erscheinen
   if (c.kind === 'deleted') { const off = k < .22; if (off) cctv(g, 660, 400, t, null, 0); else { rr(g, -330, -200, 660, 400, 12, '#15151b', 8); g.globalAlpha = .12; for (let i = 0; i < 60; i++) { g.fillStyle = '#fff'; g.fillRect(-320 + ((i * 97 + t * 900) % 560), -190 + (i * 53) % 370, 80, 4) } g.globalAlpha = 1; g.save(); g.rotate(-.07); rr(g, -270, -62, 540, 124, 14, '#c8322a', 9); text(g, c.big, 0, 4, 84, '#fff'); g.restore() } }
   if (c.kind === 'phonecam') { rr(g, -318, -178, 652, 380, 44, '#0004', 0); rr(g, -326, -190, 652, 380, 44, '#22222c', 9); g.save(); g.translate(-10, 0); g.scale(.86, .86); cctv(g, 610, 390, t, null, 0); g.restore(); ell(g, 290, 0, 15, 15, '#fff', 0); rr(g, -190, 108, 360, 56, 12, '#2f8f6b', 7); text(g, c.title, -10, 137, 34, '#fff') }
   if (c.kind === 'key') { rr(g, -252, -150, 520, 320, 20, '#0004', 0); rr(g, -260, -160, 520, 320, 20, '#f3dfb8', 10); g.save(); g.rotate(-.12 + Math.sin(t * 2) * .03); const kx = d => { line(g, d, INK, 44); line(g, d, '#d9a53a', 24) }; kx('M-40,0 H170 M110,0 V52 M160,0 V64'); g.strokeStyle = INK; g.lineWidth = 48; g.beginPath(); g.arc(-96, 0, 56, 0, 7); g.stroke(); g.strokeStyle = '#d9a53a'; g.lineWidth = 28; g.stroke(); line(g, 'M-126,-28 q14,-22 38,-22', '#ffe7a3', 8); g.restore() }
-  if (c.kind === 'note') { g.rotate(-.02); rr(g, -322, -154, 660, 330, 4, '#0004', 0); rr(g, -330, -165, 660, 330, 4, '#fff8df', 9); for (let i = 0; i < 4; i++) line(g, `M-290,${-62 + i * 60} H290`, '#d9c79a', 4); text(g, 'Der Marktkorb hat', 0, -92, 50, '#2f3b66'); text(g, 'mir nie gehört.', 0, -30, 50, '#2f3b66'); if (k > 1.5) text(g, 'Er gehört dir, Leo.', 0, 62, 58, '#c8322a') }
+  if (c.kind === 'key' && c.num) { g.save(); g.rotate(-.12 + Math.sin(t * 2) * .03); ell(g, -96, 0, 42, 42, '#fff6df', 6); text(g, c.num, -96, 4, 64, '#c8322a'); g.restore() }
+  if (c.kind === 'opafoto') { // altes Foto: Opa und der kleine Leo; dahinter die rote Tür, ganz am Rand noch ein Kind
+    g.rotate(-.015); rr(g, -322, -188, 660, 400, 6, '#0004', 0); rr(g, -330, -200, 660, 400, 6, '#fffdf4', 9); g.save(); g.beginPath(); g.rect(-306, -178, 612, 332); g.clip(); g.fillStyle = '#ecd3a2'; g.fillRect(-306, -178, 612, 332); for (let i = 0; i < 8; i++) { g.fillStyle = '#e3c58d'; g.fillRect(-306 + i * 84, -178, 42, 332) }
+    g.save(); g.translate(-330, -240); g.scale(.36, .36); altesRegal(g, 20); g.restore(); rotTuer(g, 118, 146, .5); g.fillStyle = '#b98f63'; g.fillRect(-306, 130, 612, 40)
+    const F = (n, x, s, y, f, p, d = 1) => drawChar(g, { name: n, kind: true, x, y, s, dir: d, f: FACES[f], pose: [p, p, 1], mouth: 0, blink: 0, look: [0, 0], t: 1 }); F('sandra', 312, .3, 160, 'happy', 'down', -1); F('opa', -96, .5, 160, 'happy', 'down'); F('leo', 18, .29, 162, 'happy', 'down'); g.fillStyle = '#c98a3a2e'; g.fillRect(-306, -178, 612, 332); g.restore(); rr(g, -306, -178, 612, 332, 2, null, 7); text(g, 'Marktkorb, 1998', 0, 178, 30, '#7a6a55')
+    if (c.circleOn && t > c.circleOn) { const [x, y, a, b] = c.ring === 'kind' ? [276, 60, 58, 116] : [118, 20, 82, 142]; g.strokeStyle = '#ff4338'; g.lineWidth = 11; g.beginPath(); g.ellipse(x, y, a, b, 0, -1.5, -1.5 + 6.6 * ease((t - c.circleOn) / .5)); g.stroke() } }
+  if (c.kind === 'urkunde') { rr(g, -302, -188, 620, 400, 6, '#0004', 0); rr(g, -310, -200, 620, 400, 6, '#fdf3d6', 9); rr(g, -288, -178, 576, 356, 4, null, 4); text(g, 'URKUNDE', 0, -128, 62, '#7a2f24'); text(g, 'Der Marktkorb gehört', 0, -62, 38, '#5a4a3c'); text(g, 'LEO', 0, 10, 76, INK); ell(g, 226, 122, 38, 38, '#a8322a', 7); text(g, '★', 226, 124, 36, '#ffd98a')
+    if (c.zwei) { const q = ease((k - .5) / .5); g.globalAlpha = q; text(g, 'und  S', -56, 100, 62, INK); for (let i = 0; i < 5; i++) ell(g, 82 + i * 22, 102 + (i % 2) * 6, 22, 17, '#8d7f9a', 0); ell(g, 118, 108, 60, 15, '#8d7f9a99', 0); g.globalAlpha = 1 } }
+  if (c.kind === 'note') { g.rotate(-.02); rr(g, -322, -154, 660, 330, 4, '#0004', 0); rr(g, -330, -165, 660, 330, 4, '#fff8df', 9); for (let i = 0; i < 4; i++) line(g, `M-290,${-62 + i * 60} H290`, '#d9c79a', 4); const [n1, n2, n3] = c.text || ['Der Marktkorb hat', 'mir nie gehört.', 'Er gehört dir, Leo.']; text(g, n1, 0, -92, 50, '#2f3b66'); text(g, n2, 0, -30, 50, '#2f3b66'); if (k > (c.wait ?? 1.5)) text(g, n3, 0, 62, 58, '#c8322a') }
   if (c.kind === 'follow') { const p = 1 + .02 * Math.sin(t * 5); rr(g, -322, -113, 660, 250, 40, '#0004', 0); rr(g, -330, -125, 660, 250, 40, '#fffaf0', 10); g.save(); g.beginPath(); g.arc(-216, 0, 80, 0, 7); g.fillStyle = '#ffd98a'; g.fill(); g.clip(); g.translate(-216, 18); g.scale(.5, .5); hairBack(g, 'leo'); face(g, CAST.leo, { name: 'leo', f: FACES.happy, dir: 1, look: [0, 0], blink: 0, mouth: 0, t }); g.restore(); ell(g, -216, 0, 80, 80, null, 9); text(g, 'Team Leo', 92, -52, 50, INK); g.save(); g.translate(92, 42); g.scale(p, p); rr(g, -190, -46, 380, 92, 30, '#e2424f', 8); text(g, k > 1.4 ? '♥ FOLGEN' : '+ FOLGEN', 0, 5, 50, '#fff'); g.restore() }
   if (c.kind === 'ticket') { rr(g, -322, -128, 660, 280, 26, '#0004', 0); rr(g, -330, -140, 660, 280, 26, '#fffaf0', 10); g.save(); const p = new Path2D(); p.roundRect(-330, -140, 660, 70, [26, 26, 0, 0]); g.fillStyle = '#2f6fb0'; g.fill(p); g.restore(); rr(g, -330, -140, 660, 280, 26, null, 10); text(g, 'BORDKARTE', -290, -103, 34, '#fff', 'left'); g.setLineDash([12, 12]); line(g, 'M150,-66 V136', INK, 6); g.setLineDash([]); text(g, 'NACH', -290, -34, 28, '#8a8494', 'left'); text(g, c.title, -290, 20, 62, INK, 'left'); text(g, 'NUR HINFLUG', -290, 92, 38, '#c8322a', 'left'); text(g, '20:15', 240, 0, 54, INK); text(g, 'GATE 7', 240, 70, 36, '#5a5563') }
   if (c.kind === 'drawing') { // Kinderzeichnung mit Wachsmalstiften; unten rechts versteckt: drei Menschen Hand in Hand

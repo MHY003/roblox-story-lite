@@ -39,7 +39,7 @@ function hud(g, t, i) {
   const s = LN.slice(0, i + 1).findLast(l => l.sceneStart); if (s && s.place && t - s.t0 < 1.7) pill(g, 540, 1590, `${s.clock} UHR · ${s.place}`, 40, '#fffaf0', INK)
 }
 function frameAt(t) {
-  const g = G; let i = LN.findLastIndex(l => l.t0 <= t + 1e-6); i = Math.max(0, i); const l = LN[i], u = t - l.t0, dur = l.end - l.t0, sh = layout(l), solo = sh.find(c => c.name === l.shot), view = { sky: [430, 560, 1.15, 760], swing: [240, 900, 1.6, 900], house: [830, 880, 1.7, 900], stuhl: [540, 760, 1.45, 900] }[l.shot], calm = PL.style?.calm
+  const g = G; let i = LN.findLastIndex(l => l.t0 <= t + 1e-6); i = Math.max(0, i); const l = LN[i], u = t - l.t0, dur = l.end - l.t0, sh = layout(l), solo = sh.find(c => c.name === l.shot), view = { sky: [430, 560, 1.15, 760], swing: [240, 900, 1.6, 900], house: [830, 880, 1.7, 900], stuhl: [540, 760, 1.45, 900], laden: [560, 800, 1.02, 960], bagger: [900, 800, 1.45, 940], tresor: [880, 850, 1.75, 900], spind: [770, 740, 1.4, 960], tuer: [540, 820, 1.6, 980], tisch: [520, 830, 1.55, 960] }[l.shot], calm = PL.style?.calm
   const env = PL.env[Math.min(PL.env.length - 1, Math.round(t * PL.fps))] || 0, mouth = t <= l.t1 ? clamp((env - .012) / .16) ** .7 : 0
   // Kamera: harter Schnitt, dann langsames Heranfahren; "zoom" gibt einen Stoß am Anfang
   let z = solo ? 1.36 : 1, cx = 540, cy = 960, tx = 540, ty = 960; z *= 1 + .045 * ease(u / Math.max(dur, 2)); if (l.zoom) z *= 1 + .13 * ease(u / .35)
@@ -50,12 +50,12 @@ function frameAt(t) {
   if (l.ring) { const k = ease((u - .25) / .5); z *= 1 + .3 * k; cx += solo.dir * 40 * k; cy += 90 * k } // auf das Handgelenk zu
   const hit = l.zoom && u < .4 ? Math.sin(u * 60) * 7 * (1 - u / .4) : 0
   g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920); g.translate(tx + hit, ty); g.scale(z, z); g.translate(-cx, -cy); g.lineCap = g.lineJoin = 'round'
-  SCENES[l.scene](g, t, PL.clock(t), l.scene.startsWith('park') ? { shot: l.shot, u, line: l, mouth } : solo, { judge: false })
+  SCENES[l.scene](g, t, PL.clock(t), /^(park|laden|spind|regal|geheim)/.test(l.scene) ? { shot: l.shot, u, line: l, mouth } : solo, { judge: false })
   const spx = sh.find(c => c.name === l.who)?.x
   for (const c of sh) {
     if (view || solo && c !== solo) continue // Einzelbild: nur die Hauptfigur, keine angeschnittenen Nachbarn
     const [f, p] = state(c.name, i), prev = i && LN[i - 1].scene === l.scene ? state(c.name, i - 1) : [f, p], talking = c.name === l.who, seed = c.name.length * 1.37 + c.x * .01, bt = (t + seed) % 3.1
-    const tgt = talking ? (l.look && l.look !== 'cam' ? sh.find(q => q.name === l.look).x : (sh.length === 2 ? sh.find(q => q !== c).x : c.dir ? 540 : 200)) : spx ?? c.x + c.dir * 200, dir = c.dir || (p === 'call' ? 1 : Math.sign(tgt - c.x) || 1), k = ease(u / .12), A = FACES[prev[0]], B = FACES[f]
+    const tgt = talking ? (l.look && l.look !== 'cam' ? sh.find(q => q.name === l.look).x : (sh.length === 2 ? sh.find(q => q !== c).x : c.dir ? 540 : 200)) : spx ?? c.x + c.dir * 200, dir = l.dir?.[c.name] || c.dir || (p === 'call' ? 1 : Math.sign(tgt - c.x) || 1), k = ease(u / .12), A = FACES[prev[0]], B = FACES[f]
     drawChar(g, { name: c.name, x: c.x, y: GROUND, s: c.s, dir, f: A.map((v, q) => lerp(v, B[q], k)), pose: [prev[1], p, clamp(u / .24)], mouth: talking && !l.phoneVoice ? mouth : 0, round: talking && Math.sin(t * 13) > .75, blink: bt < .13 ? Math.sin(bt / .13 * Math.PI) : 0, look: [clamp((l.look === 'cam' ? 0 : Math.sign(tgt - c.x)) * .75 + Math.sin(t * .9 + seed) * .12, -1, 1), Math.sin(t * .7 + seed) * .12], t, talk: talking && mouth > .1 ? 1 : 0, cry: f === 'cry', sit: l.sit === c.name, sweat: ['scared', 'worried'].includes(f), pack: l.scene === 'markt', jolt: u < .3 && ['shock', 'scared'].includes(f) && prev[0] !== f ? -Math.sin(u / .3 * Math.PI) * 22 : 0, tilt: { sad: .05, cry: .05, think: -.04, smug: .03 }[f] * dir || 0 })
   }
   if (l.ring && u > .7) { g.strokeStyle = '#ff4338'; g.lineWidth = 10; g.beginPath(); g.ellipse(solo.x + solo.dir * 78 * solo.s, GROUND - 316 * solo.s, 74, 66, 0, -1.5, -1.5 + 6.6 * ease((u - .7) / .25)); g.stroke() }
