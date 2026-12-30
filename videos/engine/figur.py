@@ -68,18 +68,20 @@ def licht(art,pos,ziel,e,farbe='ffffff',g=1.):
     o=neu('l',d); o.location=pos; o.rotation_euler=(V(ziel)-V(pos)).to_track_quat('-Z','Y').to_euler(); return o
 HR=(.31,.29,.35)
 def gesicht(x,z,off): q=1-(x/HR[0])**2-(z/HR[2])**2; return (x,-HR[1]*math.sqrt(max(.02,q))-off,z)
+def ranger_hut(X,par):   # breite Krempe, Krone mit vier Dellen
+    v=weich([(0,.27),(.06,.3),(.14,.27),(.235,.15),(.29,.06),(.295,.02)]); dreh(v,X,par); dreh(weich([(.28,.02),(.4,.03),(.55,.02),(.555,.035),(.4,.045),(.28,.05)],3),X,par); dreh([(.299,.03),(.292,.085)],mat('3a2416',.4),par)
 class Figur:
-    def __init__(s,haut='e3a27e',mantel='6b4a32',hose='2f2f38',schuh='2a1c14',haar='b9b4ab',hut='kappe',hutf='5b5248',bart=None,schal=None,krawatte=None,nase=1.,rot=0,bauch=1.,weste=None,kinnbart=False,marke=False):
+    def __init__(s,haut='e3a27e',mantel='6b4a32',hose='2f2f38',schuh='2a1c14',haar='b9b4ab',hut='kappe',hutf='5b5248',bart=None,schal=None,krawatte=None,nase=1.,rot=0,bauch=1.,weste=None,kinnbart=False,marke=False,tier=False):
         s.w=leer(); s.k=leer(s.w); s.kopf=leer(s.k); H=mat(haut,.5,.25); T=mat(mantel,.85,noise=.22,skal=60); s.H=H; b=bauch
         s.rumpf=dreh(weich([(0,.55),(.27*b,.56),(.32*b,.66),(.335*b,.85),(.29*b,1.08),(.235,1.24),(.12,1.34),(0,1.36)]),T,s.k,sx=1,sy=.86)
         def vorn(x,z):   # Punkt auf der Bauchfläche
             P=weich([(.27*b,.56),(.32*b,.66),(.335*b,.85),(.29*b,1.08),(.235,1.24),(.12,1.34)]); r=min(P,key=lambda p:abs(p[1]-z))[0]; return (x,-.86*math.sqrt(max(.001,r*r-x*x))-.006,z)
-        hemd=mat('efe9dc',.8); n=8; vs=[];fs=[]
+        hemd=mat(mantel,.85,noise=.22,skal=60) if tier else mat('efe9dc',.8); n=8; vs=[];fs=[]
         for i in range(n+1): z=1.33-.36*i/n; w=.115*(1-i/n)+.004; vs+=[vorn(-w,z),vorn(-w/2,z),vorn(0,z),vorn(w/2,z),vorn(w,z)]
         for i in range(n): fs+=[(i*5+j,i*5+j+1,i*5+j+6,i*5+j+5) for j in range(4)]
         mesh(vs,fs,mat(weste,.8) if weste else hemd,s.k)
         for sg in(-1,1): rohr([vorn(sg*(.125*(1-i/8)+.012),1.33-.37*i/8) for i in range(9)],[.03-.0015*i for i in range(9)],T,s.k)
-        for z in(.9,.78,.67): kugel((.022,.012,.022),mat('1d1511',.35),s.k,vorn(.0,z))
+        for z in(() if tier else (.9,.78,.67)): kugel((.022,.012,.022),mat('1d1511',.35),s.k,vorn(.0,z))
         if krawatte: K=mat(krawatte,.6); kugel((.04,.03,.035),K,s.k,(0,-.2,1.27)); rohr([V(vorn(0,1.25-.04*i))+V((0,-.008,0)) for i in range(7)],[.018,.024,.03,.035,.036,.028,.006],K,s.k)
         if schal:
             K=mat(schal,.95,noise=.3,skal=50); rohr([(.17*cos(a),.15*sin(a)-.01,1.31+.015*sin(3*a)) for a in [2*pi*i/24 for i in range(25)]],.055,K,s.k); rohr([V(vorn(.08,1.28-.05*i))+V((0,-.03,0)) for i in range(7)],[.045]*6+[.05],K,s.k)
@@ -102,8 +104,18 @@ class Figur:
             B=mat('1c1512' if bart=='schwarz' else bart,.8,noise=.3,skal=80)
             for sg in(-1,1): rohr([(sg*x,-.318+.35*x*x*4+.02*x,z) for x,z in((.0,-.095),(.05,-.1),(.1,-.112),(.145,-.108),(.175,-.075),(.185,-.045))],[.03,.034,.03,.02,.011,.004],B,k)
         if kinnbart: kugel((.17,.12,.11),mat(haar,.95,noise=.35,skal=70),k,(0,-.13,-.31)); [kugel((.05,.09,.15),mat(haar,.95,noise=.35,skal=70),k,(q*.262,-.06,-.13)) for q in(-1,1)]
+        if tier:
+            for sg in(-1,1): kugel((.11,.06,.11),H,k,(sg*.235,.0,.27)); kugel((.07,.03,.07),mat(weste,.8),k,(sg*.235,-.045,.27))
+            kugel((.085,.05,.06),mat('17110e',.15),k,(0,-.36,-.0))
         s.hut=leer(k); s.hut.location=(0,0,.17); X=mat(hutf,.85,noise=.2,skal=70); h=s.hut
         if hut=='kappe': o=dreh(weich([(0,.2),(.2,.19),(.34,.12),(.355,.06),(.32,.02),(.3,0)]),X,h,sy=1.02); o.location=(0,-.02,0); o.rotation_euler=(.1,0,0); v=kugel((.25,.17,.025),X,h,(0,-.29,.02)); v.rotation_euler=(.25,0,0); kugel(.025,X,h,(0,-.01,.2))
+        if hut=='ranger': ranger_hut(X,h)
+        if hut=='igel':   # verkohlte, abstehende Haare
+            q=random.Random(2)
+            for i in range(46):
+                a=q.uniform(0,2*pi); e=q.uniform(.1,1.45); d=V((cos(a)*cos(e),sin(a)*cos(e)*.9+.12,sin(e))).normalized()
+                if d.y<-.2 and d.z<.72: continue
+                p=V((d.x*.27,d.y*.25+.02,d.z*.31-.17)); rohr([p,p+d*q.uniform(.12,.2)+V((q.uniform(-.03,.03),0,.02)),p+d*q.uniform(.26,.36)+V((q.uniform(-.07,.07),0,.04))],[.04,.026,.003],X,h)
         if hut=='melone': dreh(weich([(0,.31),(.14,.3),(.255,.2),(.285,.08),(.29,.02)]),X,h); dreh(weich([(.28,.03),(.36,.015),(.43,.035),(.435,.05),(.36,.035),(.28,.05)],3),X,h); dreh([(.293,.03),(.293,.085)],mat('14100e',.5),h)
         if hut=='fedora': dreh(weich([(0,.25),(.1,.29),(.2,.3),(.26,.22),(.3,.05),(.3,.02)]),X,h,sx=.95); o=dreh(weich([(.28,.03),(.38,.0),(.47,.03),(.475,.045),(.38,.02),(.28,.05)],3),X,h); dreh([(.303,.03),(.3,.09)],mat('7a1f1c',.5),h,sx=.96)
         if hut=='polizei': dreh(weich([(0,.21),(.3,.22),(.4,.17),(.33,.08),(.31,.0)]),X,h); v=kugel((.25,.16,.02),mat('0c0c10',.15),h,(0,-.29,.015)); v.rotation_euler=(.35,0,0); kugel((.05,.02,.06),mat('ffd24a',.25,metall=.9),h,(0,-.36,.12))

@@ -116,3 +116,11 @@ Ablauf im Videoordner: `script.mjs` → `engine/voice_story.py` + `voice11.py` (
 - New York, Winter 1932/33: Lebensversicherung, Gratis-Schnaps, Frostschutzmittel, Rattengift, verdorbene Sardinen mit Teppichnägeln, Schnee und Wasser, Taxi mit 45 mph (rund 70 km/h), Tod durch Gas im Februar 1933, Exhumierung, vier Hinrichtungen in Sing Sing, einer im Gefängnis: belegt. Drei Wochen Krankenhaus: nicht alle Quellen nennen die Dauer.
 - Zählung „sieben Versuche“ ist unsere Zusammenfassung; auch Terpentin, Pferdesalbe und Austern in Methanol sind überliefert.
 - Quellen: en.wikipedia.org/wiki/Michael_Malloy, smithsonianmag.com/history/the-man-who-wouldnt-die-89417903, allthatsinteresting.com/michael-malloy
+
+`engine/natur.py`: böse Wolke, Blitz, Röntgen-Skelett, Feuer, Tannen, Truck, Regen (ab `sieben-blitze`). `overlay.json` kennt außerdem `ende` (Satz, ab dem die Anzeige verschwindet) und `knopf` (Höhe des Folgen-Knopfs). Verkohlte Figuren behalten ihre Hautfarbe und bekommen nur Rußflecken.
+
+## Fakten: Roy Sullivan, sieben Blitze (nur über Websuche geprüft)
+- 1942 Wachturm (Bein), 1969 Truck (Augenbrauen), 1970 Garten (Schulter), 1972 Wachhaus (Haare), 1973 Wolke folgte ihm laut eigener Aussage (Haare), 1976 Spaziergang, 1977 Angeln (Kopf): belegt, Guinness-Rekord. Zeugen gab es bei keinem Einschlag.
+- Wasserkanister, Bär mit Forelle: mehrere Quellen. „22. Bär“ ist nur Roys eigene Angabe, daher „angeblich“. Chef verabschiedet sich bei fernem Donner: überlieferte Anekdote.
+- Bewusst weggelassen: sein Tod 1983.
+- Quellen: en.wikipedia.org/wiki/Roy_Sullivan, guinnessworldrecords.com (Januar 2023), mentalfloss.com/article/66863

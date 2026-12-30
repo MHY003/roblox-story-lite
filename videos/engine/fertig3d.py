@@ -14,7 +14,7 @@ for s in WO:
             g=[(x,a)]
     cap.append(g)
 cap=[(g[0][1]-.04,' '.join(x for x,_ in g)) for g in cap]; cap=[(a,b,x) for (a,x),b in zip(cap,[c[0] for c in cap[1:]]+[D])]
-VS=[(WO[i-1][0][1]-.05,x) for i,x in J['versuche']]; UE=[WO[i-1][j][1]+.12 for i,j in J['ueberlebt']]; ENDE=WO[12][0][1]-.1
+VS=[(WO[i-1][0][1]-.05,x) for i,x in J['versuche']]; UE=[WO[i-1][j][1]+.12 for i,j in J['ueberlebt']]; ENDE=WO[J.get('ende',13)-1][0][1]-.1
 FO=[s['t'] for s in SCH if s['n'] in J['folgen']]; C={}; FREI=[(s['t'],s['e']) for s in SCH if s['n'] in J.get('frei',[])]
 def bild_(k,fn):
     if k not in C: C[k]=np.array(fn()).astype(np.float32)[...,[2,1,0,3]]
@@ -42,7 +42,7 @@ def frame(i):
         if a<=t<b_: q=min(1,(t-a)/.1); lege(fr,A.schrift(x.upper().rstrip('.,:'),any(k in x for k in J['gelb'])),W/2,1400,1+.28*(1-q)**2,0)
     for a in FO:
         u=t-a; e=[s['e'] for s in SCH if s['t']==a][0]
-        if .2<u and t<e: q=min(1,(u-.2)/.18); lege(fr,kn(None,u>1.15),W/2,1210,(.4+.6*q*(2-q))*(1-.12*math.exp(-((u-1.15)/.07)**2)),0)
+        if .2<u and t<e: q=min(1,(u-.2)/.18); lege(fr,kn(None,u>1.15),W/2,J.get('knopf',1210),(.4+.6*q*(2-q))*(1-.12*math.exp(-((u-1.15)/.07)**2)),0)
     return fr
 def teil(a,b,o):
     p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-c:v','libx264','-preset','medium','-crf','18','-threads','1','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE)
