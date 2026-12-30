@@ -1,0 +1,38 @@
+{
+ "groesse": [
+  576,
+  1024
+ ],
+ "stil": "Photorealistic cinematic movie still, highly detailed, vertical smartphone framing, natural daylight, shallow depth of field, vivid colors, 1970 Oregon coast setting. No text, no watermark.",
+ "held": "a living realistic human skeleton character with big round expressive eyeballs, wearing a bright yellow raincoat and a red beanie",
+ "bilder": {
+  "01": "Extreme close-up of HELD, terrified, jaw wide open, looking up at the sky, big chunks of pink blubber falling from the sky around him, sandy beach and grey ocean behind.",
+  "02": "Low angle wide shot of an enormous dead sperm whale lying on a sandy beach, HELD standing small in front of it seen from behind, dramatic scale, waves behind.",
+  "03": "Close-up of HELD pinching his nose hole with bony fingers, disgusted, flies buzzing around, huge dark whale skin wall behind him.",
+  "04": "Close-up of a proud 1970s highway engineer man with white hard hat, orange vest and mustache, grinning confidently and raising one finger as if having a genius idea, beach behind.",
+  "05": "Close-up of hands of a construction worker holding a bundle of red dynamite sticks with a fuse toward the camera, a giant dead whale blurred in the background on the beach.",
+  "06": "Close-up of a worried 1970s man in a brown suit on a beach, eyes wide, shouting a warning with both hands raised toward the camera.",
+  "07": "A huge pile of twenty wooden crates full of red dynamite sticks stacked on a sandy beach next to a giant dead sperm whale, workers with hard hats carrying more crates.",
+  "08": "HELD standing next to an absurdly tall stack of wooden dynamite crates on the beach, looking directly into the camera with a doubtful raised eyebrow expression.",
+  "09": "Close-up of HELD leaning toward the camera, pointing his bony finger straight at the viewer, excited grin, a giant dead whale on the beach behind him.",
+  "10": "Macro close-up of a burning fuse with bright sparks on red dynamite sticks lying in sand, dark blurry whale behind.",
+  "11": "Extreme close-up of a 1970s engineer's hands pushing down a red wooden plunger detonator box on a beach, tense moment.",
+  "12": "Gigantic explosion on a beach, huge column of sand and orange fire and smoke shooting a hundred meters into the sky, tiny 1970s spectators watching from sand dunes in the foreground.",
+  "13": "Crowd of 1970s spectators on sand dunes looking up at the sky in horror, mouths open, large pink chunks of blubber falling toward them from a smoky sky.",
+  "14": "HELD running for his life toward the camera on a beach, screaming, arms up, big pink chunks of blubber crashing into the sand behind him, spectators fleeing, motion blur.",
+  "15": "A shiny 1970 Oldsmobile sedan car parked in a gravel parking lot near dunes, a gigantic pink chunk of whale blubber falling right above its roof.",
+  "16": "A 1970 Oldsmobile sedan with its roof completely crushed flat by a gigantic slab of pink blubber lying on top, broken windows, parking lot near beach dunes.",
+  "17": "Extreme close-up of an angry 1970s man in a brown suit, face speckled with sand, staring silently into the camera, crushed car behind him.",
+  "18": "A giant dead sperm whale still lying mostly intact on a beach with a large smoking crater beside it, a disappointed engineer with a white hard hat standing with hands on hips.",
+  "19": "Close-up of HELD facepalming with his bony hand, a whale tail and smoke behind him on the beach.",
+  "20": "A modern sunny seaside park with a big wooden sign with a carved whale shape on it, no letters, green grass, families, HELD standing beside the sign giving a thumbs up.",
+  "21": "Close-up of HELD smiling and winking at the camera, pointing downwards with his bony finger, sunset beach behind.",
+  "k1": {
+   "p": "A single chunk of raw pink whale blubber with fatty white marbling, floating, centered, whole object visible, isolated on a perfectly uniform pure bright green chroma key background, studio light."
+  },
+  "k2": {
+   "p": "A single thick slab of raw pink blubber with dark grey skin on one side, floating, centered, whole object visible, isolated on a perfectly uniform pure bright green chroma key background, studio light.",
+   "seed": 11
+  }
+ }
+}
