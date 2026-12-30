@@ -7,3 +7,4 @@ stories/*/out/
 *.wav
 *.mp3
 __pycache__/
+videos/*/roh/

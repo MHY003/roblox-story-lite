@@ -50,7 +50,7 @@ def zisch(d=.35): x=T(d); return (np.tanh(5*np.sin(2*pi*55*x)+4*np.sin(2*pi*110*
 def feuer(d): n=r(d); k=(rng.random(len(n))>.9993)*rng.uniform(.4,1,len(n)); return tief(n,60)*1.6*np.minimum(1,T(d)*6)*np.minimum(1,(d-T(d))*8)+np.convolve(k,np.exp(-T(.012)*400)*rng.choice([-1,1],int(.012*SR)),'same')*.9
 def regen(d): n=r(d); return (tief(n,3)-tief(n,25))*np.minimum(1,T(d)*5)*np.minimum(1,(d-T(d))*5)
 wz=lambda s,w:W[s-1][w][1]
-BL=[.32,1.02,1.72,S['turm']['t']+.12,S['bein']['t']+.1,wz(4,7)-.05,wz(5,5)-.42,wz(6,6)-.42,wz(9,10)-.45,wz(10,7)+.12,wz(11,4)+.05,wz(15,6)+.25]
+BL=[.32,1.02,1.72,S['turm']['t']+.12,S['bein']['t']+.1,wz(4,7)-.05,wz(5,5)-.42,wz(6,6)-.42,wz(9,10)-.45,wz(10,7)+.12,wz(11,4)+.05,wz(15,6)+.5]
 BL=[x for i,x in enumerate(BL) if i>2 or x<S['treffer']['e']-.45]
 for x in BL: put(fx,donner(),x,1.15); put(fx,zisch(),x+.03,.5); put(fx,bumm(.7,120),x,.9); put(fx,sw(500,1500,.4),x+.4,.12)
 x=wz(14,3)-.1; put(fx,donner(),x,.8)
@@ -78,7 +78,7 @@ F('folgen2',1.15,pling(),.5)
 for i,j in J['ueberlebt']: put(fx,bumm(.4,160),W[i-1][j][1]+.2,.45); put(fx,pling(),W[i-1][j][1]+.24,.35)
 for i,_ in J['versuche']: put(fx,plopp(300),W[i-1][0][1]-.05,.5)
 duck=1-.45*np.clip(tief(np.abs(voice),6000)/.06,0,1); aus=np.clip((N-np.arange(N))/(.4*SR),0,1); still=1
-mix=np.tanh(voice*.95+bed*.34*duck*aus*still+np.tanh(fx)*.40*aus)
+mix=np.tanh(voice*.95+bed*.46*duck*aus*still+np.tanh(fx)*.40*aus)
 with wave.open('voice/mix_raw.wav','wb') as o: o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(mix,-1,1)*32767).astype(np.int16).tobytes())
 def lufs(p,af=''): return float(subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-af',af+'ebur128','-f','null','-'],capture_output=True,text=True).stderr.rsplit('I:',1)[1].split()[0])
 L=lambda g:f'volume={g:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=0,'; g=0
