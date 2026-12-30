@@ -15,7 +15,7 @@ for s in WO:
     cap.append(g)
 cap=[(g[0][1]-.04,' '.join(x for x,_ in g)) for g in cap]; cap=[(a,b,x) for (a,x),b in zip(cap,[c[0] for c in cap[1:]]+[D])]
 VS=[(WO[i-1][0][1]-.05,x) for i,x in J['versuche']]; UE=[WO[i-1][j][1]+.12 for i,j in J['ueberlebt']]; ENDE=WO[12][0][1]-.1
-FO=[s['t'] for s in SCH if s['n'] in J['folgen']]; C={}
+FO=[s['t'] for s in SCH if s['n'] in J['folgen']]; C={}; FREI=[(s['t'],s['e']) for s in SCH if s['n'] in J.get('frei',[])]
 def bild_(k,fn):
     if k not in C: C[k]=np.array(fn()).astype(np.float32)[...,[2,1,0,3]]
     return C[k]
@@ -33,11 +33,11 @@ def stempel():
 kn=A.Film.__dict__['knopf']
 def frame(i):
     t=i/F; im=cv2.imread(f'roh/f/{i:05d}.jpg'); fr=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); b=cv2.GaussianBlur(fr,(0,0),1.6); fr=cv2.addWeighted(fr,1.35,b,-.35,0)
-    if VS[0][0]<=t<ENDE:
+    if VS[0][0]<=t<ENDE and not any(a+.95<=t<b for a,b in FREI):
         a,x=[v for v in VS if v[0]<=t][-1]; u=t-a; n=sum(z<=t for z in UE); lege(fr,bild_(x,lambda:pille(x)),W/2,235,1+.7*math.exp(-u*11)*math.cos(u*20),0); un=min([t-z for z in UE if z<=t] or [9]); lege(fr,bild_(('p',n),lambda:punkte(n,0)),W/2,350,1+.18*math.exp(-un*6),0)
         for z in UE:
             v=t-z
-            if 0<=v<.95: q=min(1,v/.12); lege(fr,bild_('st',stempel),W/2,505,(1+1.6*(1-q)**2)*(1 if v<.8 else max(.05,1-(v-.8)/.15)),7)
+            if 0<=v<min(.95,max(.3,min([a for a,_ in FREI if a>z] or [99])-z)): q=min(1,v/.12); lege(fr,bild_('st',stempel),W/2,505,(1+1.6*(1-q)**2)*(1 if v<.8 else max(.05,1-(v-.8)/.15)),7)
     for a,b_,x in cap:
         if a<=t<b_: q=min(1,(t-a)/.1); lege(fr,A.schrift(x.upper().rstrip('.,:'),any(k in x for k in J['gelb'])),W/2,1400,1+.28*(1-q)**2,0)
     for a in FO:

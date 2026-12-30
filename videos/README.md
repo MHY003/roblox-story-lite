@@ -105,3 +105,14 @@ Nicht das ganze Skript am Stück sprechen lassen: VoiceDesign verschluckt dann S
 Fotorealistische Bilder statt Zeichnungen, Skelett in gelber Regenjacke als wiederkehrende Hauptfigur, Du-Perspektive, 40 bis 45 s, Untertitel mit 1 bis 2 Wörtern.
 Ablauf im Videoordner: `script.mjs` → `engine/voice_story.py` + `voice11.py` (Stimme), `bilder.json` → `engine/bilder.py` (Bilder), `engine/film.py tiefe` (Tiefenkarten), `szenen.json` (welches Bild ab welchem Wort) → `engine/klang.py` → `engine/film.py film name.mp4`.
 Realistische KI-Bilder: beim Hochladen auf TikTok den Schalter „KI-generierter Inhalt“ einschalten.
+
+## 3D-Trickfilm-Stil (ab `malloy`)
+
+Echte 3D-Figuren mit Blender (bpy, nur Prozessor), klare Gliederung mit Anzeige „VERSUCH 1–7“, Stempel „ÜBERLEBT!“ und Folgen-Knopf.
+Ablauf im Videoordner: `script.mjs` → `engine/voice_story.py` + `voice11.py` (Stimme) → `szenen.py plan` → `szenen.py probe i/n szene anteil…` (Standbilder prüfen) → `szenen.py film i/n` (Bilder nach `roh/f`, zwei Prozesse, rund 75 Minuten, setzt nach Abbruch fort; geänderte Szene: ihre Bilder löschen und neu starten) → `ton.py` → `engine/fertig3d.py malloy.mp4`.
+`engine/figur.py` = Figuren, `engine/szene3d.py` = Kulissen, Kamera, Teilchen. `overlay.json`: gelbe Wörter, Versuche, Stempel, `frei` = Szenen ohne Anzeige vor dem Gesicht.
+
+## Fakten: Michael Malloy (nur über Websuche geprüft)
+- New York, Winter 1932/33: Lebensversicherung, Gratis-Schnaps, Frostschutzmittel, Rattengift, verdorbene Sardinen mit Teppichnägeln, Schnee und Wasser, Taxi mit 45 mph (rund 70 km/h), Tod durch Gas im Februar 1933, Exhumierung, vier Hinrichtungen in Sing Sing, einer im Gefängnis: belegt. Drei Wochen Krankenhaus: nicht alle Quellen nennen die Dauer.
+- Zählung „sieben Versuche“ ist unsere Zusammenfassung; auch Terpentin, Pferdesalbe und Austern in Methanol sind überliefert.
+- Quellen: en.wikipedia.org/wiki/Michael_Malloy, smithsonianmag.com/history/the-man-who-wouldnt-die-89417903, allthatsinteresting.com/michael-malloy
