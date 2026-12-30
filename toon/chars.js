@@ -105,6 +105,7 @@ function face(g, c, o) {
   if (o.sweat) { const k = (o.t * .7) % 1; shape(g, `M${-o.dir * 100},${-62 + k * 50} c-14,20 -10,32 0,32 c10,0 14,-12 0,-32 Z`, '#8ad6f7', 5) }
 }
 const BODY = 'M-58,-338 C-84,-330 -94,-240 -88,-168 C-86,-140 -60,-128 0,-128 C60,-128 86,-140 88,-168 C94,-240 84,-330 58,-338 Z'
+function stern(g, x, y, r, w = 5) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; d += `${i ? 'L' : 'M'}${x + Math.cos(a) * q},${y + Math.sin(a) * q} ` } shape(g, d + 'Z', '#ffd034', w) }
 function body(g, n, c, kind) {
   const p = P(BODY), base = { opa: '#f3ede0', leo: '#f3ede0', brandt: '#3b4468', sandra: '#f6e7ef', polizei: '#27467f', nadine: '#8c3f55', dame: '#4d8fa3', richterin: '#26222e', anwalt: '#7b8191', mia: '#f08fb0' }[n]
   g.fillStyle = base; g.fill(p); g.save(); g.clip(p)
@@ -129,6 +130,7 @@ function body(g, n, c, kind) {
   if (n === 'nadine') { shape(g, 'M-34,-350 L0,-270 L34,-350 Z', '#fbf3ea', 6); line(g, 'M-36,-345 L-56,-292 L0,-262 L56,-292 L36,-345', INK, 7); line(g, 'M0,-262 V-120', INK, 6); for (const y of [-232, -196]) { ell(g, -20, y, 6, 6, '#f2c14e', 4); ell(g, 20, y, 6, 6, '#f2c14e', 4) } line(g, 'M-100,-166 H100', '#6c2c40', 14) }
   if (n === 'mia') { ell(g, 0, -236, 28, 28, '#ffd34d', 6); text(g, '★', 0, -234, 34, '#e2653b') }
   g.globalAlpha = .16; g.fillStyle = '#000'; g.fill(P('M96,-350 L52,-350 C70,-270 66,-190 30,-120 L110,-110 Z')); g.fillRect(-100, -345, 200, 18); g.globalAlpha = 1; g.restore(); shape(g, p, null)
+  if (n === 'polizei') { line(g, 'M-44,-338 Q-20,-284 0,-272 Q20,-284 44,-338', INK, 9); line(g, 'M-44,-338 Q-20,-284 0,-272 Q20,-284 44,-338', '#ffd034', 4); stern(g, 0, -252, 25, 6) }
   if (!kind && (n === 'leo' || n === 'sandra')) { rr(g, -52, -276, 58, 27, 5, '#fff', 5); text(g, n.toUpperCase(), -23, -261, n === 'leo' ? 18 : 12, INK) }
 }
 // Posen: [vordere Hand, hintere Hand] relativ zu den Füßen, x>0 = Blickrichtung. Handformen: fist open point

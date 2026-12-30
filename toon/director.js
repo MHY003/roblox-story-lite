@@ -39,7 +39,7 @@ function hud(g, t, i) {
   const s = LN.slice(0, i + 1).findLast(l => l.sceneStart); if (s && s.place && t - s.t0 < 1.7) pill(g, 540, 1590, `${s.clock} UHR · ${s.place}`, 40, '#fffaf0', INK)
 }
 function frameAt(t) {
-  const g = G; let i = LN.findLastIndex(l => l.t0 <= t + 1e-6); i = Math.max(0, i); const l = LN[i], u = t - l.t0, dur = l.end - l.t0, sh = layout(l), solo = sh.find(c => c.name === l.shot), view = { sky: [430, 560, 1.15, 760], swing: [240, 900, 1.6, 900], house: [830, 880, 1.7, 900], stuhl: [540, 760, 1.45, 900], laden: [560, 800, 1.02, 960], bagger: [900, 800, 1.45, 940], tresor: [880, 850, 1.75, 900], spind: [770, 740, 1.4, 960], tuer: [540, 820, 1.6, 980], tisch: [520, 830, 1.55, 960] }[l.shot], calm = PL.style?.calm
+  const g = G; let i = LN.findLastIndex(l => l.t0 <= t + 1e-6); i = Math.max(0, i); const l = LN[i], u = t - l.t0, dur = l.end - l.t0, sh = layout(l), solo = sh.find(c => c.name === l.shot), view = { sky: [430, 560, 1.15, 760], swing: [240, 900, 1.6, 900], house: [830, 880, 1.7, 900], stuhl: [540, 760, 1.45, 900], laden: [560, 800, 1.02, 960], bagger: [900, 800, 1.45, 940], tresor: [880, 850, 1.75, 900], spind: [770, 740, 1.4, 960], tuer: [540, 820, 1.6, 980], tisch: [520, 830, 1.55, 960], pult: [540, 800, 1.4, 960], zuege: [540, 900, 1, 1010], gleis: [540, 760, 1.1, 960], fenster: [435, 700, 1.9, 1000] }[l.shot], calm = PL.style?.calm
   const env = PL.env[Math.min(PL.env.length - 1, Math.round(t * PL.fps))] || 0, mouth = t <= l.t1 ? clamp((env - .012) / .16) ** .7 : 0
   // Kamera: harter Schnitt, dann langsames Heranfahren; "zoom" gibt einen Stoß am Anfang
   let z = solo ? 1.36 : 1, cx = 540, cy = 960, tx = 540, ty = 960; z *= 1 + .045 * ease(u / Math.max(dur, 2)); if (l.zoom) z *= 1 + .13 * ease(u / .35)
@@ -50,7 +50,7 @@ function frameAt(t) {
   if (l.ring) { const k = ease((u - .25) / .5); z *= 1 + .3 * k; cx += solo.dir * 40 * k; cy += 90 * k } // auf das Handgelenk zu
   const hit = l.zoom && u < .4 ? Math.sin(u * 60) * 7 * (1 - u / .4) : 0
   g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920); g.translate(tx + hit, ty); g.scale(z, z); g.translate(-cx, -cy); g.lineCap = g.lineJoin = 'round'
-  SCENES[l.scene](g, t, PL.clock(t), /^(park|laden|spind|regal|geheim)/.test(l.scene) ? { shot: l.shot, u, line: l, mouth } : solo, { judge: false })
+  SCENES[l.scene](g, t, PL.clock(t), /^(park|laden|spind|regal|geheim|bahnhof)/.test(l.scene) ? { shot: l.shot, u, line: l, mouth } : solo, { judge: false })
   const spx = sh.find(c => c.name === l.who)?.x
   for (const c of sh) {
     if (view || solo && c !== solo) continue // Einzelbild: nur die Hauptfigur, keine angeschnittenen Nachbarn
