@@ -23,15 +23,15 @@ F('abflug',0,duese(d('abflug'),.4,1.),.75)
 for n in('raus','muss','dose_','stehen','folgen1'): F(n,0,brumm(d(n)),.3)
 F('raus',.05,quietsch(.3),.3); F('raus',.2,plopp(380),.5); [F('muss',i/7,bumm(.07,190),.4) for i in range(int(d('muss')*7))]; F('muss',.3,blub(max(.3,d('muss')-.4),1.2),.45)
 F('dose_',b(10,3,'dose_')-.1,klirr(.7),.6); F('dose_',b(10,3,'dose_'),pling(),.4); F('stehen',.24,klirr(.5),.6); F('stehen',.24,bumm(.2,240),.5); F('stehen',b(10,7,'stehen'),frech(),.45)
-schritte('paris',4.4,.22); F('paris',b(11,5,'paris'),sw(900,200,.4),.35); [F('angst',.1+i*.42,bumm(.16,70),1.1) for i in range(int(d('angst')/.42))]; [F('angst',.24+i*.42,bumm(.12,60),.7) for i in range(int(d('angst')/.42))]
+schritte('paris',4.4,.22); F('paris',b(11,5,'paris'),sw(900,200,.4),.35); [F('angst',.1+i*.42,bumm(.16,70),.7) for i in range(int(d('angst')/.42))]; [F('angst',.24+i*.42,bumm(.12,60),.45) for i in range(int(d('angst')/.42))]
 F('streich',0,pling(),.3); [F('streich',.3+.5*i,sw(200,150,.2)*.8,.35) for i in range(int(d('streich')*1.7))]; F('streich',.2,klirr(.55),.3)
 F('folgen1',1.15,pling(),.5); [F('folgen1',2.+.3*i,quietsch(.25),.2) for i in range(max(0,int((d('folgen1')-2)/.3)))]
 F('bombay',.05,sw(300,900,.35),.25); F('bombay',b(14,5,'bombay'),plopp(300),.6); F('bombay',0,wind(d('bombay')),.25); F('kopf',.02,sw(900,250,.28),.45); F('kopf',.3,bumm(.6,120),1.2); F('kopf',.35,scherb(),.2)
 F('heiss',.1,(lambda n:(n-tief(n,3)))(r(max(.4,d('heiss')-.1)))*.35*np.linspace(.3,1,int(max(.4,d('heiss')-.1)*SR)),.35); [F('heiss',.2+.4*i,blub(.2,.8),.4) for i in range(int(d('heiss')/.4))]
 [(F('auszieh',.12+.3*i,sw(300,1200,.18),.35),F('auszieh',.12+.3*i,plopp(260+60*i),.45)) for i in range(4)]
 T2=b(16,5,'landung'); F('landung',0,duese(d('landung'),1.,.35),.55); F('landung',.75*T2,quietsch(.35),.4); F('landung',b(16,1,'landung'),pling(),.5); F('lauscht',.1,quietsch(.4),.3); [F('lauscht',.3+.45*i,bumm(.13,70),.7) for i in range(int(d('lauscht')/.45))]
-F('werkzeug',b(17,2,'werkzeug')-.05,klirr(1.1),.6); F('werkzeug',b(17,2,'werkzeug'),pling(),.45); F('saege',0,saege(max(.3,d('saege')-.12)),1.); F('anzug',.38,bumm(.8,95),1.3); schritte('anzug',3.4,.3); F('anzug',.5,frech(),.35)
-F('tramp',0,motor(.6,110,70),.3); F('tramp',.4,quietsch(.25),.35); F('tramp',.95,motor(max(.3,d('tramp')-.95),65,130),.32); F('tramp',.7,hupe(.25),.3)
+F('werkzeug',b(17,2,'werkzeug')-.05,klirr(1.1),.6); F('werkzeug',b(17,2,'werkzeug'),pling(),.45); F('saege',0,saege(max(.3,d('saege')-.12)),.5); F('anzug',.38,bumm(.5,95),.8); schritte('anzug',3.4,.2)
+F('tramp',0,motor(.6,110,70),.16); F('tramp',.4,quietsch(.25),.12); F('tramp',.95,motor(max(.3,d('tramp')-.95),65,130),.18); F('tramp',.95,hupe(.2),.14)
 F('feier',.35,volk(max(.4,d('feier')-.35)),.45); F('feier',b(18,10,'feier')-.1,pling(),.6); F('feier',b(18,10,'feier')-.1,bumm(.3,240),.4); F('frau',.1,sw(350,250,.3),.25); F('frau',b(19,5,'frau')-.1,traurig(),.35)
 F('oops',.1,plopp(400),.4); F('oops',b(20,4,'oops')-.05,bumm(.8,100),1.); F('oops',b(20,4,'oops')-.05,sw(1200,300,.35),.3); tick('kumpel',2.4); tick('anruf',2.4); F('anruf',.05,klick(700),.8); F('anruf',b(21,4,'anruf')-.4,klirr(.6),.4); F('anruf',b(21,4,'anruf')+.1,ring(),.35)
 F('zeitung',0,sw(300,1500,.42),.35); F('zeitung',.42,bumm(.6,120),1.1); F('zeitung',.1,papier(),.4); F('zeitung',.45,volk(max(.4,d('zeitung')-.45)),.5); [F('zeitung',.5+.31*i,klick(2600),.45) for i in range(int((d('zeitung')-.5)*3))]
