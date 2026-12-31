@@ -16,6 +16,7 @@ const CAST = {
   sandra: { skin: '#a56a43', shade: '#854f2f', sleeve: '#2f8f6b', pants: '#5b3a63', shoe: '#f2c14e', brow: '#22161a', lash: true },
   polizei: { skin: '#f6cdaa', shade: '#dda67f', sleeve: '#27467f', pants: '#1f2d4d', shoe: '#1b1b22', brow: '#a8752c', lash: true },
   nadine: { skin: '#efc3a0', shade: '#d0977a', sleeve: '#8c3f55', pants: '#2f3547', shoe: '#5a2c38', brow: '#7a3a20', lash: true },
+  helga: { skin: '#f6d0b4', shade: '#dba587', sleeve: '#7a5aa6', pants: '#4a4258', shoe: '#5a3140', brow: '#a5583a', lash: true, old: true },
   opa: { skin: '#f0c3a0', shade: '#d39b78', sleeve: '#8a6a45', pants: '#4a4f5e', shoe: '#3a2a22', brow: '#eceaf0', glasses: '#5a4a3c', old: true },
   dame: { skin: '#f3cdb2', shade: '#d9a486', sleeve: '#4d8fa3', pants: '#5a4a5e', shoe: '#6b3f35', brow: '#b9b4bb', lash: true, glasses: '#d2382f', old: true },
   richterin: { skin: '#f3cdb2', shade: '#d9a486', sleeve: '#26222e', pants: '#26222e', shoe: '#17141c', brow: '#b9b4bb', lash: true, glasses: '#d2382f', old: true },
@@ -23,7 +24,9 @@ const CAST = {
   mia: { skin: '#f3bd93', shade: '#d99a70', sleeve: '#f08fb0', pants: '#6a7fd0', shoe: '#fff', brow: '#4a2c1b', lash: true },
 }
 // Haare hinter dem Kopf
+function blume(g, x, y, r) { for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; ell(g, x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, r * .46, r * .46, '#ff86b4', Math.max(2, r * .16)) } ell(g, x, y, r * .36, r * .36, '#ffd34d', Math.max(2, r * .14)) }
 function hairBack(g, n) {
+  if (n === 'helga') { ell(g, 0, -176, 62, 54, '#b5613c'); line(g, 'M-34,-190 q32,-28 66,-2 M-26,-168 q28,-20 54,0', '#8d4428', 6); shape(g, 'M-134,20 C-160,-90 -90,-160 0,-160 C90,-160 160,-90 134,20 L112,70 L-112,70 Z', '#b5613c') }
   if (n === 'dame' || n === 'richterin') { const p = new Path2D(); for (const [x, y, r] of [[-112, -40, 54], [112, -40, 54], [-126, 24, 44], [126, 24, 44], [-70, -112, 58], [70, -112, 58], [0, -136, 62], [-104, 74, 34], [104, 74, 34]]) { p.moveTo(x + r, y); p.arc(x, y, r, 0, 7) } g.strokeStyle = INK; g.lineWidth = LW * 2; g.stroke(p); g.fillStyle = '#eceaf0'; g.fill(p) }
   if (n === 'sandra') { const p = new Path2D(); for (const [x, y, r] of [[-120, -20, 58], [120, -20, 58], [-134, 50, 50], [134, 50, 50], [-100, -90, 62], [100, -90, 62], [0, -125, 72], [-55, -118, 62], [55, -118, 62], [-108, 102, 40], [108, 102, 40]]) { p.moveTo(x + r, y); p.arc(x, y, r, 0, 7) } g.strokeStyle = INK; g.lineWidth = LW * 2; g.stroke(p); g.fillStyle = '#2d1d23'; g.fill(p) }
   if (n === 'polizei') { shape(g, 'M-70,-60 C-190,-70 -215,40 -178,128 C-168,150 -150,120 -140,90 C-130,50 -120,20 -90,10 Z', '#e0a94a'); line(g, 'M-160,-10 C-178,30 -176,70 -166,100', '#b9822f') }
@@ -31,6 +34,7 @@ function hairBack(g, n) {
   if (n === 'mia') for (const s of [-1, 1]) { g.save(); g.scale(s, 1); shape(g, 'M110,-40 C190,-90 222,10 180,92 C160,70 140,40 112,10 Z', '#6b3f25'); ell(g, 118, -24, 18, 18, '#ffd34d', 7); g.restore() }
 }
 function hairFront(g, n) {
+  if (n === 'helga') { shape(g, 'M-130,10 C-150,-90 -80,-158 4,-156 C88,-158 150,-90 130,10 C116,-50 74,-84 6,-100 C-60,-84 -112,-50 -130,10 Z', '#b5613c'); line(g, 'M-92,-66 C-60,-104 -20,-122 4,-126 M96,-62 C70,-98 40,-116 16,-124', '#d98a5f', 7) }
   if (n === 'opa') { for (const s of [-1, 1]) { g.save(); g.scale(s, 1); shape(g, 'M118,34 C150,20 158,-34 136,-70 C122,-84 108,-80 104,-66 C112,-50 104,-14 112,34 Z', '#eceaf0'); g.restore() } shape(g, 'M-132,-62 C-146,-136 -70,-172 4,-170 C88,-168 142,-130 134,-66 C90,-96 -80,-98 -132,-62 Z', '#6d7f5a'); shape(g, 'M-60,-88 C10,-104 110,-96 164,-58 C130,-50 60,-66 -10,-66 Z', '#566647'); line(g, 'M-70,-140 q50,-18 110,-10', '#8fa179', 7) }
   if (n === 'dame' || n === 'richterin') { shape(g, 'M-128,-8 C-146,-96 -84,-152 0,-150 C84,-152 146,-96 128,-8 C120,-50 96,-62 84,-78 C64,-56 34,-62 22,-86 C2,-60 -32,-60 -44,-82 C-66,-58 -104,-54 -128,-8 Z', '#eceaf0'); line(g, 'M-84,-104 q22,-24 48,-20 M20,-126 q30,-2 48,20', '#c4c0cc', 7) }
   if (n === 'anwalt') { shape(g, 'M-128,4 C-150,-90 -104,-160 -10,-162 C84,-170 146,-104 128,4 C118,-30 114,-58 96,-82 C40,-100 -30,-98 -88,-74 C-108,-56 -118,-28 -128,4 Z', '#1d1a22'); line(g, 'M-70,-124 C-30,-144 30,-146 74,-122 M-84,-98 C-40,-120 40,-122 90,-100', '#4a4656', 7) }
@@ -107,7 +111,7 @@ function face(g, c, o) {
 const BODY = 'M-58,-338 C-84,-330 -94,-240 -88,-168 C-86,-140 -60,-128 0,-128 C60,-128 86,-140 88,-168 C94,-240 84,-330 58,-338 Z'
 function stern(g, x, y, r, w = 5) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; d += `${i ? 'L' : 'M'}${x + Math.cos(a) * q},${y + Math.sin(a) * q} ` } shape(g, d + 'Z', '#ffd034', w) }
 function body(g, n, c, kind) {
-  const p = P(BODY), base = { opa: '#f3ede0', leo: '#f3ede0', brandt: '#3b4468', sandra: '#f6e7ef', polizei: '#27467f', nadine: '#8c3f55', dame: '#4d8fa3', richterin: '#26222e', anwalt: '#7b8191', mia: '#f08fb0' }[n]
+  const p = P(BODY), base = { helga: '#7a5aa6', opa: '#f3ede0', leo: '#f3ede0', brandt: '#3b4468', sandra: '#f6e7ef', polizei: '#27467f', nadine: '#8c3f55', dame: '#4d8fa3', richterin: '#26222e', anwalt: '#7b8191', mia: '#f08fb0' }[n]
   g.fillStyle = base; g.fill(p); g.save(); g.clip(p)
   if (n === 'leo' || n === 'sandra') { // Marktweste
     shape(g, 'M-110,-350 L-34,-350 C-40,-270 -30,-200 -24,-110 L-110,-110 Z', '#2f8f6b', 7); shape(g, 'M110,-350 L34,-350 C40,-270 30,-200 24,-110 L110,-110 Z', '#2f8f6b', 7)
@@ -123,6 +127,7 @@ function body(g, n, c, kind) {
     shape(g, 'M-30,-350 L0,-316 L30,-350 Z', '#dfe8f7', 6); shape(g, 'M-7,-318 L7,-318 L11,-240 L0,-226 L-11,-240 Z', '#101a33', 5); g.fillStyle = '#101a33'; g.fillRect(-100, -178, 200, 26); rr(g, -18, -182, 36, 34, 5, '#ffd34d', 6); rr(g, 38, -290, 44, 20, 4, '#fff', 5); text(g, 'POLIZEI', 60, -279, 10, INK)
     shape(g, 'M-58,-296 l7,13 l15,2 l-11,10 l3,15 l-14,-7 l-14,7 l3,-15 l-11,-10 l15,-2 Z', '#ffd34d', 5)
   }
+  if (n === 'helga') { shape(g, 'M0,-322 L-52,-346 L-44,-296 Z M0,-322 L52,-346 L44,-296 Z', '#fbf3e4', 7); line(g, 'M0,-316 V-122', INK, 6); for (const y of [-270, -224, -178]) ell(g, 0, y, 7, 7, '#fbf3e4', 4); blume(g, 48, -262, 25) }
   if (n === 'opa') { for (const s of [-1, 1]) { g.save(); g.scale(s, 1); shape(g, 'M30,-350 L78,-340 L96,-120 L16,-120 Z', '#8a6a45', 7); g.restore() } shape(g, 'M0,-326 L-34,-344 L-30,-306 Z M0,-326 L34,-344 L30,-306 Z', '#b5402f', 5) }
   if (n === 'dame') { line(g, 'M0,-320 V-120', INK, 6); for (const y of [-250, -208, -166]) ell(g, 18, y, 8, 8, '#f2e3c6', 5); shape(g, 'M-70,-345 C-50,-292 50,-292 70,-345 L62,-318 C40,-272 -40,-272 -62,-318 Z', '#f2c14e', 7); shape(g, 'M-34,-296 L-52,-226 L-22,-232 L-14,-290 Z', '#f2c14e', 6) }
   if (n === 'richterin') { line(g, 'M-52,-330 C-40,-250 -44,-190 -40,-120 M52,-330 C40,-250 44,-190 40,-120', '#4a4456', 8); shape(g, 'M-26,-338 L26,-338 L34,-250 L12,-262 L0,-240 L-12,-262 L-34,-250 Z', '#fbfaf5', 7); line(g, 'M0,-332 V-262', '#c9c4d2', 5) }

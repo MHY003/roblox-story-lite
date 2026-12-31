@@ -30,6 +30,8 @@ Stimmen (`voices`): für saubere Aussprache nur `de-*` nehmen. Wirklich verschie
 - Gericht (`stories/leo-gericht`): Szenen strasse_tag gehweg gehweg2 gericht · Figuren dame richterin anwalt · Posen reach teddy letter, `sit: "<Figur>"` (sitzt gestürzt am Boden) · Karten key note follow · `shot` `stuhl`
 - Schlüssel (`stories/leo-schluessel`): Szenen laden laden2 (`motor`, `gerettet`) buero2 spind (`oeffnet`: Sekunde, `offen`) regal (`regal`: schiebt/weg, `tuer`: Sekunde) geheim · Figur opa · Posen key push · Karten opafoto (`circle`, `ring`: "kind") urkunde (`zwei`) key `num` note `text` · `shot` laden bagger tresor spind tuer tisch · `dir`: Blickrichtung je Figur
 - Stella (`stories/leo-schwester`, `stories/leo-stella`): Figur polizei = Leos Schwester Stella (goldener Stern an der Kette) · Szenen wache bahnhof (`zug`: keiner/blau/weg, `fahrt`: Sekunde) laden3 · Karten stern zug datum urkunde `voll` · `shot` pult zuege gleis fenster
+- Briefe (`stories/leo-briefe`): Figur helga · Szenen hafen postamt (`offen`: Schubladen) steg (`fahrt`: Sekunde, `schiff`: weg, `koffer`: false) · Karten stempel zahl buch (`nass`, `circle`) verdacht (`gitter`) leer (nur für `timer`) · `shot` ort amt schild lade schiff
+- Profilbild: `node toon/profil.mjs <ziel.png>`
 - Szenen: strasse wohnung flughafen park park2 · Figur: nadine · Karten: ticket drawing choice
 
 Prüfen: `node toon/render.mjs <story> sheet` (ein Bild je Zeile) oder `... stills 3.5,7.2`.
