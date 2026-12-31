@@ -97,7 +97,7 @@ const SCENES = {
     floor(g, '#e9eff5', '#c9d5e0', 'tile'); rr(g, 418, 900, 66, 130, 10, '#ffd034', 8); rr(g, 430, 926, 42, 10, 3, INK, 0); line(g, 'M451,1030 V1076', INK, 14); schnee(g, t)
   },
   postamt(g, t, min, o) { // Hinweise: Blume auf dem Schild, Briefecke in der Schublade
-    const l = o?.line || {}, auf = l.offen ? ease((o.u - .1) / .7) : 0, auf2 = l.offen ? ease((o.u - 1.2) / .7) : 0, auf3 = l.offen ? ease((o.u - 2.1) / .7) : 0
+    const l = o?.line || {}, auf = l.offen ? ease((o.u - .6) / .7) : 0, auf2 = l.offen ? ease((o.u - 1.9) / .7) : 0, auf3 = l.offen ? ease((o.u - 3) / .7) : 0
     wall(g, '#dfe6cf', '#c6d2b2', '#6b4a35', '#a97a55'); rr(g, 250, 300, 560, 290, 8, '#8a5a3c'); for (let i = 0; i < 24; i++) { const x = 266 + i % 8 * 67, y = 314 + (i >> 3) * 90; rr(g, x, y, 58, 78, 3, '#5a3826', 5); if ((i * 7) % 5 < 3) { rr(g, x + 14, y + 22, 30, 54, 2, ['#fff', '#fff6b8', '#cfe6f2'][i % 3], 4) } }
     // Schild mit der kleinen Blume
     line(g, 'M470,640 L540,600 L610,640', INK, 6); rr(g, 432, 640, 216, 176, 8, '#fffaf0', 9); schrift(g, 'Bitte', 540, 684, 46, '#6a3fa0'); schrift(g, 'klingeln', 536, 734, 44, '#6a3fa0'); blume(g, 540, 784, 19)
