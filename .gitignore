@@ -8,3 +8,4 @@ stories/*/out/
 *.mp3
 __pycache__/
 videos/*/roh/
+videos/marathon/voice/st/
