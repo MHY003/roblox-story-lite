@@ -8,7 +8,7 @@ cap=[]
 for s in WO:
     g=[]
     for x,a in s:
-        if g and len(g)<2 and len(g[0][0]+x)<11 and g[-1][0][-1] not in '.,!?:': g.append((x,a))
+        if g and len(g)<2 and len(g[0][0]+x)<11 and (g[-1][0][-1] not in '.,!?:' or g[-1][0]=='St.'): g.append((x,a))
         else:
             if g: cap.append(g)
             g=[(x,a)]
@@ -45,7 +45,7 @@ def frame(i):
     for j,(a,z,x,k) in enumerate(FA):
         e=z+(.95 if k else 0); e=min(e,FA[j+1][0]) if j+1<len(FA) else e
         if a<=t<e+.12:
-            u=t-a; v=t-z if k and t>=z else None; g=(1+.5*math.exp(-u*11)*math.cos(u*20)) if v is None else 1+.3*math.exp(-v*9)*math.cos(v*18); g*=max(.05,1-(t-e)/.12) if t>e else 1; lege(fr,bild_((x,k if v is not None else 0),lambda:frage(x,k if v is not None else 0)),W/2,245,g*(1+.012*math.sin(t*7)),0)
+            u=t-a; v=t-z if k and t>=z else None; g=(1+.5*math.exp(-u*11)*math.cos(u*20)) if v is None else 1+.3*math.exp(-v*9)*math.cos(v*18); g*=max(.05,1-(t-e)/.12) if t>e else 1; q=bild_((x,k if v is not None else 0),lambda:frage(x,k if v is not None else 0)); lege(fr,q,W/2,245,min(g*(1+.012*math.sin(t*7)),1050/q.shape[1]),0)
     if VS and VS[0][0]<=t<ENDE and not any(a+.95<=t<b for a,b in FREI):
         a,x=[v for v in VS if v[0]<=t][-1]; u=t-a; n=sum(z<=t for z in UE); lege(fr,bild_(x,lambda:pille(x)),W/2,235,1+.7*math.exp(-u*11)*math.cos(u*20),0); un=min([t-z for z in UE if z<=t] or [9]); lege(fr,bild_(('p',n),lambda:punkte(n,0)),W/2,350,1+.18*math.exp(-un*6),0)
         for z in UE:
