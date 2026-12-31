@@ -1,5 +1,6 @@
-# Ton: Ragtime, Motor, Publikum, Geräusche passend zu jeder Szene -> assets/mix.wav (-12 LUFS)
-import numpy as np,wave,subprocess,json
+# Ton: Ragtime, Motor, Publikum, Geräusche passend zu jeder Szene -> assets/mix.wav (-12 LUFS)  (MUSIK=0: nur Stimme + Geräusche -> assets/mix_ohne.wav)
+import numpy as np,wave,subprocess,json,os
+MU=float(os.environ.get('MUSIK',1)); AUS='assets/mix.wav' if MU else 'assets/mix_ohne.wav'
 P=json.load(open('roh/plan.json')); D=P['D']; S={s['n']:s for s in P['SCH']}; J=json.load(open('overlay.json')); W=P['W']; SR=44100; N=int(D*SR); rng=np.random.default_rng(5); T=lambda d:np.arange(int(d*SR))/SR; pi=np.pi
 def tief(x,k): return np.convolve(x,np.ones(k)/k,'same')
 def r(d): return rng.standard_normal(int(d*SR))
@@ -86,9 +87,9 @@ for a_,b_,x,k in J['fragen']:
     put(fx,frech(),wz(*a_)-.05,.4)
     if k: put(fx,pling() if k==1 else sw(400,130,.4),wz(*b_)+.1,.45)
 duck=1-.45*np.clip(tief(np.abs(voice),6000)/.06,0,1); aus=np.clip((N-np.arange(N))/(.4*SR),0,1); still=1
-mix=np.tanh(voice*.95+bed*.46*duck*aus*still+np.tanh(fx)*.40*aus)
+mix=np.tanh(voice*.95+MU*bed*.46*duck*aus*still+np.tanh(fx)*.40*aus)
 with wave.open('voice/mix_raw.wav','wb') as o: o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(mix,-1,1)*32767).astype(np.int16).tobytes())
 def lufs(p,af=''): return float(subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-af',af+'ebur128','-f','null','-'],capture_output=True,text=True).stderr.rsplit('I:',1)[1].split()[0])
 L=lambda g:f'volume={g:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=0,'; g=0
 for _ in range(4): g+=-12-lufs('voice/mix_raw.wav',L(g))
-subprocess.run(['ffmpeg','-y','-v','error','-i','voice/mix_raw.wav','-af',L(g)+'anull','-ar','48000','-ac','2','assets/mix.wav'],check=True); print('mix ok',D,lufs('assets/mix.wav'))
+subprocess.run(['ffmpeg','-y','-v','error','-i','voice/mix_raw.wav','-af',L(g)+'anull','-ar','48000','-ac','2',AUS],check=True); print('mix ok',D,lufs(AUS))
