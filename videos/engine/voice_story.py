@@ -24,7 +24,7 @@ if todo:
     m=Qwen3TTSModel.from_pretrained(os.environ['MODEL'],device_map='cpu',dtype=torch.bfloat16)
     ref=m.create_voice_clone_prompt(ref_audio=E+'/stimmen/erzaehler.flac',ref_text=open(E+'/stimmen/erzaehler.txt').read().strip())
     for i in range(0,len(todo),9):
-        b=todo[i:i+9]; torch.manual_seed(40+b[0][1]*7+i); t=time.time()
+        b=todo[i:i+9]; torch.manual_seed(int(os.environ.get("SAAT",40))+b[0][1]*7+i); t=time.time()
         ws,sr=m.generate_voice_clone(text=[' '.join(map(sp,G[g])) for g,k in b],language=['German']*len(b),voice_clone_prompt=ref*len(b),max_new_tokens=260)
         for (g,k),w in zip(b,ws): sf.write(key(g,k)+'.wav',np.asarray(w,np.float32),sr); open(key(g,k)+'.txt','w').write(' '.join(G[g]))
         print('Stapel',i,round(time.time()-t),'s',flush=True)

@@ -124,3 +124,14 @@ Ablauf im Videoordner: `script.mjs` → `engine/voice_story.py` + `voice11.py` (
 - Wasserkanister, Bär mit Forelle: mehrere Quellen. „22. Bär“ ist nur Roys eigene Angabe, daher „angeblich“. Chef verabschiedet sich bei fernem Donner: überlieferte Anekdote.
 - Bewusst weggelassen: sein Tod 1983.
 - Quellen: en.wikipedia.org/wiki/Roy_Sullivan, guinnessworldrecords.com (Januar 2023), mentalfloss.com/article/66863
+
+## Offene Fragen als Erzählkette (ab `marathon`)
+Jede Antwort öffnet sofort die nächste Frage, die größte Frage bleibt bis kurz vor Schluss offen. `overlay.json` → `fragen`: `[[satz,wort],[satz,wort],"TEXT",art]` = Schild erscheint, wird gelöst; art 0 bleibt offen, 1 gelöst (grün), 2 nein (rot).
+`engine/requisiten.py`: Sonne, Oldtimer, Ratte, Puppen (Publikum), Giftflasche, Apfel. `figur.py`: `sport=Nummer` (Trikot, kurze Hose), `hut='haar'`. `szenen.py bilder i/n szene anteil…` berechnet einzelne Filmbilder in voller Güte. `SAAT=…` vor `voice_story.py` gibt andere Sprachfassungen.
+
+## Fakten: Olympia-Marathon 1904 (nur über Websuche geprüft)
+- Lorz: Krämpfe, Autofahrt (10 bis 11 Meilen), Auto kaputt, als Erster im Ziel, „nur ein Witz“, disqualifiziert, gewann 1905 den Boston-Marathon: belegt.
+- Hicks: Wasser verweigert, Ei, Brandy, Strychnin, Halluzinationen, gestützt ins Ziel, Gold: belegt. 32 Starter, 14 im Ziel, etwa 32 Grad (90 °F).
+- Garcia: innere Blutungen durch Staub, mehrere Quellen. Carvajal: Äpfel, Krämpfe, Vierter; Nickerchen nur überliefert, daher „angeblich“.
+- Bewusst weggelassen: wilde Hunde (gilt als Legende), Durst-Versuch des Veranstalters (unklar).
+- Quellen: olympics.com „The strange case of the St Louis 1904 marathon“, popsci.com, en.wikipedia.org (Men's marathon 1904, Frederick Lorz), allthatsinteresting.com/1904-olympic-marathon
