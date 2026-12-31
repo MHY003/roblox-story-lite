@@ -93,7 +93,7 @@ SCI=leer(PAK[4]); kasten((.86,.02,.34),mat('d6241c',.5),SCI,(0,-.37,.42),.01); t
 kulisse('HM'); HAM=leer(); rohr([(0,0,-.05),(0,0,.42)],.026,HO,HAM); kasten((.26,.1,.1),mat('5d6671',.3,metall=.8),HAM,(0,0,.45),.015)
 kulisse('PN'); PIN=leer(); rohr([(0,0,-.1),(0,0,.24)],.02,HO,PIN); kasten((.1,.05,.09),mat('b8bcc2',.3,metall=.8),PIN,(0,0,.27),.01); kasten((.095,.045,.11),mat('1b1b1f',.8),PIN,(0,0,.36),.01)
 kulisse('UH'); UHR=leer(); o=dreh([(0,-.04),(.42,-.04),(.46,0),(.42,.04),(0,.04)],mat('fbf6e2',.4,licht=.35),UHR,36); o.rotation_euler=(pi/2,0,0); rohr([(.44*cos(2*pi*i/32),-.02,.44*sin(2*pi*i/32)) for i in range(33)],.035,mat('d8a02c',.3,metall=.6),UHR); [kasten((.03,.02,.08),B_,UHR,(.35*sin(a),-.05,.35*cos(a)),0,(0,a,0)) for a in [2*pi*i/12 for i in range(12)]]; ZG=[leer(UHR),leer(UHR)]; kasten((.05,.02,.24),B_,ZG[0],(0,-.06,.1),0); kasten((.035,.02,.34),mat('d6241c',.5),ZG[1],(0,-.075,.15),0)
-kulisse('TX'); T24=text('24 STUNDEN',.3,mat('ffffff',.5,licht=.7),None,(0,0,0),tief=.03); T63=text('63 STUNDEN',.62,mat('ffce2e',.5,licht=.6),None,(0,0,0),tief=.05); T4=text('4 STUNDEN',.5,mat('ffffff',.5,licht=.7),None,(0,0,0),tief=.05); T4.data.offset=.012
+kulisse('TX'); T24=text('24 STUNDEN',.3,mat('ffffff',.5,licht=.7),None,(0,0,0),tief=.03); T63=text('63 STUNDEN',.62,mat('ffce2e',.5,licht=.6),None,(0,0,0),tief=.05); T4=text('4 STUNDEN',.5,mat('b01410',.5,licht=.5),None,(0,0,0),tief=.05); T4.data.offset=.012
 kulisse('KL'); KLE=[]
 for c,a in(('c8392f',0),('3b4a6b',1),('f4efe2',2),('3a2416',3)):
     g=leer(); m=mat(c,.85)
