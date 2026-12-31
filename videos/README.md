@@ -135,3 +135,14 @@ Jede Antwort öffnet sofort die nächste Frage, die größte Frage bleibt bis ku
 - Garcia: innere Blutungen durch Staub, mehrere Quellen. Carvajal: Äpfel, Krämpfe, Vierter; Nickerchen nur überliefert, daher „angeblich“.
 - Bewusst weggelassen: wilde Hunde (gilt als Legende), Durst-Versuch des Veranstalters (unklar).
 - Quellen: olympics.com „The strange case of the St Louis 1904 marathon“, popsci.com, en.wikipedia.org (Men's marathon 1904, Frederick Lorz), allthatsinteresting.com/1904-olympic-marathon
+
+## TikTok-Sound statt eigener Musik (ab `paket`)
+Das Video enthält nur Stimme und Geräusche (`engine/geraeusche.py`). Der Song kommt erst beim Hochladen in der TikTok-App dazu („Sound hinzufügen“, Originalton 100, Sound 10 bis 15): So zählt das Video zum Sound, und es steckt keine geschützte Musik in der Datei.
+Stand 31.12.2026 (nur über Suchauszüge): „Voyage Voyage – Electro Edit“ (Freestyle Music Hits) rund 292.000 Videos, 23 % aus Deutschland (tokchart.com). Original rund 124 BPM. Creator Rewards: bei Videos mit fremder Musik kann TikTok die Vergütung streichen; ob In-App-Sounds dort erlaubt sind, ist ungeklärt.
+Neu in `requisiten.py`: `Kiste`, `Flieger`, `laderaum`, `dose`, `palme`, `eiffelturm`, `glockenturm`. `figur.py`: `sport='ohne'` = oben ohne mit kurzer Hose.
+
+## Fakten: Reg Spiers, der Mann im Paket (nur über Websuche geprüft)
+- London 1964, Speerwerfer, Geldbörse mit Ersparnissen gestohlen, Geburtstag der Tochter, Zahlung durch den Empfänger, Kiste von John McSorley, Aufschrift Farbe, rund 24 Stunden Nebel, Dose auf der Kiste und verärgerte Arbeiter in Paris, Bombay vier Stunden kopfüber, ausgezogen, 63 Stunden bis Perth, Loch in die Wand, Anzug, per Anhalter nach Adelaide, Frau glaubte ihm erst nicht, McSorley alarmierte die Presse, Fracht nie bezahlt: mehrere Quellen.
+- Abweichungen: Verspätung 24 oder 28 Stunden; Dose oder Flasche; Fluglinie verzichtete oder er weigerte sich. Dass er vergaß, sich zu melden: Ripley's.
+- Bewusst weggelassen: spätere Verurteilungen wegen Drogen.
+- Quellen: bbc.com „The man who posted himself to Australia“, en.wikipedia.org/wiki/Reg_Spiers, ripleys.com/stories/reg-spiers, australiantimes.co.uk

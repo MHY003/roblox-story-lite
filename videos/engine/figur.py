@@ -71,16 +71,17 @@ def gesicht(x,z,off): q=1-(x/HR[0])**2-(z/HR[2])**2; return (x,-HR[1]*math.sqrt(
 def ranger_hut(X,par):   # breite Krempe, Krone mit vier Dellen
     v=weich([(0,.27),(.06,.3),(.14,.27),(.235,.15),(.29,.06),(.295,.02)]); dreh(v,X,par); dreh(weich([(.28,.02),(.4,.03),(.55,.02),(.555,.035),(.4,.045),(.28,.05)],3),X,par); dreh([(.299,.03),(.292,.085)],mat('3a2416',.4),par)
 class Figur:
-    def __init__(s,haut='e3a27e',mantel='6b4a32',hose='2f2f38',schuh='2a1c14',haar='b9b4ab',hut='kappe',hutf='5b5248',bart=None,schal=None,krawatte=None,nase=1.,rot=0,bauch=1.,weste=None,kinnbart=False,marke=False,tier=False,sport=None):   # sport: Startnummer -> Trikot, kurze Hose, nackte Arme und Beine
-        s.w=leer(); s.k=leer(s.w); s.kopf=leer(s.k); H=mat(haut,.5,.25); T=mat(mantel,.85,noise=.22,skal=60); s.H=H; b=bauch
+    def __init__(s,haut='e3a27e',mantel='6b4a32',hose='2f2f38',schuh='2a1c14',haar='b9b4ab',hut='kappe',hutf='5b5248',bart=None,schal=None,krawatte=None,nase=1.,rot=0,bauch=1.,weste=None,kinnbart=False,marke=False,tier=False,sport=None):   # sport: Startnummer -> Trikot, kurze Hose, nackte Arme und Beine; 'ohne' = oben ohne, nur kurze Hose
+        s.w=leer(); s.k=leer(s.w); s.kopf=leer(s.k); H=mat(haut,.5,.25); T=H if sport=='ohne' else mat(mantel,.85,noise=.22,skal=60); s.H=H; b=bauch
         s.rumpf=dreh(weich([(0,.55),(.27*b,.56),(.32*b,.66),(.335*b,.85),(.29*b,1.08),(.235,1.24),(.12,1.34),(0,1.36)]),T,s.k,sx=1,sy=.86)
         def vorn(x,z):   # Punkt auf der Bauchfläche
             P=weich([(.27*b,.56),(.32*b,.66),(.335*b,.85),(.29*b,1.08),(.235,1.24),(.12,1.34)]); r=min(P,key=lambda p:abs(p[1]-z))[0]; return (x,-.86*math.sqrt(max(.001,r*r-x*x))-.006,z)
-        hemd=mat(mantel,.85,noise=.22,skal=60) if tier or sport else mat('efe9dc',.8); n=8; vs=[];fs=[]
+        hemd=H if sport=='ohne' else mat(mantel,.85,noise=.22,skal=60) if tier or sport else mat('efe9dc',.8); n=8; vs=[];fs=[]
         for i in range(n+1): z=1.33-.36*i/n; w=.115*(1-i/n)+.004; vs+=[vorn(-w,z),vorn(-w/2,z),vorn(0,z),vorn(w/2,z),vorn(w,z)]
         for i in range(n): fs+=[(i*5+j,i*5+j+1,i*5+j+6,i*5+j+5) for j in range(4)]
         mesh(vs,fs,mat(weste,.8) if weste else hemd,s.k)
-        if sport: q=mat('f7f4ea',.8); kasten((.27,.02,.21),q,s.k,V(vorn(0,1.0))+V((0,-.012,0)),.01,(.16,0,0)); text(str(sport),.17,mat('1b1b22',.6),s.k,V(vorn(0,1.0))+V((0,-.03,0)),(pi/2+.16,0,0),.004); dreh(weich([(.268*b,.545),(.327*b,.65),(.345*b,.78),(.338*b,.8)]),mat(hose,.85,noise=.2,skal=60),s.k,sy=.88)
+        if sport and sport!='ohne': q=mat('f7f4ea',.8); kasten((.27,.02,.21),q,s.k,V(vorn(0,1.0))+V((0,-.012,0)),.01,(.16,0,0)); text(str(sport),.17,mat('1b1b22',.6),s.k,V(vorn(0,1.0))+V((0,-.03,0)),(pi/2+.16,0,0),.004)
+        if sport: dreh(weich([(.268*b,.545),(.327*b,.65),(.345*b,.78),(.338*b,.8)]),mat(hose,.85,noise=.2,skal=60),s.k,sy=.88)
         for sg in(() if sport else (-1,1)): rohr([vorn(sg*(.125*(1-i/8)+.012),1.33-.37*i/8) for i in range(9)],[.03-.0015*i for i in range(9)],T,s.k)
         for z in(() if tier or sport else (.9,.78,.67)): kugel((.022,.012,.022),mat('1d1511',.35),s.k,vorn(.0,z))
         if krawatte: K=mat(krawatte,.6); kugel((.04,.03,.035),K,s.k,(0,-.2,1.27)); rohr([V(vorn(0,1.25-.04*i))+V((0,-.008,0)) for i in range(7)],[.018,.024,.03,.035,.036,.028,.006],K,s.k)

@@ -46,3 +46,44 @@ def totenkopf(par,p,g=1.,c='f7f4ea'):
     q=leer(par); q.location=p; q.scale=(g,)*3; W=mat(c,.6); D=mat('0c0c10',.6); [rohr([(-.09*s,.0,-.1),(.09*s,.0,.0)],.013,W,q) for s in(-1,1)]; kugel((.062,.014,.06),W,q,(0,-.01,.02)); kasten((.062,.02,.045),W,q,(0,-.01,-.035),.01); [kugel((.018,.01,.02),D,q,(s*.024,-.022,.02),n=10) for s in(-1,1)]; kugel((.008,.01,.01),D,q,(0,-.022,-.008),n=8); return q
 def apfel(par=None,c='d6302a'):
     g=leer(par); dreh(weich([(0,.055),(.04,.075),(.085,.05),(.095,0),(.07,-.06),(.03,-.08),(0,-.07)]),mat(c,.25,.1,noise=.15,skal=20),g,24); rohr([(0,0,.05),(.015,0,.12)],.007,mat('4a2d18'),g); o=kugel((.045,.01,.022),mat('5a9a3a',.6),g,(.05,0,.11),n=10); return g
+# ---------- Luftfracht (ab `paket`): Holzkiste mit abnehmbarer Front, Frachtflugzeug, Laderaum
+class Kiste:   # Ursprung unten in der Mitte, 1.9 breit, 1.24 tief, 1.9 hoch; Front zeigt nach -y
+    def __init__(s,c='b98a52',schrift='FARBE',B=1.9,D=1.24,H=1.9):
+        s.w=T=leer(); m=[mat(x,.75,noise=.28,skal=7) for x in(c,'ad7f49','c4965d')]; K=mat('8f6536',.75,noise=.25,skal=8); s.H=H; n=5; q=H/n
+        for i in range(n): z=q*(i+.5); kasten((B,.05,q-.012),m[i%3],T,(0,D/2,z),.01); [kasten((.05,D,q-.012),m[(i+1)%3],T,(sg*B/2,0,z),.01) for sg in(-1,1)]
+        kasten((B,D,.06),K,T,(0,0,.03),.01); [kasten((.11,.07,H),K,T,(sg*(B/2-.03),D/2+.03,H/2),.01) for sg in(-1,1)]; [kasten((.07,.11,H),K,T,(sg*(B/2+.03),y,H/2),.01) for sg in(-1,1) for y in(-D/2+.05,D/2-.05)]
+        s.front=F=leer(T); F.location=(0,-D/2,0); [kasten((B,.05,q-.012),m[(i+2)%3],F,(0,0,q*(i+.5)),.01) for i in range(n)]; [kasten((.13,.05,H),K,F,(sg*(B/2-.05),-.04,H/2),.01) for sg in(-1,1)]; [kasten((B-.2,.05,.12),K,F,(0,-.04,z),.01) for z in(.08,H-.08)]
+        S_=mat('23232a',.7); s.text=[text(b,.42,S_,F,(-.6+1.2*i/(len(schrift)-1),-.045,1.12),tief=.006) for i,b in enumerate(schrift)]; s.pfeil=leer(F); [(mesh([(x-.13,-.045,.62),(x+.13,-.045,.62),(x,-.045,.82)],[(0,1,2)],S_,s.pfeil,False),kasten((.09,.01,.26),S_,s.pfeil,(x,-.04,.5),0)) for x in(-.6,.6)]; text('OBEN',.24,S_,s.pfeil,(0,-.045,.56),tief=.006)
+        s.kopf=[]; s.dec=E=leer(T); E.location=(0,D/2,H); [kasten((B+.08,D/4-.01,.06),m[i%3],E,(0,-D/4*(i+.5),.03),.01) for i in range(4)]; [kasten((.12,D,.05),K,E,(sg*.7,-D/2,.08),.01) for sg in(-1,1)]
+    def setz(s,p=(0,0,0),rot=(0,0,0),deckel=0.,front=True,g=1.): s.w.location=p; s.w.rotation_euler=rot; s.w.scale=(g,)*3; s.dec.rotation_euler=(-deckel,0,0); [setattr(o,'hide_render',not front) for o in s.front.children_recursive]
+class Flieger:   # Nase +x, Rumpfmitte im Ursprung, rund 8 lang
+    def __init__(s,c='d8442e',name='LUFTPOST'):
+        s.w=T=leer(); W=mat('f2f2ee',.25); R=mat(c,.3); D=mat('1d2733',.08); G=mat('b9bfc6',.25,metall=.7)
+        o=dreh(weich([(0,-4.2),(.12,-4.1),(.3,-3.3),(.56,-2.),(.6,-1),(.6,1.6),(.58,2.6),(.44,3.3),(.2,3.72),(0,3.82)],4),W,T,36); o.rotation_euler=(0,pi/2,0)
+        o=dreh([(.606,-2.),(.608,2.4)],R,T,36,1,1); o.rotation_euler=(0,pi/2,0); o.scale=(.24,1,1); o.location=(0,0,-.13)
+        pr=lambda P,d,m,ach:mesh([tuple(V(p)+V(ach)*sg*d) for sg in(-1,1) for p in P],[(0,1,2,3),(7,6,5,4)]+[(i,(i+1)%4,(i+1)%4+4,i+4) for i in range(4)],m,T,False)
+        for sg in(-1,1):
+            pr([(1.1,sg*.4,-.22),(-.6,sg*.4,-.22),(-1.7,sg*4.0,.1),(-1.1,sg*4.0,.1)],.05,W,(0,0,1)); pr([(-3.2,sg*.15,.2),(-3.9,sg*.15,.2),(-4.3,sg*1.4,.3),(-3.95,sg*1.4,.3)],.035,W,(0,0,1))
+            for y,x in((1.5,.3),(2.7,-.35)): q=dreh([(.0,-.4),(.15,-.42),(.2,.1),(.21,.42),(.16,.44),(.13,.3),(0,.3)],G,T,20); q.rotation_euler=(0,pi/2,0); q.location=(x,sg*y,-.34)
+            [kugel((.07,.02,.09),D,T,(-1.9+.32*i,sg*.585,.16),n=10) for i in range(13)]; kugel((.16,.05,.1),D,T,(3.1,sg*.4,.2),n=14)
+        pr([(-3.0,0,.3),(-3.9,0,.25),(-4.45,0,1.7),(-3.95,0,1.7)],.05,R,(0,1,0)); text(name,.23,W,T,(.2,-.615,-.13),tief=.004); kugel((.22,.33,.12),D,T,(3.12,0,.33),n=16)
+        s.rad=leer(T); [(rohr([(x,y,-.5),(x,y,-.95)],.05,G,s.rad),setattr(dreh([(0,-.07),(.17,-.07),(.17,.07),(0,.07)],mat('17171a',.7),s.rad,18),'matrix_basis',Matrix.Translation((x,y,-.98))@Matrix.Rotation(pi/2,4,'X'))) for x,y in((2.6,0),(-.5,.55),(-.5,-.55))]
+    def setz(s,p,rot=(0,0,0),g=1.,rad=True): s.w.location=p; s.w.rotation_euler=rot; s.w.scale=(g,)*3; [setattr(o,'hide_render',not rad) for o in s.rad.children_recursive]
+def laderaum(L=7.,R=2.5,zm=1.05):   # hintere Rumpfhälfte mit Spanten, Netz, runden Fenstern; gibt die Fensterscheiben zurück
+    n=18; W=[-.35+(pi+.1)*i/n*.62 for i in range(n+1)]; P=lambda a,r:(r*cos(a),zm+r*sin(a)); m=mat('8d97a3',.5,noise=.05,skal=4); G=mat('5d6671',.4,metall=.4)
+    mesh([(x,*P(a,R)) for x in(-L,L) for a in W],[(i,i+1,i+n+2,i+n+1) for i in range(n)],m); flaeche_=mesh([(-L,-4,0),(L,-4,0),(L,2.6,0),(-L,2.6,0)],[(0,1,2,3)],mat('6b7078',.6,noise=.1,skal=6),None,False)
+    [rohr([(x,*P(a,R-.05)) for a in W],.07,G) for x in [-L+1.4*i for i in range(int(2*L/1.4)+1)]]; [rohr([(-L,*P(a,R-.1)),(L,*P(a,R-.1))],.035,G) for a in(.12,.95,1.45)]; F=[]
+    for x in(-3.5,-.7,.7,3.5): kugel((.36,.06,.4),G,None,(x,P(.5,R)[0]-.05,P(.5,R)[1])).rotation_euler=(.5,0,0); f=kugel((.29,.07,.33),mat('9fd4ff',.3,licht=1.6),None,(x,P(.5,R)[0]-.085,P(.5,R)[1]-.02)); f.rotation_euler=(.5,0,0); F.append(f)
+    return F
+def dose(par=None,c='4f8f4a'):
+    g=leer(par); dreh([(0,0),(.12,0),(.125,.015),(.125,.3),(.115,.31),(.115,.29),(0,.29)],mat('c9ced4',.2,metall=.8),g,28); dreh([(.127,.05),(.127,.26)],mat(c,.6),g,28); text('SUPPE',.062,mat('fbf3d8',.6),g,(0,-.13,.155),tief=.003); return g
+def palme(p,s=1.):
+    g=leer(); g.location=p; g.scale=(s,)*3; St=mat('8a6a48',.9,noise=.3); B=mat('4f8a3c',.8,noise=.2); rohr([(0,0,0),(.12,0,1.),(.1,0,2.),(.3,0,3.)],[.14,.11,.1,.09],St,g)
+    for i in range(9): a=2*pi*i/9; P=[V((.3+cos(a)*r_,sin(a)*r_,3.+.45*sin(r_*1.9)-.32*r_*r_)) for r_ in(0,.35,.75,1.15,1.5)]; q=V((-sin(a),cos(a),0)); vs=[tuple(p_+q*w*sg-V((0,0,.05*abs(sg)))) for p_,w in zip(P,(.05,.2,.24,.16,.01)) for sg in(-1,0,1)]; mesh(vs,[(3*k+j,3*k+j+1,3*k+j+4,3*k+j+3) for k in range(4) for j in(0,1)],B,g)
+    return g
+def eiffelturm(p,s=1.):
+    g=leer(); g.location=p; g.scale=(s,)*3; m=mat('7d6a58',.7); [rohr([(sx*1.5,sy*1.5,0),(sx*.95,sy*.95,1.3),(sx*.55,sy*.55,2.8),(sx*.22,sy*.22,5.),(0,0,8.)],[.2,.16,.13,.1,.06],m,g) for sx in(-1,1) for sy in(-1,1)]; [kasten((w,w,.16),m,g,(0,0,z),.02) for w,z in((2.3,1.3),(1.35,2.8),(.6,5.))]; rohr([(0,0,7.9),(0,0,9)],.04,m,g)
+    [rohr([(-w*1.*sg,-w,z),(v*sg,-v,y)],.05,m,g) for w,v,z,y in((.95,.55,1.35,2.7),(.55,.3,2.9,4.1),(.4,.2,3.6,5.)) for sg in(-1,1)]; rohr([(1.25*cos(a),-1.3,.35+.85*sin(a)) for a in [pi*i/14 for i in range(15)]],.06,m,g); return g
+def glockenturm(p,s=1.):   # Londoner Uhrturm
+    g=leer(); g.location=p; g.scale=(s,)*3; m=mat('b59a66',.85,noise=.15,skal=5); d=mat('8f7748',.85); kasten((1.5,1.5,6),m,g,(0,0,3),.03); [kasten((.09,.06,5.8),d,g,(x,-.77,3),.01) for x in(-.55,-.2,.2,.55)]; kasten((1.8,1.8,1.6),m,g,(0,0,6.7),.04); o=dreh([(0,-.05),(.62,-.05),(.62,.05),(0,.05)],mat('fbf6e2',.4,licht=.5),g,32); o.matrix_basis=Matrix.Translation((0,-.92,6.7))@Matrix.Rotation(pi/2,4,'X')
+    rohr([(0,-1.,6.7),(0,-1.,7.15)],.035,mat('1b1b1f'),g); rohr([(0,-1.,6.7),(.28,-1.,6.6)],.045,mat('1b1b1f'),g); q=dreh([(1.35,7.5),(.75,8.3),(.7,8.6),(.0,10.)],mat('5a6a62',.6),g,4); q.rotation_euler=(0,0,pi/4); return g
