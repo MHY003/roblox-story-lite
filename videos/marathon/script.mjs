@@ -1,0 +1,23 @@
+export const title='Olympia-Gold mit dem Auto?';
+export default [
+ { text:"Olympia-Gold mit dem Auto? Einer schafft es fast!" },
+ { text:"Doch was der echte Sieger im Körper hat, ist noch verrückter." },
+ { text:"St. Louis, 1904. 32 Läufer starten bei 32 Grad." },
+ { text:"Aber die Hitze ist nicht mal das Schlimmste." },
+ { text:"Es ist der Staub! Einer schluckt so viel davon, dass er fast verblutet." },
+ { text:"Fred Lorz kriegt Krämpfe. Und hat eine freche Idee." },
+ { text:"Er steigt in ein Auto! Doch plötzlich macht es Peng." },
+ { text:"Auto kaputt! Also rennt er weiter, und wird Erster!" },
+ { text:"Alle jubeln. Dann fliegt er auf. Seine Ausrede? Nur ein Witz!" },
+ { text:"Folg mir schnell, denn der Nächste ist noch dreister." },
+ { text:"Felix aus Kuba rennt und rennt. Bis er Äpfel sieht." },
+ { text:"Er isst, kriegt Bauchkrämpfe und legt sich angeblich schlafen!" },
+ { text:"Und wird trotzdem Vierter! Wie geht das denn?" },
+ { text:"Von 32 Läufern kommen nur 14 an!" },
+ { text:"Und der echte Sieger? Thomas Hicks bettelt um Wasser." },
+ { text:"Seine Betreuer sagen Nein. Sie geben ihm etwas anderes." },
+ { text:"Rohes Ei, Brandy und Strychnin. Das ist Rattengift!" },
+ { text:"Er halluziniert, wird fast ins Ziel getragen und holt Gold!" },
+ { text:"Und Fred? Gewinnt ein Jahr später den Boston-Marathon. Diesmal zu Fuß!" },
+ { text:"Wer hat Gold verdient: Fahrer, Schläfer oder Gift-Läufer? Schreib es rein und folge mir!" },
+];

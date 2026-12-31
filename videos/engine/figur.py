@@ -71,17 +71,18 @@ def gesicht(x,z,off): q=1-(x/HR[0])**2-(z/HR[2])**2; return (x,-HR[1]*math.sqrt(
 def ranger_hut(X,par):   # breite Krempe, Krone mit vier Dellen
     v=weich([(0,.27),(.06,.3),(.14,.27),(.235,.15),(.29,.06),(.295,.02)]); dreh(v,X,par); dreh(weich([(.28,.02),(.4,.03),(.55,.02),(.555,.035),(.4,.045),(.28,.05)],3),X,par); dreh([(.299,.03),(.292,.085)],mat('3a2416',.4),par)
 class Figur:
-    def __init__(s,haut='e3a27e',mantel='6b4a32',hose='2f2f38',schuh='2a1c14',haar='b9b4ab',hut='kappe',hutf='5b5248',bart=None,schal=None,krawatte=None,nase=1.,rot=0,bauch=1.,weste=None,kinnbart=False,marke=False,tier=False):
+    def __init__(s,haut='e3a27e',mantel='6b4a32',hose='2f2f38',schuh='2a1c14',haar='b9b4ab',hut='kappe',hutf='5b5248',bart=None,schal=None,krawatte=None,nase=1.,rot=0,bauch=1.,weste=None,kinnbart=False,marke=False,tier=False,sport=None):   # sport: Startnummer -> Trikot, kurze Hose, nackte Arme und Beine
         s.w=leer(); s.k=leer(s.w); s.kopf=leer(s.k); H=mat(haut,.5,.25); T=mat(mantel,.85,noise=.22,skal=60); s.H=H; b=bauch
         s.rumpf=dreh(weich([(0,.55),(.27*b,.56),(.32*b,.66),(.335*b,.85),(.29*b,1.08),(.235,1.24),(.12,1.34),(0,1.36)]),T,s.k,sx=1,sy=.86)
         def vorn(x,z):   # Punkt auf der Bauchfläche
             P=weich([(.27*b,.56),(.32*b,.66),(.335*b,.85),(.29*b,1.08),(.235,1.24),(.12,1.34)]); r=min(P,key=lambda p:abs(p[1]-z))[0]; return (x,-.86*math.sqrt(max(.001,r*r-x*x))-.006,z)
-        hemd=mat(mantel,.85,noise=.22,skal=60) if tier else mat('efe9dc',.8); n=8; vs=[];fs=[]
+        hemd=mat(mantel,.85,noise=.22,skal=60) if tier or sport else mat('efe9dc',.8); n=8; vs=[];fs=[]
         for i in range(n+1): z=1.33-.36*i/n; w=.115*(1-i/n)+.004; vs+=[vorn(-w,z),vorn(-w/2,z),vorn(0,z),vorn(w/2,z),vorn(w,z)]
         for i in range(n): fs+=[(i*5+j,i*5+j+1,i*5+j+6,i*5+j+5) for j in range(4)]
         mesh(vs,fs,mat(weste,.8) if weste else hemd,s.k)
-        for sg in(-1,1): rohr([vorn(sg*(.125*(1-i/8)+.012),1.33-.37*i/8) for i in range(9)],[.03-.0015*i for i in range(9)],T,s.k)
-        for z in(() if tier else (.9,.78,.67)): kugel((.022,.012,.022),mat('1d1511',.35),s.k,vorn(.0,z))
+        if sport: q=mat('f7f4ea',.8); kasten((.27,.02,.21),q,s.k,V(vorn(0,1.0))+V((0,-.012,0)),.01,(.16,0,0)); text(str(sport),.17,mat('1b1b22',.6),s.k,V(vorn(0,1.0))+V((0,-.03,0)),(pi/2+.16,0,0),.004); dreh(weich([(.268*b,.545),(.327*b,.65),(.345*b,.78),(.338*b,.8)]),mat(hose,.85,noise=.2,skal=60),s.k,sy=.88)
+        for sg in(() if sport else (-1,1)): rohr([vorn(sg*(.125*(1-i/8)+.012),1.33-.37*i/8) for i in range(9)],[.03-.0015*i for i in range(9)],T,s.k)
+        for z in(() if tier or sport else (.9,.78,.67)): kugel((.022,.012,.022),mat('1d1511',.35),s.k,vorn(.0,z))
         if krawatte: K=mat(krawatte,.6); kugel((.04,.03,.035),K,s.k,(0,-.2,1.27)); rohr([V(vorn(0,1.25-.04*i))+V((0,-.008,0)) for i in range(7)],[.018,.024,.03,.035,.036,.028,.006],K,s.k)
         if schal:
             K=mat(schal,.95,noise=.3,skal=50); rohr([(.17*cos(a),.15*sin(a)-.01,1.31+.015*sin(3*a)) for a in [2*pi*i/24 for i in range(25)]],.055,K,s.k); rohr([V(vorn(.08,1.28-.05*i))+V((0,-.03,0)) for i in range(7)],[.045]*6+[.05],K,s.k)
@@ -109,6 +110,8 @@ class Figur:
             kugel((.085,.05,.06),mat('17110e',.15),k,(0,-.36,-.0))
         s.hut=leer(k); s.hut.location=(0,0,.17); X=mat(hutf,.85,noise=.2,skal=70); h=s.hut
         if hut=='kappe': o=dreh(weich([(0,.2),(.2,.19),(.34,.12),(.355,.06),(.32,.02),(.3,0)]),X,h,sy=1.02); o.location=(0,-.02,0); o.rotation_euler=(.1,0,0); v=kugel((.25,.17,.025),X,h,(0,-.29,.02)); v.rotation_euler=(.25,0,0); kugel(.025,X,h,(0,-.01,.2))
+        if hut=='haar':
+            o=kugel((.33,.31,.25),A,h,(0,.045,.0),halb=True); o.rotation_euler=(-.38,0,0); [rohr([(x,-.13,.1),(x*1.1+.03,-.27,.17),(x*1.2+.09,-.31,.13)],[.05,.045,.008],A,h) for x in(-.2,-.12,-.04,.04,.12)]
         if hut=='ranger': ranger_hut(X,h)
         if hut=='igel':   # verkohlte, abstehende Haare
             q=random.Random(2)
@@ -121,10 +124,10 @@ class Figur:
         if hut=='polizei': dreh(weich([(0,.21),(.3,.22),(.4,.17),(.33,.08),(.31,.0)]),X,h); v=kugel((.25,.16,.02),mat('0c0c10',.15),h,(0,-.29,.015)); v.rotation_euler=(.35,0,0); kugel((.05,.02,.06),mat('ffd24a',.25,metall=.9),h,(0,-.36,.12))
         if hut=='verband': W=mat('f2eee6',.9,noise=.1); [rohr([(.322*cos(a),.302*sin(a),z+.03*sin(a+q)) for a in [2*pi*i/24 for i in range(25)]],.035,W,h) for q,z in enumerate((-.0,.05,.1))]; kugel((.29,.27,.2),W,h,(0,0,.03))
         # Arme, Beine
-        s.arm=[rohr([(0,0,0)]*11,[.03,.082,.088,.084,.079,.076,.074,.072,.072,.075,.08],T,s.k) for _ in(0,1)]; s.hand=[]
+        s.arm=[rohr([(0,0,0)]*11,[.03,.082,.088,.084,.079,.076,.074,.072,.072,.075,.08],H if sport else T,s.k) for _ in(0,1)]; s.hand=[]; s.aerm=[rohr([(0,0,0)]*4,[.06,.098,.108,.112],T,s.k) for _ in(0,1)] if sport else None; s.kurz=[rohr([(0,0,0)]*5,[.13,.135,.137,.14,.145],mat(hose,.85,noise=.2,skal=60),s.w) for _ in(0,1)] if sport else None
         for sg in(-1,1):
-            g=leer(s.k); kugel((.075,.062,.075),H,g); [rohr([(x,-.01,-.03),(x*1.15,-.05,-.075),(x*1.1,-.07,-.05),(x,-.075,-.02)],[.025,.025,.023,.018],H,g) for x in(-.048,-.016,.016,.048)]; rohr([(-sg*.05,-.0,.02),(-sg*.085,-.045,.02),(-sg*.06,-.085,.02)],[.028,.026,.02],H,g); dreh([(.082,.045),(.085,.1)],hemd,g); s.hand.append(g)
-        P=mat(hose,.85,noise=.2,skal=60); s.bein=[rohr([(0,0,0)]*11,[.12,.118,.112,.106,.1,.096,.092,.09,.09,.09,.092],P,s.w) for _ in(0,1)]; s.schuh=[]
+            g=leer(s.k); kugel((.075,.062,.075),H,g); [rohr([(x,-.01,-.03),(x*1.15,-.05,-.075),(x*1.1,-.07,-.05),(x,-.075,-.02)],[.025,.025,.023,.018],H,g) for x in(-.048,-.016,.016,.048)]; rohr([(-sg*.05,-.0,.02),(-sg*.085,-.045,.02),(-sg*.06,-.085,.02)],[.028,.026,.02],H,g); dreh([(.082,.045),(.085,.1)],hemd,g) if not sport else None; s.hand.append(g)
+        P=mat(hose,.85,noise=.2,skal=60); s.bein=[rohr([(0,0,0)]*11,[.12,.118,.112,.106,.1,.096,.092,.09,.09,.09,.092],H if sport else P,s.w) for _ in(0,1)]; s.schuh=[]
         for _ in(0,1): g=leer(s.w); kugel((.085,.16,.075),mat(schuh,.3),g,(0,-.06,.05)); kugel((.08,.09,.08),mat(schuh,.3),g,(0,.02,.06)); s.schuh.append(g)
         s.G=0
     def pose(s,pos=(0,0,0),rot=0,rx=0,ry=0,lean=0,roll=0,dreh_=0,bob=0,kopf=(0,0,0),blick=(0,0),lid=.0,ulid=0.,braue=(0,0),mund=(.0,.1,.5),hl=(-.42,-.05,.72),hr=(.42,-.05,.72),fl=(-.13,0,0),fr=(.13,0,0),hrl=None,hrr=None,flr=0,frr=0,kaltesgesicht=0,squash=1,mitte=None):
@@ -149,10 +152,10 @@ class Figur:
         for i,(H,R) in enumerate(((hl,hrl),(hr,hrr))):
             sg=(-1,1)[i]; a=V((sg*.2,0,1.21)); h=V(H); d=h-a; L=.62
             if d.length>L: h=a+d*(L/d.length); d=h-a
-            q=math.sqrt(max(0,(L/2)**2-(d.length/2)**2)); pol=V((sg*.7,.45,-.6)); pol=(pol-d.normalized()*pol.dot(d.normalized())).normalized(); el=(a+h)/2+pol*q*1.5; r=(h-el).normalized(); setz(s.arm[i],bogen(a,el,h-r*.06))
+            q=math.sqrt(max(0,(L/2)**2-(d.length/2)**2)); pol=V((sg*.7,.45,-.6)); pol=(pol-d.normalized()*pol.dot(d.normalized())).normalized(); el=(a+h)/2+pol*q*1.5; r=(h-el).normalized(); B=bogen(a,el,h-r*.06); setz(s.arm[i],B); s.aerm and setz(s.aerm[i],B[:4])
             s.hand[i].location=h; s.hand[i].rotation_euler=R if R else (-r).to_track_quat('Z','Y').to_euler()
         for i,(F,R) in enumerate(((fl,flr),(fr,frr))):
-            sg=(-1,1)[i]; a=K@V((sg*.13,0,.66)); f=V(F)+V((0,0,.09)); d=f-a; L=.66; q=math.sqrt(max(0,(L/2)**2-min(L/2,d.length/2)**2)); kn=(a+f)/2+V((sg*.1,-1,0)).normalized()*q*1.6; setz(s.bein[i],bogen(a,kn,f)); s.schuh[i].location=F; s.schuh[i].rotation_euler=(R,0,sg*.18)
+            sg=(-1,1)[i]; a=K@V((sg*.13,0,.66)); f=V(F)+V((0,0,.09)); d=f-a; L=.66; q=math.sqrt(max(0,(L/2)**2-min(L/2,d.length/2)**2)); kn=(a+f)/2+V((sg*.1,-1,0)).normalized()*q*1.6; B=bogen(a,kn,f); setz(s.bein[i],B); s.kurz and setz(s.kurz[i],B[:5]); s.schuh[i].location=F; s.schuh[i].rotation_euler=(R,0,sg*.18)
     def handw(s,i): bpy.context.view_layer.update(); return s.hand[i].matrix_world.translation.copy()
 def lauf(t,f=1.8,w=.3):   # Laufzyklus: Fuß- und Handziele
     a=2*pi*f*t; F=lambda p:((0),-w*cos(p),max(0,-sin(p))*.17); l,r=F(a),F(a+pi)

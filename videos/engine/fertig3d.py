@@ -14,13 +14,22 @@ for s in WO:
             g=[(x,a)]
     cap.append(g)
 cap=[(g[0][1]-.04,' '.join(x for x,_ in g)) for g in cap]; cap=[(a,b,x) for (a,x),b in zip(cap,[c[0] for c in cap[1:]]+[D])]
-VS=[(WO[i-1][0][1]-.05,x) for i,x in J['versuche']]; UE=[WO[i-1][j][1]+.12 for i,j in J['ueberlebt']]; ENDE=WO[J.get('ende',13)-1][0][1]-.1
+VS=[(WO[i-1][0][1]-.05,x) for i,x in J.get('versuche',[])]; UE=[WO[i-1][j][1]+.12 for i,j in J.get('ueberlebt',[])]; FA=[(WO[a-1][b][1]-.05,WO[c-1][e][1]+.1,x,k) for (a,b),(c,e),x,k in J.get('fragen',[])]   # offene Frage: von, gelöst ab, Text, Art (0 bleibt offen, 1 gelöst, 2 nein); ENDE=WO[min(len(WO),J.get('ende',13))-1][0][1]-.1
 FO=[s['t'] for s in SCH if s['n'] in J['folgen']]; C={}; FREI=[(s['t'],s['e']) for s in SCH if s['n'] in J.get('frei',[])]
 def bild_(k,fn):
     if k not in C: C[k]=np.array(fn()).astype(np.float32)[...,[2,1,0,3]]
     return C[k]
 def pille(t):
     f=ImageFont.truetype(FT,78); w=int(f.getlength(t))+110; im=Image.new('RGBA',(w+20,150),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((10,18,w+10,142),40,fill=(0,0,0,120)); d.rounded_rectangle((10,8,w+10,132),40,fill=(214,38,38,255),outline=(255,255,255,255),width=7); d.text((w/2+10,69),t,font=f,anchor='mm',fill=(255,255,255,255)); return im
+def frage(t,k):   # Schild mit offener Frage, k: 0 offen, 1 gelöst, 2 nein
+    g=62
+    while ImageFont.truetype(FT,g).getlength(t)>790: g-=2
+    f=ImageFont.truetype(FT,g); w=int(f.getlength(t))+190; im=Image.new('RGBA',(w+20,160),(0,0,0,0)); d=ImageDraw.Draw(im); c=[(24,24,32,235),(30,132,58,245),(196,34,34,245)][k]; q=[(255,206,46,255),(255,255,255,255),(255,255,255,255)][k]
+    d.rounded_rectangle((10,20,w+10,150),65,fill=(0,0,0,110)); d.rounded_rectangle((10,8,w+10,138),65,fill=c,outline=(255,255,255,255),width=6); d.ellipse((26,24,124,122),fill=q); d.text((144,74),t,font=f,anchor='lm',fill=(255,255,255,255))
+    if k==0: d.text((75,74),'?',font=ImageFont.truetype(FT,78),anchor='mm',fill=(24,24,32,255))
+    if k==1: d.line([(50,74),(69,95),(101,52)],fill=c,width=15,joint='curve')
+    if k==2: [d.line(z,fill=c,width=15) for z in([(55,53),(95,93)],[(95,53),(55,93)])]
+    return im
 def punkte(n,neu):
     im=Image.new('RGBA',(620,100),(0,0,0,0)); d=ImageDraw.Draw(im)
     for i in range(7):
@@ -33,7 +42,11 @@ def stempel():
 kn=A.Film.__dict__['knopf']
 def frame(i):
     t=i/F; im=cv2.imread(f'roh/f/{i:05d}.jpg'); fr=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); b=cv2.GaussianBlur(fr,(0,0),1.6); fr=cv2.addWeighted(fr,1.35,b,-.35,0)
-    if VS[0][0]<=t<ENDE and not any(a+.95<=t<b for a,b in FREI):
+    for j,(a,z,x,k) in enumerate(FA):
+        e=z+(.95 if k else 0); e=min(e,FA[j+1][0]) if j+1<len(FA) else e
+        if a<=t<e+.12:
+            u=t-a; v=t-z if k and t>=z else None; g=(1+.5*math.exp(-u*11)*math.cos(u*20)) if v is None else 1+.3*math.exp(-v*9)*math.cos(v*18); g*=max(.05,1-(t-e)/.12) if t>e else 1; lege(fr,bild_((x,k if v is not None else 0),lambda:frage(x,k if v is not None else 0)),W/2,245,g*(1+.012*math.sin(t*7)),0)
+    if VS and VS[0][0]<=t<ENDE and not any(a+.95<=t<b for a,b in FREI):
         a,x=[v for v in VS if v[0]<=t][-1]; u=t-a; n=sum(z<=t for z in UE); lege(fr,bild_(x,lambda:pille(x)),W/2,235,1+.7*math.exp(-u*11)*math.cos(u*20),0); un=min([t-z for z in UE if z<=t] or [9]); lege(fr,bild_(('p',n),lambda:punkte(n,0)),W/2,350,1+.18*math.exp(-un*6),0)
         for z in UE:
             v=t-z
