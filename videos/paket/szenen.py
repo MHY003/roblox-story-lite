@@ -258,6 +258,8 @@ if __name__=='__main__':
     a=sys.argv; os.makedirs('roh/f',exist_ok=True)
     if a[1]=='plan': json.dump(dict(D=D,SCH=SCH,W=W),open('roh/plan.json','w')); print(D); [print(s['n'],round(s['t'],2),round(s['e']-s['t'],2)) for s in SCH]
     else:
+        for c in KUL.values(): c.hide_render=c.hide_viewport=False   # alles einmal sichtbar auswerten, sonst fehlt beim ersten Auftritt die Handgröße
+        bpy.context.view_layer.update(); bpy.context.view_layer.update()
         sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ.get('KERNE',4))
         if a[1]=='probe':   # probe <teil/teile> <szenen> <anteile...>
             i,n=map(int,a[2].split('/')); L=[(s['t']+(s['e']-s['t'])*float(q),f"roh/p_{k:02d}_{s['n']}_{q}.jpg") for k,s in enumerate(SCH) for q in a[4:] if a[3] in('alle',) or s['n'] in a[3].split(',')][i::n]; sc.render.resolution_percentage=int(os.environ.get('PROZ',40))
