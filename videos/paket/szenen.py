@@ -254,12 +254,11 @@ def bild(t):
     for f in ALLE: f.w.parent=None
     [q.setz(None) for q in(RAU,STA,NEB,KON,KO2,SW,STE,SPA,WHI)]; zeig(FZ,False); [setattr(o,'hide_render',True) for o in(T24,T63,T4)]; [setattr(o,'scale',(1,)*3) for o in KI.text]; [setattr(o,'hide_render',False) for o in KI.text+list(KI.pfeil.children)+list(AK.children)]; lampe(0); TL.data.color=lin('ffd9a0')[:3]; sd.color=lin('ffe2b0')[:3]; PAK[4].scale=(1,)*3; KI.w.scale=(1,)*3
     licht_(1.2); welt('8cc4ee',1.); u=t-s['t']; d=s['e']-s['t']; globals()['sz_'+s['n']](u,u/d,d,t)
+    [o.update_tag() for o in bpy.data.objects]; bpy.context.view_layer.update()   # sonst rechnet Blender nach einem Szenenwechsel Hände riesengroß
 if __name__=='__main__':
     a=sys.argv; os.makedirs('roh/f',exist_ok=True)
     if a[1]=='plan': json.dump(dict(D=D,SCH=SCH,W=W),open('roh/plan.json','w')); print(D); [print(s['n'],round(s['t'],2),round(s['e']-s['t'],2)) for s in SCH]
     else:
-        for c in KUL.values(): c.hide_render=c.hide_viewport=False   # alles einmal sichtbar auswerten, sonst fehlt beim ersten Auftritt die Handgröße
-        bpy.context.view_layer.update(); bpy.context.view_layer.update()
         sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ.get('KERNE',4))
         if a[1]=='probe':   # probe <teil/teile> <szenen> <anteile...>
             i,n=map(int,a[2].split('/')); L=[(s['t']+(s['e']-s['t'])*float(q),f"roh/p_{k:02d}_{s['n']}_{q}.jpg") for k,s in enumerate(SCH) for q in a[4:] if a[3] in('alle',) or s['n'] in a[3].split(',')][i::n]; sc.render.resolution_percentage=int(os.environ.get('PROZ',40))

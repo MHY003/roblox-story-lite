@@ -146,3 +146,5 @@ Neu in `requisiten.py`: `Kiste`, `Flieger`, `laderaum`, `dose`, `palme`, `eiffel
 - Abweichungen: Verspätung 24 oder 28 Stunden; Dose oder Flasche; Fluglinie verzichtete oder er weigerte sich. Dass er vergaß, sich zu melden: Ripley's.
 - Bewusst weggelassen: spätere Verurteilungen wegen Drogen.
 - Quellen: bbc.com „The man who posted himself to Australia“, en.wikipedia.org/wiki/Reg_Spiers, ripleys.com/stories/reg-spiers, australiantimes.co.uk
+
+Achtung bei `szenen.py`: Nach jedem `bild(t)` alle Objekte mit `update_tag()` markieren (siehe `paket`), sonst rechnet Blender nach einem Szenenwechsel Hände riesengroß. Vor dem langen Rechnen `TROCKEN=1 … szenen.py film 0/1` laufen lassen: findet Skriptfehler in Sekunden.
