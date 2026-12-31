@@ -48,12 +48,15 @@ for i, l in enumerate(L):
     if l.get('phoneVoice'):  # sanftes Klingeln vor dem Anruf
         for r in range(4): put(fx, note(81 + 5 * (r % 2), .5, 'bell', .07), l['t0'] - .52 + r * .13)
 m, fx = m[:N], fx[:N]
+ohne = (P.get('style') or {}).get('musik') is False
+if ohne:  # nur Stimmen: keine Musik, keine Effekte; ein kaum hörbares Raumrauschen, damit Pausen nicht wie Aussetzer wirken
+    r = uniform_filter1d(np.random.default_rng(1).standard_normal(N), 60); m = r / np.std(r); fx = np.zeros(N)
 duck = 1 - .3 * np.clip(uniform_filter1d(np.abs(v), int(1.2 * SR)) / .04, 0, 1)  # träge, damit die Musik nicht pumpt
-m = m / np.max(np.abs(m)) * .17 * duck; end = np.ones(N); end[-int(.5 * SR):] = np.linspace(1, 0, int(.5 * SR)); mix = (v + (m + fx) * 1) * end
+m = m * 10 ** (-66 / 20) if ohne else m / np.max(np.abs(m)) * .17 * duck; end = np.ones(N); end[-int(.5 * SR):] = np.linspace(1, 0, int(.5 * SR)); mix = (v + (m + fx) * 1) * end
 raw = O / '_raw.wav'
 with wave.open(str(raw), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
 # EINE feste Verstärkung fürs ganze Video (-14 LUFS); die dynamische loudnorm-Regelung macht Zeilen verschieden laut
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(raw), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
 gain = -14 - float(r.rsplit('I:', 1)[1].split('LUFS')[0])
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(raw), '-af', f'volume={gain:.2f}dB,alimiter=limit=0.84:attack=4:release=80:level=0', '-ar', str(SR), '-ac', '2', str(O / 'mix.wav')], check=True); raw.unlink()
-va = np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); print(f'mix.wav  Stimme/Musik {20 * np.log10(va / np.sqrt(np.mean(m ** 2))):.0f} dB')
+va = np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); print(f'mix.wav  Stimme/{"Raumrauschen (ohne Musik)" if ohne else "Musik"} {20 * np.log10(va / np.sqrt(np.mean(m ** 2))):.0f} dB')

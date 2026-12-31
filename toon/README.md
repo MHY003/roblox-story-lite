@@ -32,6 +32,7 @@ Stimmen (`voices`): für saubere Aussprache nur `de-*` nehmen. Wirklich verschie
 - Stella (`stories/leo-schwester`, `stories/leo-stella`): Figur polizei = Leos Schwester Stella (goldener Stern an der Kette) · Szenen wache bahnhof (`zug`: keiner/blau/weg, `fahrt`: Sekunde) laden3 · Karten stern zug datum urkunde `voll` · `shot` pult zuege gleis fenster
 - Briefe (`stories/leo-briefe`): Figur helga · Szenen hafen postamt (`offen`: Schubladen) steg (`fahrt`: Sekunde, `schiff`: weg, `koffer`: false) · Karten stempel zahl buch (`nass`, `circle`) verdacht (`gitter`) leer (nur für `timer`) · `shot` ort amt schild lade schiff
 - Profilbild: `node toon/profil.mjs <ziel.png>`
+- Helfer (`stories/leo-helfer`): `style.musik: false` = nur Stimmen, ohne Musik und Effekte · `dunkel` / `hell` (Sekunde, ab der Licht angeht) · Karten nacht (`circle`) anzeige
 - Szenen: strasse wohnung flughafen park park2 · Figur: nadine · Karten: ticket drawing choice
 
 Prüfen: `node toon/render.mjs <story> sheet` (ein Bild je Zeile) oder `... stills 3.5,7.2`.

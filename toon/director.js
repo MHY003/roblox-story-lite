@@ -60,6 +60,7 @@ function frameAt(t) {
   }
   if (l.ring && u > .7) { g.strokeStyle = '#ff4338'; g.lineWidth = 10; g.beginPath(); g.ellipse(solo.x + solo.dir * 78 * solo.s, GROUND - 316 * solo.s, 74, 66, 0, -1.5, -1.5 + 6.6 * ease((u - .7) / .25)); g.stroke() }
   g.restore()
+  if (l.dunkel) { const a = l.hell !== undefined ? 1 - ease((u - l.hell) / .5) : 1; g.fillStyle = `rgba(8,10,34,${.62 * a})`; g.fillRect(0, 0, 1080, 1920) }
   // Spannung: dunkler/roter Rand; ruhige Momente dunkeln leicht ab
   const v = g.createRadialGradient(540, 900, 560, 540, 960, 1180), a = l.quiet ? .5 : l.tension >= 4 ? .42 + .1 * Math.sin(t * 7) : .16; v.addColorStop(0, '#0000'); v.addColorStop(1, l.tension >= 4 && !l.quiet ? `rgba(130,10,10,${a * .75})` : `rgba(15,10,30,${a})`); g.fillStyle = v; g.fillRect(0, 0, 1080, 1920)
   g.lineCap = g.lineJoin = 'round'
