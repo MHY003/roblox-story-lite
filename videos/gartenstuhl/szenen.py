@@ -126,7 +126,7 @@ def sz_rakete(u,p,d,t):
     TAG(); h=.5+9*u+8*u*u; drauf(GRD,(0,3,-h*.9)); GRD.scale=(1.7,)*3; GRD.rotation_euler=(0,0,.25+u*.25); himmel(u,0,-13,11,1); flieg((.1*sin(u*17),0,.1*sin(u*23)),(.03*sin(u*19),.08*sin(u*7),.35*sin(u*2))); traube(t); sitz(mund=(.16+.02*sin(u*40),.15,-.4),lid=0,braue=(1.8,-.6),kopf=(-.42,.06*sin(u*30),0),blick=(0,-.5),hl=(-.47,-.36,.95),hr=(.47,-.36,.95),fl=(-.25,-.35,-.02+.04*sin(u*30)),fr=(.25,-.35,-.02+.04*sin(u*30+1)),squash=.93); winde(t,u,26,14); kamf(t,d,u,(.9,-4.6,4.4),(.2,-5.2,4.0),(0,.1,1.25),34,wack=.18)
 def sz_hoch(u,p,d,t):
     TAG(); q=S(0,d*.86,u); drauf(GRD,(0,16,-16-26*q)); GRD.scale=(1.1,)*3; GRD.rotation_euler=(0,0,.3); himmel(t,0,-4.5*(1-q)-.4,11,1); flieg((.0,0,.3+.1*sin(u*3)),(0,.07*sin(u*2.3),.2*sin(u*1.1)),.85); traube(t); sitz(**{**ANGST,'mund':(.08+.04*sin(u*9),.12,-.7)},kopf=(.25,0,.5*sin(u*2.4)),blick=(.5*sin(u*2.4),-.9),hl=(-.47,-.36,.95),hr=(.47,-.36,.95)); i=int(cl(q)*(len(HM)-1)); g=.95+.3*stoss(u,d*.84,1,7)
-    for j,o in enumerate(HM): o.hide_render=j!=i; o.location=(0,-1.3,-.6); o.scale=(g,)*3; o.data.materials[0]=T42.data.materials[0]
+    for j,o in enumerate(HM): o.hide_render=j!=i; o.location=(0,-1.3,-.7-.3*cl(1-u/d)); o.scale=(g,)*3; o.data.materials[0]=T42.data.materials[0]
     kamf(t,d,u,(.3,-7.2,2.0),(0,-6.6,1.6),(0,0,1.0),36,wack=.1)
 def eis(an): [setattr(o,'hide_render',not an) for o in EZ]
 def flocken(t,u): WHI.setz(lambda i,z:(V(((z[0]-.5)*4.5+.3*sin(t*2+i),-1.6+3*z[1],4.-((z[2]+t*(.25+.2*z[3]))%1)*5)),.022+.02*z[4]))
