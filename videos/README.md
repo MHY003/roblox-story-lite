@@ -156,6 +156,8 @@ Nicht mehr mit Cycles rechnen. `engine/schnell3d.py` zeichnet dieselben bpy-Szen
 3. `GROB=.2 ../engine/py3d.sh szenen.py probe 8 alle .03 .35 .65 .95` → `roh/p.jpg`: **jede Szene mehrfach ansehen, bevor der Film gerechnet wird** (ganzer Film in rund 30 s, auf drei Prozesse verteilt).
 4. `szenen.py cover` + `engine/cover.py "ZEILE 1" "ZEILE 2" "unten"` → `cover.png`. **Jedes Video bekommt ein Cover**; es steckt auch als erste zwei Bilder im Film. Gesicht freihalten, Text zwischen y 240 und 1680.
 5. `../engine/film.sh name.mp4` rechnet fehlende Bilder, mischt den Ton, setzt zusammen.
+Zahlen und Schriften im 3D-Bild immer außerhalb von 69–77 % der Bildhöhe halten, dort liegen die Untertitel. Den fertigen Film mit Untertiteln prüfen, nicht nur die Proben.
+Gemessen (4 Kerne): Bilder und Zusammensetzen 12 Minuten für 76 s Film; Stimme 24 Minuten für 2 Fassungen, läuft nebenher.
 Geräusche: `fertig(abstand=15,spitze=10)` hält sie im Mittel mindestens 15 dB unter der Stimme, Spitzen 10 dB darunter, beim Sprechen noch leiser (Nutzerwunsch: nicht lauter stellen).
 
 ## Fakten: Larry Walters, Gartenstuhl (nur über Websuche geprüft)
