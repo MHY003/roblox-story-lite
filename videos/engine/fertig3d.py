@@ -3,7 +3,7 @@ import json,sys,os,math,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 from multiprocessing import Process
 import film as A; from film import lege,W,H,FT
-F=24; J=json.load(open('overlay.json')); P=json.load(open('roh/plan.json')); D,SCH,WO=P['D'],P['SCH'],P['W']
+J=json.load(open('overlay.json')); P=json.load(open('roh/plan.json')); F=P.get('F',24); D,SCH,WO=P['D'],P['SCH'],P['W']
 cap=[]
 for s in WO:
     g=[]
@@ -40,8 +40,10 @@ def punkte(n,neu):
 def stempel():
     f=ImageFont.truetype(FT,120); im=Image.new('RGBA',(860,240),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((14,14,846,226),30,fill=(16,60,26,215),outline=(74,222,104,255),width=13); d.text((430,118),'ÜBERLEBT!',font=f,anchor='mm',fill=(110,245,135,255)); return im
 kn=A.Film.__dict__['knopf']
+COV=cv2.imread('cover.png') if os.path.exists('cover.png') else None
 def frame(i):
-    t=i/F; im=cv2.imread(f'roh/f/{i:05d}.jpg'); fr=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); b=cv2.GaussianBlur(fr,(0,0),1.6); fr=cv2.addWeighted(fr,1.35,b,-.35,0)
+    if i<2 and COV is not None: return COV   # Titelbild als Startbild: TikTok nimmt es von selbst als Cover
+    t=i/F; im=cv2.imread(f'roh/f/{i:05d}.jpg'); fr=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); b=cv2.GaussianBlur(fr,(0,0),1.6); fr=cv2.addWeighted(fr,1.25,b,-.25,0)
     for j,(a,z,x,k) in enumerate(FA):
         e=z+(.95 if k else 0); e=min(e,FA[j+1][0]) if j+1<len(FA) else e
         if a<=t<e+.12:
@@ -58,7 +60,7 @@ def frame(i):
         if .2<u and t<e: q=min(1,(u-.2)/.18); lege(fr,kn(None,u>1.15),W/2,J.get('knopf',1210),(.4+.6*q*(2-q))*(1-.12*math.exp(-((u-1.15)/.07)**2)),0)
     return fr
 def teil(a,b,o):
-    p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-c:v','libx264','-preset','medium','-crf','18','-threads','1','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-threads','1','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE)
     for i in range(a,b): p.stdin.write(frame(i).tobytes())
     p.stdin.close(); assert p.wait()==0
 if __name__=='__main__':

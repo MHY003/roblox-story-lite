@@ -50,7 +50,7 @@ kulisse('FL'); FL=Flieger(); kulisse('F2'); F2=Flieger('2f7d8a','AIR');
 kulisse('WK'); WM=mat('ffffff',1,licht=.25); WKS=[]
 for i in range(11): g=leer(); [kugel((q,q*.8,q*.7),WM,g,p,n=14) for q,p in((.8,(0,0,0)),(.55,(.75,0,-.1)),(.6,(-.75,.1,-.08)),(.5,(.3,.1,.38)))]; WKS.append(g)
 # ---------- INNENRÄUME
-kulisse('halle'); dielen(-6,6,-4,2.4,.5,'a5764a'); PW=[mat(c,.8,noise=.2,skal=5) for c in('8d6a48','7f5f40','97744f')]; [kasten((.49,.1,4.4),PW[i%3],None,(-6+.5*i,2.4,2.2),.01) for i in range(25)]; HO=mat('8a5a34',.7,noise=.25,skal=8); HD=mat('5a3a22',.7,noise=.25,skal=8); [kasten((12,.4,.07),HO,None,(0,2.1,z),.01) for z in(1.35,2.35,3.3)]; [kasten((.08,.4,3.4),HO,None,(x,2.1,1.7),.01) for x in(-4.4,-1.9,1.9,4.4)]
+kulisse('halle'); dielen(-6,6,-4,2.4,.5,'a5764a'); PW=[mat(c,.8,noise=.2,skal=5) for c in('8d6a48','7f5f40','97744f')]; [kasten((.49,.1,8),PW[i%3],None,(-6+.5*i,2.4,4),.01) for i in range(25)]; HO=mat('8a5a34',.7,noise=.25,skal=8); HD=mat('5a3a22',.7,noise=.25,skal=8); [kasten((12,.4,.07),HO,None,(0,2.1,z),.01) for z in(1.35,2.35,3.3)]; [kasten((.08,.4,3.4),HO,None,(x,2.1,1.7),.01) for x in(-4.4,-1.9,1.9,4.4)]
 for z in(0,1.39,2.39):
     x=-4.1
     while x<4.2: b=r.uniform(.4,.75); h=r.uniform(.35,.72); kasten((b,.36,h),mat(r.choice(('b98a52','c9a06a','a5673a','4f7a8a','a8483a','d8c49a')),.8,noise=.15),None,(x+b/2,2.05,z+h/2),.02); x+=b+r.uniform(.04,.25)
@@ -115,7 +115,7 @@ kulisse('TR'); TRK=Truck('3f8a8f','OUTBACK')
 # =================== Helfer
 def drauf(o,p,rot=(0,0,0),an=True): o.location=p; o.rotation_euler=rot; zeig(o,an)
 def gluck(t): return .5+.5*sin(t*13)
-def kopfp(f,z=.36): bpy.context.view_layer.update(); return f.kopf.matrix_world@V((0,0,z))
+def kopfp(f,z=.36): return wm(f.kopf)@V((0,0,z))
 def licht_(tag=1.,f=1.): sd.energy=3.6*tag; FU.data.energy=380*f*mix(1,tag,.4 if tag>.1 else 1)
 def kamf(t,d,u,a,b,z,l,wack=0,zb=None,roll=0): k=S(0,d,u); kam(mix(a,b,k),mix(z,zb or z,k),l,wack=wack,t=t,roll=roll)
 LAUF=lambda u,f=2.2,w=.36:lauf(u,f,w)
@@ -138,6 +138,8 @@ def sz_hook(u,p,d,t):
     RE.w.parent=KI.w; RE.pose(pos=(0,.05,mix(1.02+.05*huepf(u,2.6),-.5,k)),mund=(.07+.06*gluck(u*.7),.17,1),lid=0 if not .55<u<.68 else 1,braue=(1.1,.1),kopf=(-.05,.1*sin(u*6),0),hl=(-.5,-.42,1.0),hr=(.52,-.25,1.72+.1*sin(u*17)),fl=(-.13,-.1,.2),fr=(.13,-.1,.2))
     v=u-T2; drauf(STP,(-.0,-.76-1.6*(1-S(-.12,0,v)),1.36),(0,-.16,0),v>-.12); STP.scale=(1.+1.4*(1-S(-.12,0,v)),)*3; [setattr(o,'hide_render',True) for o in list(AK.children)+KI.text]; SPA.setz(None); STA.setz(lambda i,z:(V((cos(6.3*z[0])*(1.+1.5*(u-T-.2)),-.7+.6*sin(6.3*z[0]),1.9+.5*z[1])),.06+.13*z[2]) if T+.2<u<T+.75 and i<30 else None)
     kamf(t,d,u,(.5,-6.5,2.2),(.1,-5.6,1.9),(0,0,1.75),36,wack=1.6*exp(-max(0,v)*8)*(v>0)+.6*exp(-max(0,u-T-.2)*9)*(u>T+.2),zb=(0,0,1.5))
+def sz_cover(u,p,d,t):
+    KI.setz((0,0,0),(0,0,-.12),1.95,True); AK.hide_render=False; RE.w.parent=KI.w; RE.pose(pos=(0,.0,1.0),mund=(.13,.18,1),lid=0,braue=(1.5,.1),kopf=(-.05,.06,0),hl=(-.55,-.42,1.15),hr=(.52,-.25,1.8),fl=(-.13,-.1,.2),fr=(.13,-.1,.2)); drauf(STP,(0,-.78,1.15),(0,-.16,-.12)); [setattr(o,'hide_render',True) for o in KI.text]; FL.setz((.8,8,4.6),(.05,-.2,0),.8); kam((.5,-6.3,2.6),(0,0,2.35),36)
 def sz_flug(u,p,d,t):
     FL.setz((-.7+1.3*p,0,1.9+.12*sin(u*3)),(.12*sin(u*2),-.08,-.35),1.); FL.rad.hide_render=True; [setattr(o,'hide_render',True) for o in FL.rad.children_recursive]; himmel(u,6,1.7); [setattr(o,'hide_render',False) for o in KI.front.children_recursive]; q=FL.w.matrix_world; KI.setz((-.7+1.3*p-.9,-.25,2.55+.12*sin(u*3)),(0,-.1+.05*sin(u*9),-.35),.25+.12*huepf(u,3),True,.62); RE.w.parent=KI.w; RE.pose(pos=(0,.05,.85),mund=(.1,.16,.9),lid=.05,braue=(1.2,.1),kopf=(0,0,.35+.15*sin(u*4)),hl=(-.55,-.45,1.0),hr=(.55,-.35,1.55+.12*sin(u*15)),fl=(-.13,0,.2),fr=(.13,0,.2)); KI.dec.rotation_euler=(-2.0-.1*sin(u*12),0,0); kam((1.2-1.4*p,-7.6,2.7),(-.2,0,1.95),36,t=t,wack=.12)
 def sz_ruhm(u,p,d,t):
@@ -161,7 +163,7 @@ def sz_bauen(u,p,d,t):
 def sz_farbe(u,p,d,t):
     Ts=wz(7,6)-(t-u); T=wz(7,9)-.05-(t-u); KI.setz((.15,.3,0),(0,0,0),0.,True); n=(u-.12)/max(.1,T+.25-.12)*5
     for i,o in enumerate(KI.text): o.hide_render=n<i+.4; o.scale=(max(.01,min(1,(n-i)*2)),)*3
-    [setattr(o,'hide_render',True) for o in KI.pfeil.children]; i=cl(n,0,5)/5; tx=mix(-.55,.8,i)+.15; zt=1.12+.12*sin(u*26); KU.pose(pos=(tx-.75,-.95,0),rot=2.35,mund=(.03,.14,1),lid=.2,braue=(.4,.4),hl=(.22,-.55,1.25+.12*sin(u*26)),hr=(.42,-.1,.8),kopf=(0,0,-.15) if u<T else (0,0,-1.0)); q=KU.handw(0); drauf(PIN,q,(.5,.35,0)); kamf(t,d,u,(.5,-5.4,1.75),(.35,-4.7,1.6),(.1,0,1.4),36)
+    [setattr(o,'hide_render',True) for o in KI.pfeil.children]; i=cl(n,0,5)/5; tx=mix(-.55,.68,i)+.15; zt=1.12+.12*sin(u*26); KU.pose(pos=(tx+.72,-.95,0),rot=-2.2,mund=(.03,.14,1),lid=.2,braue=(.4,.4),hr=(-.1,-.6,1.25+.12*sin(u*26)),hl=(-.42,-.1,.8),kopf=(0,0,.25) if u<T else (0,0,1.0)); q=KU.handw(1); drauf(PIN,q,(.5,.35,0)); kamf(t,d,u,(.5,-5.4,1.75),(.35,-4.7,1.6),(.1,0,1.4),36)
 def sz_deckel(u,p,d,t):
     T=wz(8,1)-.02-(t-u); k=S(T-.2,T,u); b=exp(-max(0,u-T)*9)*(u>T); KI.setz((0,.2,0),(0,0,0),1.95*(1-k),False); lampe(2.5); drin(RE,mund=(.06,.14,.8) if u<T else (.02,.08,-.3),lid=.05 if u<T else 0,braue=(1.2,-.1),blick=(0,.8),kopf=(-.14+.1*k,0,0),hl=(-.4,-.45,.98),hr=mix((.42,-.4,1.65),(.4,-.45,.98),k),squash=1-.12*b); KU.pose(pos=(1.55,.15,0),rot=-.9,mund=(.04,.15,1),lid=.25,braue=(.2,.6),hl=mix((-.3,-.35,1.7),(-.5,-.4,1.55),k),hr=(.35,-.35,1.2)); STA.setz(lambda i,z:(V((((z[0]-.5)*2.2)*(1+u-T),-.5+z[1]*1.2,1.95+.3*z[2])),.06+.12*z[3]) if T<u<T+.5 and i<30 else None); kamf(t,d,u,(.3,-5.6,1.8),(.15,-4.9,1.6),(.25,0,1.5),36,wack=1.4*b)
 def nebel(u,t,n=1.): NEB.setz(lambda i,z:(V(((z[0]-.5)*9+.5*sin(t*.5+i),-1.6+z[1]*6,.25+2.9*z[2]*z[3]+.0)),(.7+.8*z[4])*n))
@@ -214,11 +216,11 @@ def umriss(q):   # Punkt auf dem Lochrand, q 0..1
 def sz_saege(u,p,d,t):
     licht_(1.25); q=cl(u/(d-.15))*.985; drauf(PLT,(0,0,0)); setz(SCHN,[V((umriss(q*i/39)[0],-.1,umriss(q*i/39)[1]+.02)) for i in range(40)]); x,z=umriss(q); w=.16*sin(u*30); hori=LZ<z+.02; drauf(SAG,(x+.0,.0+w,z),(0,0,0)); SAG.scale=(2.1,)*3; SAG.rotation_euler=(.35 if not hori else 1.2,0,-pi/2-.55*(1 if x<.1 else -1)); SPA.setz(lambda i,z_:(V((x+(z_[1]-.5)*.5*((z_[0]+u*2)%1),-.2-.4*z_[2]*((z_[0]+u*2)%1),z-1.3*((z_[0]+u*2)%1)**2)),.04,(u*9+i,i,0)) if z-1.3*((z_[0]+u*2)%1)**2>.02 else None); SON.setz((2.2,8,5.2),.9,t,.5); kamf(t,d,u,(.8,-6.4,1.7),(.4,-5.6,1.6),(-.1,0,1.65),35,wack=.12)
 def sz_anzug(u,p,d,t):
-    licht_(1.25); f=min(1,(u/.4))**2; b=.06*abs(sin(max(0,u-.4)*18))*exp(-max(0,u-.4)*8); PLT.location=(0,-.05,.02); PLT.rotation_euler=(pi/2*f-b*3 if False else (pi/2)*f-b,0,0); setz(SCHN,[V((0,0,-9))]*40); y=mix(1.0,-2.0,cl((u-.25)/(d-.25))); RS.pose(pos=(0,y,.06),lean=-.03,**{**dict(mund=(.04,.17,1),lid=(.2,.2),braue=(.8,.2)),**LAUF(u,1.7,.3),'hr':(.42,-.3,1.25+.05*sin(u*12)),'hl':(-.38,-.12,.8)},kopf=(-.08,.1*sin(u*5),0)); h=RS.handw(0); drauf(KOF,h+V((0,0,-.55)),(0,0,.1)); STA.setz(lambda i,z:(V(((z[0]-.5)*(2+u),-1.2-z[1]*1.4,.1+.4*z[2])),(.1+.25*z[3])*(1-(u-.35)/1.)) if .35<u<1.35 else None); SON.setz((2.2,8,5.2),.9,t,.8); kamf(t,d,u,(.5,-7.2,1.6),(.2,-6.6,1.6),(0,0,1.7),34,wack=1.*exp(-abs(u-.4)*8))
+    licht_(1.25); f=min(1,(u/.4))**2; b=.06*abs(sin(max(0,u-.4)*18))*exp(-max(0,u-.4)*8); PLT.location=(0,-.05,.02); PLT.rotation_euler=(pi/2*f-b*3 if False else (pi/2)*f-b,0,0); setz(SCHN,[V((umriss(.985*i/39)[0],-.1,umriss(.985*i/39)[1]+.02)) if u<.2 else V((0,0,-9+.01*i)) for i in range(40)]); y=mix(1.0,-2.0,cl((u-.25)/(d-.25))); RS.pose(pos=(0,y,.06),lean=-.03,**{**dict(mund=(.04,.17,1),lid=(.2,.2),braue=(.8,.2)),**LAUF(u,1.7,.3),'hr':(.42,-.3,1.25+.05*sin(u*12)),'hl':(-.38,-.12,.8)},kopf=(-.08,.1*sin(u*5),0)); h=RS.handw(0); drauf(KOF,h+V((0,0,-.55)),(0,0,.1)); STA.setz(lambda i,z:(V(((z[0]-.5)*(2+u),-1.2-z[1]*1.4,.1+.4*z[2])),(.1+.25*z[3])*(1-(u-.35)/1.)) if .35<u<1.35 else None); SON.setz((2.2,8,5.2),.9,t,.8); kamf(t,d,u,(.5,-7.2,1.6),(.2,-6.6,1.6),(0,0,1.7),34,wack=1.*exp(-abs(u-.4)*8))
 def sz_tramp(u,p,d,t):
-    T=.62; licht_(1.2); x=-9+11*min(u,T)/T*.75 if u<T else -.75+max(0,u-T-.35)*4.2; TRK.setz(x,.5,0,t*(u<T or u>T+.35)); 
-    if u<T: RS.pose(pos=(1.0,-1.1,0),rot=-.7,lean=.02,mund=(.05,.16,1),lid=.1,braue=(.9,.1),kopf=(0,0,-.2),hl=(-.55,-.35,1.32+.05*sin(u*12)),hr=(.38,-.1,.8)); q=RS.handw(1); drauf(KOF,q+V((0,0,-.55)),(0,0,-.7))
-    else: k=S(T,T+.3,u); a=(1.0,-1.1,0); b=(x-1.25,.45,.42); pos=mix(a,b,k); RS.pose(pos=(pos[0],pos[1],pos[2]+.9*sin(pi*k)*(k<1)),rot=.35,**FROH,hl=(-.5,-.2,1.65),hr=(.5,-.2,1.7+.08*sin(u*16)),fl=(-.13,-.45,.42),fr=(.13,-.45,.42)); drauf(KOF,(x-1.65,.2,.85),(0,0,.4))
+    T=.62; licht_(1.2); x=mix(-9,1.15,1-(1-min(u,T)/T)**2) if u<T else 1.15+3.*max(0,u-T-.35)**1.5; TRK.setz(x,.5,0,t*(u<T or u>T+.35)); 
+    if u<T: RS.pose(pos=(-.1,-1.1,0),rot=-.7,lean=.02,mund=(.05,.16,1),lid=.1,braue=(.9,.1),kopf=(0,0,-.2),hl=(-.55,-.35,1.32+.05*sin(u*12)),hr=(.38,-.1,.8)); q=RS.handw(1); drauf(KOF,q+V((0,0,-.55)),(0,0,-.7))
+    else: k=S(T,T+.3,u); a=(-.1,-1.1,0); b=(x-1.25,.45,.42); pos=mix(a,b,k); RS.pose(pos=(pos[0],pos[1],pos[2]+.9*sin(pi*k)*(k<1)),rot=.35,**FROH,hl=(-.5,-.2,1.65),hr=(.5,-.2,1.7+.08*sin(u*16)),fl=(-.13,-.45,.42),fr=(.13,-.45,.42)); drauf(KOF,(x-1.65,.2,.85),(0,0,.4))
     AM.pose(pos=(x-.1,.52,.32),rot=pi/2-.4,mund=(.05,.15,.9),lid=.2,braue=(.6,.1),hl=(-.3,-.42,1.1),hr=(.2,-.45,1.1),fl=(-.13,-.4,.45),fr=(.13,-.4,.45)); STA.setz(lambda i,z:(V((x-2.-z[0]*3.,.4+(z[1]-.5)*1.5,.1+.8*z[2]*z[0])),.15+.3*z[0])); SON.setz((2.6,9,5.4),1.,t,.5); kam((mix(.6,1.0,p),-7.0,1.8),(mix(.2,.9,p*p),0,1.65),34,wack=.1,t=t)
 def feier(t): [setattr(g,'location',(x,.7,z+.06*sin(t*2+x))) for g,x,z in BAL]
 def sz_feier(u,p,d,t):
@@ -226,9 +228,9 @@ def sz_feier(u,p,d,t):
 def sz_frau(u,p,d,t):
     T=wz(19,5)-(t-u); FA.pose(pos=(-.55,-.2,0),rot=.35,mund=(.02,.09,-.7) if u<T-.3 else (.05*gluck(u)+.02,.08,-.6),lid=(.45,.3),braue=(.1,.9) if int(u*1.7)%2 else (.6,.8),blick=(.75,0),kopf=(0,.06*sin(u*3),.25+.22*sin(u*9)*S(T-.2,T,u)),hl=(.16,-.38,1.02),hr=(-.14,-.4,1.06)); RS.pose(pos=(.75,-.15,0),rot=-.45,mund=rede(u,.8),lid=.05,braue=(1.5,-.3),blick=(-.5,0),kopf=(0,.08*sin(u*7),0),hl=(-.55,-.4,1.2+.12*sin(u*8)),hr=(.55,-.4,1.2+.12*sin(u*8+1)),hrl=(-pi/2-.5,0,0),hrr=(-pi/2-.5,0,0)); schweiss(RS,t,.7); feier(t); kamf(t,d,u,(.2,-5.0,1.6),(.05,-4.0,1.65),(.05,0,1.65),37)
 def sz_oops(u,p,d,t):
-    T=wz(20,4)-(t-u); k=S(T-.1,T+.12,u); RS.pose(pos=(0,-.4,0),mund=mix((.03,.13,.8),(.12,.11,-.5),k),lid=.1*(1-k),braue=mix((.7,.1),(1.7,-.6),k),blick=(.6*sin(u*3)*(1-k),.6*(1-k)),kopf=(0,.12*(1-k),0),hr=mix((.14,-.38,1.4),(.24,-.3,1.92),k),hl=mix((-.1,-.38,1.),(-.24,-.3,1.92),k)); feier(t); zeig(FZ,True); h=kopfp(RS,.45); FZ.location=h+V((.6,0,.1+.04*sin(u*5))); FZ.scale=(.75*pop(u,.15),)*3; FZ.rotation_euler=(pi/2,.2*sin(u*4),0); kamf(t,d,u,(.1,-4.8,1.65),(.05,-3.5,1.72),(.05,0,1.85),38,wack=.8*exp(-max(0,u-T)*7)*(u>T))
+    T=wz(20,4)-(t-u); k=S(T-.1,T+.12,u); RS.pose(pos=(0,-.4,0),mund=mix((.03,.13,.8),(.12,.11,-.5),k),lid=.1*(1-k),braue=mix((.7,.1),(1.7,-.6),k),blick=(.6*sin(u*3)*(1-k),.6*(1-k)),kopf=(0,.12*(1-k),0),hr=mix((.14,-.38,1.4),(.33,-.24,1.5),k),hl=mix((-.1,-.38,1.),(-.33,-.24,1.5),k),hrr=(.1,.3*k,0) if k>.5 else None,hrl=(.1,-.3*k,0) if k>.5 else None); feier(t); zeig(FZ,True); h=kopfp(RS,.45); FZ.location=h+V((.6,0,.1+.04*sin(u*5))); FZ.scale=(.75*pop(u,.15),)*3; FZ.rotation_euler=(pi/2,.2*sin(u*4),0); kamf(t,d,u,(.1,-4.8,1.65),(.05,-3.5,1.72),(.05,0,1.85),38,wack=.8*exp(-max(0,u-T)*7)*(u>T))
 def telefon(f,am_ohr,u,x=0):
-    TEL.location=(x,-.15,.94); bpy.context.view_layer.update()
+    TEL.location=(x,-.15,.94)
     if am_ohr: h=f.handw(1); HOE.location=h+V((-.03,-.03,.03)); HOE.rotation_euler=(0,.25,-.3); a=h+V((0,0,-.15))
     else: HOE.location=(x,-.15,.94+.26); HOE.rotation_euler=(0,pi/2,0); a=V((x+.2,-.15,1.15))
     b=V((x+.18,-.1,1.0)); setz(KAB,[a.lerp(b,i/23)+V((.025*cos(i*2.2),.025*sin(i*2.2),-.3*sin(pi*i/23)*(1 if am_ohr else 0))) for i in range(24)])
@@ -238,7 +240,7 @@ def sz_kumpel(u,p,d,t):
 def sz_anruf(u,p,d,t):
     nacht(); T=wz(21,4)-(t-u); k=u>T-.25; KU.pose(pos=(-.35,.85,0),rot=.05,**({**ANGST,'mund':(.08+.08*gluck(u*1.2),.13,-.5)} if k else {**ANGST}),blick=(.3*sin(u*9),0),kopf=(0,.06*sin(u*20),0),hl=(-.55,-.35,1.55+.08*sin(u*17)) if k else (-.3,-.35,1.75),hr=(.36,-.22,1.6) if k else (.3,-.35,1.75)); telefon(KU,k,u,.25); schweiss(KU,t,1.2); drauf(UHR,(-1.35,2.25,2.55)); UHR.scale=(1.1,)*3; kamf(t,d,u,(.2,-4.6,1.7),(.0,-3.5,1.75),(0,0,1.65),37,wack=.15)
 def sz_zeitung(u,p,d,t):
-    T=wz(21,10)-(t-u); k=S(0,.42,u); drauf(ZTG,(0,mix(-1.6,-1.2,k)+S(T,T+.35,u)*.0,mix(1.75,1.95,k)),(.0,(1-k)*4*pi,0)); s=mix(.05,.95,k)*(1+.1*exp(-max(0,u-.42)*8)*(u>.42)); ZTG.scale=(s,)*3; jubel(t,1.); WHI.setz(lambda i,z:(V(((-1,1)[i%2]*(1.3+1.6*z[0]),.2+1.6*z[1],1.4+.6*z[2])),.16*(1-((t*2.6+z[3])%1)*4)) if ((t*2.6+z[3])%1)<.25 else None); konf(t,u-T); kamf(t,d,u,(0,-6.9,1.95),(0,-6.1,1.95),(0,0,1.9),35,wack=.9*exp(-max(0,u-.42)*8)*(u>.42))
+    T=wz(21,10)-(t-u); k=S(-.12,.34,u); drauf(ZTG,(0,mix(-1.6,-1.2,k)+S(T,T+.35,u)*.0,mix(1.75,1.95,k)),(.0,(1-k)*4*pi,0)); s=mix(.2,.95,k)*(1+.1*exp(-max(0,u-.42)*8)*(u>.42)); ZTG.scale=(s,)*3; jubel(t,1.); WHI.setz(lambda i,z:(V(((-1,1)[i%2]*(1.3+1.6*z[0]),.2+1.6*z[1],1.4+.6*z[2])),.16*(1-((t*2.6+z[3])%1)*4)) if ((t*2.6+z[3])%1)<.25 else None); konf(t,u-T); kamf(t,d,u,(0,-6.9,1.95),(0,-6.1,1.95),(0,0,1.9),35,wack=.9*exp(-max(0,u-.42)*8)*(u>.42))
 def sz_rechnung(u,p,d,t):
     T=wz(22,6)-.05-(t-u); v=u-T; AM.pose(pos=(-.95,.1,0),rot=.5,**({**dict(mund=rede(u,-.3),lid=.1,braue=(-.3,.9))} if v<0 else ANGST),blick=(.4,0),hr=(.5,-.35,1.42),hl=(-.38,-.2,.95)); q=AM.handw(1); drauf(REC,(-.08,-.75,1.3),(0,.03*sin(u*4),0)); REC.scale=(.98,)*3; OFF.location=(0,-.03-1.5*(1-S(-.12,0,v)),-.02); OFF.rotation_euler=(0,-.28,0); OFF.scale=(1.05+1.3*(1-S(-.12,0,v)),)*3; zeig(OFF,v>-.12); RS.pose(pos=(1.0,.1,0),rot=-.35,mund=(.05,.16,1),lid=(.3,.3) if v<0 else (.1,1),braue=(1.2,.0),kopf=(0,.18*sin(u*3),0),hl=(-.55,-.35,1.22+.06*huepf(u,2)),hr=(.55,-.35,1.22+.06*huepf(u,2)),hrl=(-pi/2-.5,0,0),hrr=(-pi/2-.5,0,0),bob=.03*huepf(u,2)); kamf(t,d,u,(.1,-6.0,1.7),(.0,-5.0,1.6),(0,0,1.6),36,wack=1.3*exp(-max(0,v)*8)*(v>0))
 def sz_frage(u,p,d,t):
@@ -247,23 +249,11 @@ def sz_folgen2(u,p,d,t):
     k=S(.05,.35,u); KI.setz((0,.45,0),(0,.02*sin(u*7),0),1.95,True); [setattr(o,'hide_render',False) for o in KI.text]
     RS.w.parent=KI.w; RS.pose(pos=(0,-.05,1.02+.05*huepf(u,2)),mund=rede(u),lid=(.12,.12) if not .9<u<1.1 else (.12,1),braue=(.9,.2),kopf=(0,.08*sin(u*3.5),0),hr=mix((.4,-.4,1.3),(.18,-.68,1.32+.03*sin(u*14)),k),hrr=(-1.4,0,0) if k>.6 else None,hl=(-.52,-.45,1.0),fl=(-.13,0,.2),fr=(.13,0,.2)); KU.pose(pos=(-1.5,.1,.05*huepf(u+.3,2.)),rot=.35,**{**FROH,'mund':rede(u+.3)},hl=(-.5,-.2,1.7+.06*sin(u*13)),hr=(.4,-.35,1.1)); TO.pose(pos=(1.4/.62,-.25/.62,.08*huepf(u+.5,2.4)),rot=-.3,mund=(.12,.16,1),lid=.05,braue=(1.2,.1),hl=(-.5,-.2,1.7),hr=(.5,-.2,1.7+.08*sin(u*15))); konf(t); SON.setz((-2.1,9,5.6),1.,t,.7); kamf(t,d,u,(0,-6.4,1.8),(0,-5.8,1.8),(0,0,1.75),36)
 OZ='oz strasse '; LO='fLON '
-BES=dict(hook='fLON KI RE SP',flug='WK FL KI RE',ruhm='oz tep volk RS',london='stadt BOX RE SPE KO_',heim='oz strasse KG SO RE',dieb='stadt BOX DI RE GB',tochter='garten party KC TO',gruebel=LO+'F2 RE KO_ FZ',band='halle BA RE LA',bauen='halle KI KU RE HM',farbe='halle KI KU PN',deckel='halle KI RE KU',nebel=LO+'FL KI AM',fest=LO+'KI RE UH TX',abflug=LO+'FL WK',raus='rumpf KI RE',muss='rumpf KI RE',dose_='rumpf KI RE DS',stehen='rumpf KI DS RE',paris='fPAR KI DS P1 P2',angst='fPAR KI DS RE P1 P2',streich='fPAR P1 P2 DS',folgen1='rumpf KI RE',bombay='fBOM SO KI TX FL',kopf='fBOM KI RE',heiss='fBOM SO KI RE',auszieh='fBOM KI RO KL',landung='oz fOZ FL TX KG',lauscht='halle KI RO',werkzeug='halle KI RS SG',saege='oz wand PL SG SO',anzug='oz wand PL RS KO_ SO',tramp='oz strasse TR RS AM KO_ SO KG',feier='garten party KC TO RS GE',frau='garten party FA RS',oops='garten party RS FZ',kumpel='stube TI TE KU UH',anruf='stube TI TE KU UH',zeitung='oz volk ZT',rechnung='oz fOZ AM RS RG',frage='halle KI RE FZ',folgen2='oz KI RS KU TO SO')
+BES=dict(hook='fLON KI RE SP',cover='fLON KI RE SP FL',flug='WK FL KI RE',ruhm='oz tep volk RS',london='stadt BOX RE SPE KO_',heim='oz strasse KG SO RE',dieb='stadt BOX DI RE GB',tochter='garten party KC TO',gruebel=LO+'F2 RE KO_ FZ',band='halle BA RE LA',bauen='halle KI KU RE HM',farbe='halle KI KU PN',deckel='halle KI RE KU',nebel=LO+'FL KI AM',fest=LO+'KI RE UH TX',abflug=LO+'FL WK',raus='rumpf KI RE',muss='rumpf KI RE',dose_='rumpf KI RE DS',stehen='rumpf KI DS RE',paris='fPAR KI DS P1 P2',angst='fPAR KI DS RE P1 P2',streich='fPAR P1 P2 DS',folgen1='rumpf KI RE',bombay='fBOM SO KI TX FL',kopf='fBOM KI RE',heiss='fBOM SO KI RE',auszieh='fBOM KI RO KL',landung='oz fOZ FL TX KG',lauscht='halle KI RO',werkzeug='halle KI RS SG',saege='oz wand PL SG SO',anzug='oz wand PL RS KO_ SO',tramp='oz strasse TR RS AM KO_ SO KG',feier='garten party KC TO RS GE',frau='garten party FA RS',oops='garten party RS FZ',kumpel='stube TI TE KU UH',anruf='stube TI TE KU UH',zeitung='oz volk ZT',rechnung='oz fOZ AM RS RG',frage='halle KI RE FZ',folgen2='oz KI RS KU TO SO')
 def bild(t):
     s=[x for x in SCH if x['t']<=t+1e-6][-1]; an=set(BES[s['n']].split())|{'immer','sonne_'}
     for n,c in KUL.items(): c.hide_render=c.hide_viewport=n not in an
     for f in ALLE: f.w.parent=None
     [q.setz(None) for q in(RAU,STA,NEB,KON,KO2,SW,STE,SPA,WHI)]; zeig(FZ,False); [setattr(o,'hide_render',True) for o in(T24,T63,T4)]; [setattr(o,'scale',(1,)*3) for o in KI.text]; [setattr(o,'hide_render',False) for o in KI.text+list(KI.pfeil.children)+list(AK.children)]; lampe(0); TL.data.color=lin('ffd9a0')[:3]; sd.color=lin('ffe2b0')[:3]; PAK[4].scale=(1,)*3; KI.w.scale=(1,)*3
     licht_(1.2); welt('8cc4ee',1.); u=t-s['t']; d=s['e']-s['t']; globals()['sz_'+s['n']](u,u/d,d,t)
-    [o.update_tag() for o in bpy.data.objects]; bpy.context.view_layer.update()   # sonst rechnet Blender nach einem Szenenwechsel Hände riesengroß
-if __name__=='__main__':
-    a=sys.argv; os.makedirs('roh/f',exist_ok=True)
-    if a[1]=='plan': json.dump(dict(D=D,SCH=SCH,W=W),open('roh/plan.json','w')); print(D); [print(s['n'],round(s['t'],2),round(s['e']-s['t'],2)) for s in SCH]
-    else:
-        sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ.get('KERNE',4))
-        if a[1]=='probe':   # probe <teil/teile> <szenen> <anteile...>
-            i,n=map(int,a[2].split('/')); L=[(s['t']+(s['e']-s['t'])*float(q),f"roh/p_{k:02d}_{s['n']}_{q}.jpg") for k,s in enumerate(SCH) for q in a[4:] if a[3] in('alle',) or s['n'] in a[3].split(',')][i::n]; sc.render.resolution_percentage=int(os.environ.get('PROZ',40))
-        elif a[1]=='bilder': i,n=map(int,a[2].split('/')); sc.render.resolution_percentage=80; L=[(int((s['t']+(s['e']-s['t'])*float(q))*F)/F,f"roh/f/{int((s['t']+(s['e']-s['t'])*float(q))*F):05d}.jpg") for s in SCH for q in a[4:] if a[3]=='alle' or s['n'] in a[3].split(',')][i::n]   # einzelne Filmbilder in voller Güte
-        else: sc.render.resolution_percentage=int(os.environ.get('PROZ',80)); i,n=map(int,a[2].split('/')); N=int(D*F); L=[(k/F,f'roh/f/{k:05d}.jpg') for k in range(N)]; L=[x for x in L if not os.path.exists(x[1])]; L=L[len(L)*i//n:len(L)*(i+1)//n]
-        if os.environ.get('TROCKEN'): [bild(t) for t,f in L[::3]]; print('trocken ok',len(L[::3])); sys.exit()   # nur auf Fehler prüfen, ohne zu rechnen
-        for t,f in L:
-            z0=time.time(); bild(t); sc.render.filepath=os.path.abspath(f)+'.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(f+'.tmp.jpg',f); print('B',f,round(time.time()-z0,1),flush=True)
+from laufwerk import los; los(globals())

@@ -40,8 +40,12 @@ def traurig(): return sum(np.pad((lambda x:np.tanh(2*np.sin(2*pi*hz(m)*(1-.03*x)
 B_=lambda s,w,n:wz(s,w)-S[n]['t']
 hz=lambda m:440*2**((m-69)/12)
 def schritte(n,f=4.6,v=.38,h=140): [F(n,i/f,bumm(.11,h),v) for i in range(int(d(n)*f))]
-def fertig(aus_='assets/mix.wav',fxl=.46):
-    aus=np.clip((N-np.arange(N))/(.3*SR),0,1); mix=np.tanh(voice*.95+np.tanh(fx)*fxl*aus)
+def fertig(aus_='assets/mix.wav',abstand=15.,spitze=10.):   # Geräusche: im Mittel so viele dB unter der Stimme, Spitzen höchstens 'spitze' dB darunter; weichen beim Sprechen zusätzlich aus
+    global fx
+    def huell(x,ms): k=max(1,int(ms*SR/1000)); c=np.cumsum(np.concatenate([[0],x**2])); i=np.arange(len(x)); a=np.maximum(0,i-k//2); b=np.minimum(len(x),i+k//2+1); return np.sqrt((c[b]-c[a])/(b-a))
+    sp=huell(voice,120); an=sp>.15*np.percentile(sp,95); vr=np.sqrt(np.mean(voice[an]**2)); ziel=vr*10**(-abstand/20); mx=vr*10**(-spitze/20); e=huell(fx,40); g=ziel/np.maximum(np.sqrt(np.mean(fx[e>1e-3]**2)),1e-6); fx=fx*g; e=e*g
+    fx=fx*np.minimum(1,mx/np.maximum(e,1e-9))*(1-.35*np.minimum(1,sp/vr)); fx=np.tanh(fx/(mx*3))*mx*3; L_=lambda x:20*np.log10(max(x,1e-9)); print('Geräusche unter Stimme: Mittel',round(L_(vr)-L_(np.sqrt(np.mean(fx[e>1e-3]**2))),1),'dB, lauteste 40 ms',round(L_(vr)-L_(huell(fx,40).max()),1),'dB')
+    aus=np.clip((N-np.arange(N))/(.3*SR),0,1); mix=np.tanh(voice*.95+fx*aus)
     with wave.open('voice/mix_raw.wav','wb') as o: o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(mix,-1,1)*32767).astype(np.int16).tobytes())
     def lufs(p,af=''): return float(subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-af',af+'ebur128','-f','null','-'],capture_output=True,text=True).stderr.rsplit('I:',1)[1].split()[0])
     L=lambda g:f'volume={g:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=0,'; g=0

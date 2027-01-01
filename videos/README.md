@@ -148,3 +148,18 @@ Neu in `requisiten.py`: `Kiste`, `Flieger`, `laderaum`, `dose`, `palme`, `eiffel
 - Quellen: bbc.com „The man who posted himself to Australia“, en.wikipedia.org/wiki/Reg_Spiers, ripleys.com/stories/reg-spiers, australiantimes.co.uk
 
 Achtung bei `szenen.py`: Nach jedem `bild(t)` alle Objekte mit `update_tag()` markieren (siehe `paket`), sonst rechnet Blender nach einem Szenenwechsel Hände riesengroß. Vor dem langen Rechnen `TROCKEN=1 … szenen.py film 0/1` laufen lassen: findet Skriptfehler in Sekunden.
+
+## Schneller 3D-Ablauf (ab `gartenstuhl`, gilt für alle neuen Filme)
+Nicht mehr mit Cycles rechnen. `engine/schnell3d.py` zeichnet dieselben bpy-Szenen mit einem eigenen OpenGL-Shader (nur Prozessor nötig): unter 1 s statt 7–8 s je Bild, ganzer Film in Minuten statt Stunden.
+1. `script.mjs` schreiben, Stimme im Hintergrund starten (`voice_story.py 2`, `voice11.py`; Modell wird je Sitzung neu geladen).
+2. Gleichzeitig `szenen.py` mit `from helfer import *` bauen; bis die Stimme da ist, mit geschätzter `voice/timings.json` testen.
+3. `GROB=.2 ../engine/py3d.sh szenen.py probe 8 alle .03 .35 .65 .95` → `roh/p.jpg`: **jede Szene mehrfach ansehen, bevor der Film gerechnet wird** (ganzer Film in rund 30 s, auf drei Prozesse verteilt).
+4. `szenen.py cover` + `engine/cover.py "ZEILE 1" "ZEILE 2" "unten"` → `cover.png`. **Jedes Video bekommt ein Cover**; es steckt auch als erste zwei Bilder im Film. Gesicht freihalten, Text zwischen y 240 und 1680.
+5. `../engine/film.sh name.mp4` rechnet fehlende Bilder, mischt den Ton, setzt zusammen.
+Geräusche: `fertig(abstand=15,spitze=10)` hält sie im Mittel mindestens 15 dB unter der Stimme, Spitzen 10 dB darunter, beim Sprechen noch leiser (Nutzerwunsch: nicht lauter stellen).
+
+## Fakten: Larry Walters, Gartenstuhl (nur über Websuche geprüft)
+- 2.7.1982, San Pedro (Kalifornien), 42 Heliumballons (andere Quellen 43 oder 45), rund 16.000 Fuß (4.900 m), Seil riss zu früh, Luftgewehr fiel herunter, Piloten meldeten ihn, Stromleitung in Long Beach, 20 Minuten Stromausfall, „A man can't just sit around“: belegt (Wikipedia, Snopes, Smithsonian).
+- Strafe: 4.000 $ gefordert, nach Einspruch 1.500 $; daher „soll zahlen“. Stuhl heute im National Air and Space Museum. Stromausfall war tagsüber, im Film zur Verdeutlichung abends.
+- Bewusst weggelassen: sein Tod 1993.
+- Sound: „Major Tom (Völlig losgelöst)“, passt inhaltlich; aktueller Trend nicht belegt.

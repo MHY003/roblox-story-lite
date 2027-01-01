@@ -23,6 +23,10 @@ def mat(c,rauh=.6,sss=0,metall=0,licht=0,noise=0,alpha=1,skal=30):
 def rauch(c,dichte=.4,licht=.0):   # Kugel mit weichem Rand
     m=bpy.data.materials.new('rauch'); m.use_nodes=True; n=m.node_tree; I=n.nodes['Principled BSDF'].inputs; I['Base Color'].default_value=lin(c); I['Roughness'].default_value=1; I['Emission Color'].default_value=lin(c); I['Emission Strength'].default_value=licht
     l=n.nodes.new('ShaderNodeLayerWeight'); l.inputs[0].default_value=.5; a=n.nodes.new('ShaderNodeMath'); a.operation='SUBTRACT'; a.inputs[0].default_value=1; n.links.new(l.outputs['Facing'],a.inputs[1]); b=n.nodes.new('ShaderNodeMath'); b.operation='POWER'; b.inputs[1].default_value=2.2; n.links.new(a.outputs[0],b.inputs[0]); q=n.nodes.new('ShaderNodeMath'); q.operation='MULTIPLY'; q.inputs[1].default_value=dichte; n.links.new(b.outputs[0],q.inputs[0]); n.links.new(q.outputs[0],I['Alpha']); return m
+def wm(o):   # Weltlage direkt berechnet, ohne Blenders (manchmal veraltete) Auswertung
+    m=o.matrix_basis.copy()
+    while o.parent: o=o.parent; m=o.matrix_basis@m
+    return m
 AKT=[None]   # Kulisse, zu der neue Objekte gehören
 def neu(name,data,par=None,m=None):
     o=bpy.data.objects.new(name,data); AKT[0].objects.link(o)
@@ -157,7 +161,7 @@ class Figur:
             s.hand[i].location=h; s.hand[i].rotation_euler=R if R else (-r).to_track_quat('Z','Y').to_euler()
         for i,(F,R) in enumerate(((fl,flr),(fr,frr))):
             sg=(-1,1)[i]; a=K@V((sg*.13,0,.66)); f=V(F)+V((0,0,.09)); d=f-a; L=.66; q=math.sqrt(max(0,(L/2)**2-min(L/2,d.length/2)**2)); kn=(a+f)/2+V((sg*.1,-1,0)).normalized()*q*1.6; B=bogen(a,kn,f); setz(s.bein[i],B); s.kurz and setz(s.kurz[i],B[:5]); s.schuh[i].location=F; s.schuh[i].rotation_euler=(R,0,sg*.18)
-    def handw(s,i): bpy.context.view_layer.update(); return s.hand[i].matrix_world.translation.copy()
+    def handw(s,i): return wm(s.hand[i]).translation.copy()
 def lauf(t,f=1.8,w=.3):   # Laufzyklus: Fuß- und Handziele
     a=2*pi*f*t; F=lambda p:((0),-w*cos(p),max(0,-sin(p))*.17); l,r=F(a),F(a+pi)
     return dict(fl=(-.12,l[1],l[2]),fr=(.12,r[1],r[2]),flr=-.5*max(0,-sin(a)),frr=.5*max(0,sin(a)) *-1,hl=(-.36,-.05+w*cos(a)*.9,.85),hr=(.36,-.05-w*cos(a)*.9,.85),bob=abs(sin(a))*.045-.03,roll=.04*sin(a))
