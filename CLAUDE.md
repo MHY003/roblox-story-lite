@@ -3,7 +3,10 @@
 - **Einmal pro Video höflich zum Folgen einladen**, an einer passenden Stelle (meist beim offenen Ende): z. B. „Wenn du wissen möchtest, wie es weitergeht …“, „Wenn du Leo unterstützen willst …“. Freundlich, nie drängend.
 - Dopamin-Loop: Risiko + Frist, große Frage, Finte, Rehook. Klar gegliedert und nicht überstürzt.
 - **Offene und geschlossene Schleifen**: Eine Aussage macht stutzig („Warte, was?“), die Antwort kommt bald und wirft sofort die nächste Frage auf. Am Ende bleibt genau eine große Frage offen.
+- **Die ersten 3–5 Sekunden müssen fesseln**: sofort eine dramatische Ungerechtigkeit oder ein Schock, keine Vorstellung („Das ist Leo …“).
+- Dramatische Themen sind erwünscht: unfaire Arbeit, Betrug, narzisstische Familie usw.
 - Der Zuschauer soll mitmachen (A/B-Frage, verstecktes Detail, Zwickmühle).
+- **A/B-Frage**: nur die Frage stellen und „A oder B?“ sagen. Nie „…, das ist A. …, das ist B.“ vorlesen; was A und B bedeuten, steht auf den Karten (beide gleich zu Beginn der Frage zeigen).
 - Keine Schriften „Teil 1“/„Teil 2“ im Bild.
 - Stimmen natürlich und gefühlvoll (`"engine": "qwen"`), saubere deutsche Aussprache, alle Zeilen gleich laut.
 - Anleitung zur Technik: `toon/README.md`. Neueste Story als Vorlage nehmen.
