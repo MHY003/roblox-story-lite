@@ -21,6 +21,7 @@ const CAST = {
   dame: { skin: '#f3cdb2', shade: '#d9a486', sleeve: '#4d8fa3', pants: '#5a4a5e', shoe: '#6b3f35', brow: '#b9b4bb', lash: true, glasses: '#d2382f', old: true },
   richterin: { skin: '#f3cdb2', shade: '#d9a486', sleeve: '#26222e', pants: '#26222e', shoe: '#17141c', brow: '#b9b4bb', lash: true, glasses: '#d2382f', old: true },
   anwalt: { skin: '#d9a176', shade: '#b97f55', sleeve: '#7b8191', pants: '#5d6373', shoe: '#2a1d18', brow: '#1d1a22' },
+  richter: { skin: '#9a6444', shade: '#7c4d33', sleeve: '#26222e', pants: '#26222e', shoe: '#17141c', brow: '#a9a6b0', glasses: '#3a4a6a', old: true },
   mia: { skin: '#f3bd93', shade: '#d99a70', sleeve: '#f08fb0', pants: '#6a7fd0', shoe: '#fff', brow: '#4a2c1b', lash: true },
 }
 // Haare hinter dem Kopf
@@ -37,6 +38,7 @@ function hairFront(g, n) {
   if (n === 'helga') { shape(g, 'M-130,10 C-150,-90 -80,-158 4,-156 C88,-158 150,-90 130,10 C116,-50 74,-84 6,-100 C-60,-84 -112,-50 -130,10 Z', '#b5613c'); line(g, 'M-92,-66 C-60,-104 -20,-122 4,-126 M96,-62 C70,-98 40,-116 16,-124', '#d98a5f', 7) }
   if (n === 'opa') { for (const s of [-1, 1]) { g.save(); g.scale(s, 1); shape(g, 'M118,34 C150,20 158,-34 136,-70 C122,-84 108,-80 104,-66 C112,-50 104,-14 112,34 Z', '#eceaf0'); g.restore() } shape(g, 'M-132,-62 C-146,-136 -70,-172 4,-170 C88,-168 142,-130 134,-66 C90,-96 -80,-98 -132,-62 Z', '#6d7f5a'); shape(g, 'M-60,-88 C10,-104 110,-96 164,-58 C130,-50 60,-66 -10,-66 Z', '#566647'); line(g, 'M-70,-140 q50,-18 110,-10', '#8fa179', 7) }
   if (n === 'dame' || n === 'richterin') { shape(g, 'M-128,-8 C-146,-96 -84,-152 0,-150 C84,-152 146,-96 128,-8 C120,-50 96,-62 84,-78 C64,-56 34,-62 22,-86 C2,-60 -32,-60 -44,-82 C-66,-58 -104,-54 -128,-8 Z', '#eceaf0'); line(g, 'M-84,-104 q22,-24 48,-20 M20,-126 q30,-2 48,20', '#c4c0cc', 7) }
+  if (n === 'richter') { shape(g, 'M-128,4 C-146,-88 -98,-152 0,-154 C98,-152 146,-88 128,4 C116,-34 112,-62 90,-86 C40,-108 -40,-108 -90,-86 C-112,-62 -116,-34 -128,4 Z', '#b9b6c0'); line(g, 'M-74,-118 q34,-20 70,-20 M14,-138 q34,2 62,20', '#96929e', 7) }
   if (n === 'anwalt') { shape(g, 'M-128,4 C-150,-90 -104,-160 -10,-162 C84,-170 146,-104 128,4 C118,-30 114,-58 96,-82 C40,-100 -30,-98 -88,-74 C-108,-56 -118,-28 -128,4 Z', '#1d1a22'); line(g, 'M-70,-124 C-30,-144 30,-146 74,-122 M-84,-98 C-40,-120 40,-122 90,-100', '#4a4656', 7) }
   if (n === 'leo') {
     shape(g, 'M-126,-8 C-150,-92 -110,-150 -58,-158 C-52,-182 -18,-196 2,-184 C-2,-176 0,-170 6,-166 C50,-186 96,-160 110,-128 C140,-108 138,-40 124,-6 C116,-26 108,-44 96,-58 C84,-50 66,-52 52,-68 C36,-50 6,-48 -14,-66 C-34,-46 -62,-44 -78,-54 C-98,-44 -114,-28 -126,-8 Z', '#6b3f25')
@@ -111,7 +113,7 @@ function face(g, c, o) {
 const BODY = 'M-58,-338 C-84,-330 -94,-240 -88,-168 C-86,-140 -60,-128 0,-128 C60,-128 86,-140 88,-168 C94,-240 84,-330 58,-338 Z'
 function stern(g, x, y, r, w = 5) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; d += `${i ? 'L' : 'M'}${x + Math.cos(a) * q},${y + Math.sin(a) * q} ` } shape(g, d + 'Z', '#ffd034', w) }
 function body(g, n, c, kind) {
-  const p = P(BODY), base = { helga: '#7a5aa6', opa: '#f3ede0', leo: '#f3ede0', brandt: '#3b4468', sandra: '#f6e7ef', polizei: '#27467f', nadine: '#8c3f55', dame: '#4d8fa3', richterin: '#26222e', anwalt: '#7b8191', mia: '#f08fb0' }[n]
+  const p = P(BODY), base = { helga: '#7a5aa6', opa: '#f3ede0', leo: '#f3ede0', brandt: '#3b4468', sandra: '#f6e7ef', polizei: '#27467f', nadine: '#8c3f55', dame: '#4d8fa3', richterin: '#26222e', richter: '#26222e', anwalt: '#7b8191', mia: '#f08fb0' }[n]
   g.fillStyle = base; g.fill(p); g.save(); g.clip(p)
   if (n === 'leo' || n === 'sandra') { // Marktweste
     shape(g, 'M-110,-350 L-34,-350 C-40,-270 -30,-200 -24,-110 L-110,-110 Z', '#2f8f6b', 7); shape(g, 'M110,-350 L34,-350 C40,-270 30,-200 24,-110 L110,-110 Z', '#2f8f6b', 7)
@@ -130,7 +132,7 @@ function body(g, n, c, kind) {
   if (n === 'helga') { shape(g, 'M0,-322 L-52,-346 L-44,-296 Z M0,-322 L52,-346 L44,-296 Z', '#fbf3e4', 7); line(g, 'M0,-316 V-122', INK, 6); for (const y of [-270, -224, -178]) ell(g, 0, y, 7, 7, '#fbf3e4', 4); blume(g, 48, -262, 25) }
   if (n === 'opa') { for (const s of [-1, 1]) { g.save(); g.scale(s, 1); shape(g, 'M30,-350 L78,-340 L96,-120 L16,-120 Z', '#8a6a45', 7); g.restore() } shape(g, 'M0,-326 L-34,-344 L-30,-306 Z M0,-326 L34,-344 L30,-306 Z', '#b5402f', 5) }
   if (n === 'dame') { line(g, 'M0,-320 V-120', INK, 6); for (const y of [-250, -208, -166]) ell(g, 18, y, 8, 8, '#f2e3c6', 5); shape(g, 'M-70,-345 C-50,-292 50,-292 70,-345 L62,-318 C40,-272 -40,-272 -62,-318 Z', '#f2c14e', 7); shape(g, 'M-34,-296 L-52,-226 L-22,-232 L-14,-290 Z', '#f2c14e', 6) }
-  if (n === 'richterin') { line(g, 'M-52,-330 C-40,-250 -44,-190 -40,-120 M52,-330 C40,-250 44,-190 40,-120', '#4a4456', 8); shape(g, 'M-26,-338 L26,-338 L34,-250 L12,-262 L0,-240 L-12,-262 L-34,-250 Z', '#fbfaf5', 7); line(g, 'M0,-332 V-262', '#c9c4d2', 5) }
+  if (n === 'richterin' || n === 'richter') { line(g, 'M-52,-330 C-40,-250 -44,-190 -40,-120 M52,-330 C40,-250 44,-190 40,-120', '#4a4456', 8); shape(g, 'M-26,-338 L26,-338 L34,-250 L12,-262 L0,-240 L-12,-262 L-34,-250 Z', '#fbfaf5', 7); line(g, 'M0,-332 V-262', '#c9c4d2', 5) }
   if (n === 'anwalt') { shape(g, 'M-34,-350 L0,-214 L34,-350 Z', '#fbfaf5', 7); shape(g, 'M-11,-330 L11,-330 L7,-306 L15,-246 L0,-226 L-15,-246 L-7,-306 Z', '#6a4fa3', 6); line(g, 'M-36,-345 L-52,-290 L-34,-276 L0,-212 L34,-276 L52,-290 L36,-345 M0,-212 V-120', INK, 7) }
   if (n === 'nadine') { shape(g, 'M-34,-350 L0,-270 L34,-350 Z', '#fbf3ea', 6); line(g, 'M-36,-345 L-56,-292 L0,-262 L56,-292 L36,-345', INK, 7); line(g, 'M0,-262 V-120', INK, 6); for (const y of [-232, -196]) { ell(g, -20, y, 6, 6, '#f2c14e', 4); ell(g, 20, y, 6, 6, '#f2c14e', 4) } line(g, 'M-100,-166 H100', '#6c2c40', 14) }
   if (n === 'mia') { ell(g, 0, -236, 28, 28, '#ffd34d', 6); text(g, '★', 0, -234, 34, '#e2653b') }
