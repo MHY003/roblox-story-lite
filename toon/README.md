@@ -36,6 +36,7 @@ Stimmen (`voices`): für saubere Aussprache nur `de-*` nehmen. Wirklich verschie
 - Helfer (`stories/leo-helfer`): `style.musik: false` = nur Stimmen, ohne Musik und Effekte · `dunkel` / `hell` (Sekunde, ab der Licht angeht) · Karten nacht (`circle`) anzeige
 - Verrat (`stories/leo-verrat`): Figur richter · Karten mann (Kinderbild, `timer`) rueck (`wait`: Sekunden bis zum Umdrehen)
 - Haus (`stories/leo-haus`, eigene Geschichte): Figuren mutter nico vater (`band`: Armband) · Szenen fest einfahrt · Posen glas koffer · Karte familie (`circle`, `focus`) · `ring` mit Pose `watch` kreist das Handgelenk ein
+- Mutter (`stories/leo-mutter`, Fortsetzung von Haus): Figuren anna fremde · Szene friedhof (`efeu`: Sekunde, `trauer`) · `shot` stein
 - Szenen: strasse wohnung flughafen park park2 · Figur: nadine · Karten: ticket drawing choice
 
 Prüfen: `node toon/render.mjs <story> sheet` (ein Bild je Zeile) oder `... stills 3.5,7.2`.
