@@ -40,9 +40,9 @@
   {"tension": 2, "who": "erzaehler", "say": "Hier könnte alles gut sein. Aber plötzlich lässt Anna ihn los. Und ihre Hände zittern.", "shot": "anna", "gap": 0.6, "face": {"anna": "scared"}, "pose": {"anna": "heart"}},
   {"quiet": true, "deadline": {"off": true}, "who": "anna", "say": "Leo, wenn du lebst, wo ist dann dein Bruder?", "shot": "anna", "gap": 1.3, "face": {"anna": "scared"}, "pose": {"anna": "open"}},
   {"efeu": 1.0, "tension": 3, "who": "erzaehler", "say": "Leo schiebt den Efeu vom Grabstein. Da steht noch ein zweiter Name. Aber man erkennt nur den letzten Buchstaben. Ein O.", "shot": "stein", "gap": 0.9, "face": {"leo": "shock"}, "pose": {"leo": "reach"}},
-  {"quiet": true, "who": "anna", "say": "Du hattest einen Zwillingsbruder.", "shot": "anna", "gap": 1.4, "face": {"anna": "cry"}, "pose": {"anna": "heart"}},
-  {"tension": 3, "who": "erzaehler", "say": "Wer ist Leos Zwillingsbruder? Vielleicht hast du ihn schon längst gesehen. Schreib deinen Verdacht in die Kommentare.", "shot": "leo", "gap": 0.7, "face": {"leo": "shock"}, "pose": {"leo": "down"}},
-  {"tension": 1, "card": {"kind": "follow", "on": "folge"}, "who": "erzaehler", "say": "Und wenn du dabei sein möchtest, wenn Leo ihn findet, dann folge ihm gern.", "shot": "leo", "gap": 0.4, "face": {"leo": "worried"}, "pose": {"leo": "open"}},
-  {"look": "cam", "card": {"kind": "follow", "hold": true}, "who": "leo", "say": "Danke. Ohne dich wäre ich jetzt ganz allein.", "shot": "leo", "gap": 1.6, "face": {"leo": "happy"}, "pose": {"leo": "heart"}}
+  {"efeu": -9, "quiet": true, "who": "anna", "say": "Du hattest einen Zwillingsbruder.", "shot": "anna", "gap": 1.4, "face": {"anna": "cry"}, "pose": {"anna": "heart"}},
+  {"efeu": -9, "tension": 3, "who": "erzaehler", "say": "Wer ist Leos Zwillingsbruder? Vielleicht hast du ihn schon längst gesehen. Schreib deinen Verdacht in die Kommentare.", "shot": "leo", "gap": 0.7, "face": {"leo": "shock"}, "pose": {"leo": "down"}},
+  {"efeu": -9, "tension": 1, "card": {"kind": "follow", "on": "folge"}, "who": "erzaehler", "say": "Und wenn du dabei sein möchtest, wenn Leo ihn findet, dann folge ihm gern.", "shot": "leo", "gap": 0.4, "face": {"leo": "worried"}, "pose": {"leo": "open"}},
+  {"efeu": -9, "look": "cam", "card": {"kind": "follow", "hold": true}, "who": "leo", "say": "Danke. Ohne dich wäre ich jetzt ganz allein.", "shot": "leo", "gap": 1.6, "face": {"leo": "happy"}, "pose": {"leo": "heart"}}
  ]
 }
