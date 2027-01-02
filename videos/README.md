@@ -165,3 +165,8 @@ Geräusche: `fertig(abstand=15,spitze=10)` hält sie im Mittel mindestens 15 dB 
 - Strafe: 4.000 $ gefordert, nach Einspruch 1.500 $; daher „soll zahlen“. Stuhl heute im National Air and Space Museum. Stromausfall war tagsüber, im Film zur Verdeutlichung abends.
 - Bewusst weggelassen: sein Tod 1993.
 - Sound: „Major Tom (Völlig losgelöst)“, passt inhaltlich; aktueller Trend nicht belegt.
+
+## Fakten: Zitronensaft-Räuber (nur über Websuche geprüft)
+- 6.1.1995, zwei Banken im Raum Pittsburgh ohne Maske, Zitronensaft im Gesicht; Polaroid-Test ohne Gesicht auf dem Bild; im April nach TV-Bericht binnen rund einer Stunde verhaftet; „But I wore the juice“; 24½ Jahre Haft; Aufhänger der Dunning-Kruger-Studie (1999). Quelle: https://en.wikipedia.org/wiki/1995_Greater_Pittsburgh_bank_robberies
+- Vereinfacht: Er war nicht allein (Komplize, wenige Tage später gefasst, 5 Jahre); die Überfälle waren bewaffnet, im Film bewusst ohne Waffe. Der echte Name fällt im Film absichtlich nicht, die Figur ist frei erfunden gezeichnet. „Danebengeknipst“ ist nur die Vermutung der Ermittler („wohl“).
+- Sound: „panzerknacker.wav“ (LENNSKO) passt inhaltlich, TikTok-Trend nicht belegt.
