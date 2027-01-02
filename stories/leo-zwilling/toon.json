@@ -16,7 +16,7 @@
   {"efeu": -9, "who": "leo", "say": "Ein O am Ende. Das ist Nico!", "shot": "leo", "gap": 0.6, "face": {"leo": "shock"}, "pose": {"leo": "finger"}},
   {"scene": "fest", "clock": "20:41", "place": "VERAS HAUS", "cast": ["leo", "nico"], "tension": 3, "who": "erzaehler", "say": "Sofort fährt er zurück zu dem Haus, aus dem er heute rausgeworfen wurde.", "shot": "two", "gap": 0.4, "face": {"leo": "angry", "nico": "shock"}, "pose": {"leo": "down", "nico": "down"}},
   {"who": "leo", "say": "Sag mir die Wahrheit, Nico. Bist du mein Zwillingsbruder?", "shot": "leo", "gap": 0.5, "face": {"leo": "angry"}, "pose": {"leo": "point"}},
-  {"quiet": true, "card": {"kind": "choice", "a": "JA", "b": "NEIN", "onA": "Schau", "onB": "dir", "timer": 3}, "who": "erzaehler", "say": "Schau dir Nico genau an. Ist er Leos Zwilling? A oder B?", "shot": "nico", "gap": 3.5, "face": {"nico": "worried"}, "pose": {"nico": "down"}},
+  {"quiet": true, "card": {"kind": "choice", "a": "JA", "b": "NEIN", "onA": "Schau", "onB": "dir", "timer": 3}, "who": "erzaehler", "say": "Schau dir Nico genau an. Ist das Leos Zwilling? A oder B?", "shot": "nico", "gap": 3.5, "face": {"nico": "worried"}, "pose": {"nico": "down"}},
   {"card": {"kind": "choice", "a": "JA", "b": "NEIN", "win": "B", "on": "nicht"}, "who": "erzaehler", "say": "Keine Sommersprossen. Kein Wirbel im Haar. Nico ist es nicht.", "shot": "nico", "gap": 0.6, "face": {"nico": "smug"}, "pose": {"nico": "cross"}},
   {"quiet": true, "who": "nico", "say": "Ich? Niemals. Aber ich weiß, wer es ist. Und du bezahlst ihn seit zehn Jahren.", "shot": "nico", "gap": 1.0, "face": {"nico": "smug"}, "pose": {"nico": "open"}},
   {"who": "leo", "say": "Was mache ich?", "shot": "leo", "gap": 0.5, "face": {"leo": "shock"}, "pose": {"leo": "open"}},
@@ -39,7 +39,7 @@
   {"look": "cam", "tension": 1, "who": "leo", "say": "Was? Jetzt? Das ist doch nicht euer Ernst!", "shot": "leo", "gap": 0.6, "face": {"leo": "angry"}, "pose": {"leo": "hands"}},
   {"look": "cam", "card": {"kind": "follow", "on": "folgen"}, "who": "erzaehler", "say": "Du musst Leo natürlich nicht folgen. Du kannst auch einfach nie erfahren, wer auf dieser Liste steht. Ganz ohne Druck.", "shot": "leo", "gap": 0.7, "face": {"leo": "think"}, "pose": {"leo": "cross"}},
   {"look": "cam", "zoom": true, "quiet": true, "card": {"kind": "follow", "hold": true}, "who": "leo", "say": "Ich sage ja gar nichts. Ich schaue dich nur an.", "shot": "leo", "gap": 2.0, "face": {"leo": "sad"}, "pose": {"leo": "heart"}},
-  {"look": "cam", "quiet": true, "card": {"kind": "choice", "a": "JA", "b": "NATÜRLICH", "onA": "Also", "onB": "folgst", "timer": 3}, "who": "erzaehler", "say": "Also, folgst du Leo? A oder B?", "shot": "leo", "gap": 3.3, "face": {"leo": "worried"}, "pose": {"leo": "open"}},
+  {"look": "cam", "quiet": true, "card": {"kind": "choice", "a": "JA", "b": "NATÜRLICH", "onA": "Und", "onB": "folgst", "timer": 3}, "who": "erzaehler", "say": "Und? Folgst du Leo? A oder B?", "shot": "leo", "gap": 3.3, "face": {"leo": "worried"}, "pose": {"leo": "open"}},
   {"look": "cam", "tension": 0, "card": {"kind": "follow", "hold": true}, "who": "leo", "say": "Sehr gute Wahl. Bis gleich!", "shot": "leo", "gap": 1.4, "face": {"leo": "happy"}, "pose": {"leo": "cheer"}}
  ]
 }
