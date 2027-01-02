@@ -61,6 +61,8 @@ function frameAt(t) {
   if (l.ring && u > .7) { g.strokeStyle = '#ff4338'; g.lineWidth = 10; g.beginPath(); g.ellipse(solo.x + solo.dir * 78 * solo.s, GROUND - 316 * solo.s, 74, 66, 0, -1.5, -1.5 + 6.6 * ease((u - .7) / .25)); g.stroke() }
   g.restore()
   if (l.dunkel) { const a = l.hell !== undefined ? 1 - ease((u - l.hell) / .5) : 1; g.fillStyle = `rgba(8,10,34,${.62 * a})`; g.fillRect(0, 0, 1080, 1920) }
+  if (l.stopp && t > l.t0 + .05) { // Standbild: entfärbt, Pause-Zeichen
+    g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, 1080, 1920); g.restore(); g.fillStyle = '#0a0a1455'; g.fillRect(0, 0, 1080, 1920); const q = outBack((u - .05) / .3); g.save(); g.translate(540, 470); g.scale(q, q); ell(g, 0, 0, 170, 170, '#c8322a', 16); for (const x of [-72, 22]) rr(g, x, -78, 50, 156, 12, '#fff', 0); g.restore() }
   // Spannung: dunkler/roter Rand; ruhige Momente dunkeln leicht ab
   const v = g.createRadialGradient(540, 900, 560, 540, 960, 1180), a = l.quiet ? .5 : l.tension >= 4 ? .42 + .1 * Math.sin(t * 7) : .16; v.addColorStop(0, '#0000'); v.addColorStop(1, l.tension >= 4 && !l.quiet ? `rgba(130,10,10,${a * .75})` : `rgba(15,10,30,${a})`); g.fillStyle = v; g.fillRect(0, 0, 1080, 1920)
   g.lineCap = g.lineJoin = 'round'
@@ -70,4 +72,19 @@ function frameAt(t) {
   if (l.card?.timer && t > l.t1 + .1 && t < l.end) { // Mitmach-Pause: 3, 2, 1
     const T = l.card.timer, e = (t - l.t1 - .1) / (l.end - l.t1 - .1), n = Math.max(1, Math.ceil(T * (1 - e))), f = (T * e) % 1; g.save(); g.translate(540, 1452); const q = 1 + .18 * (1 - ease(f * 3)); g.scale(q, q); ell(g, 0, 0, 86, 86, '#17141c', 0); g.strokeStyle = '#ffd034'; g.lineWidth = 14; g.beginPath(); g.arc(0, 0, 74, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - e)); g.stroke(); text(g, String(n), 0, 6, 92, '#fff'); g.restore() }
   drawCaption(g, l, t); hud(g, t, i)
+  const cv = PL.style?.cover; if (cv && t < cv.dur) { const q = clamp((t - cv.dur + .28) / .28), e = q * q; G.save(); G.globalAlpha = 1 - e; G.translate(540, 960); G.scale(1 + .5 * e, 1 + .5 * e); G.translate(-540, -960); G.drawImage(COVER ||= coverBild(cv), 0, 0); G.restore() }
+}
+
+// Titelbild, das schon im ersten Bild des Videos steht (style.cover: { dur, zeilen, unten }); Wichtiges liegt zwischen y 260 und 1660, damit es im Profilraster nicht abgeschnitten wird
+let COVER
+function coverBild(cv) {
+  const mk = () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d'); g.lineCap = g.lineJoin = 'round'; return [c, g] }, [C, g] = mk()
+  const naht = 'M560,-20 L520,300 L575,520 L515,760 L572,960 L512,1180 L570,1400 L520,1640 L560,1940', links = P(naht + ' L-20,1940 L-20,-20 Z'), rechts = P(naht + ' L1100,1940 L1100,-20 Z')
+  const seite = (clip, a, b, ray, name, f) => { const [S, h] = mk(); h.clip(clip); const bg = h.createRadialGradient(540, 1080, 60, 540, 1080, 1150); bg.addColorStop(0, a); bg.addColorStop(1, b); h.fillStyle = bg; h.fillRect(0, 0, 1080, 1920); h.save(); h.translate(540, 1080); h.fillStyle = ray; for (let i = 0; i < 16; i++) { h.rotate(Math.PI / 8); h.beginPath(); h.moveTo(0, 0); h.lineTo(-170, -1700); h.lineTo(170, -1700); h.fill() } h.restore()
+    const [F, q] = mk(), [W, w] = mk(); drawChar(q, { name, x: 540, y: 2480, s: 2.85, dir: 1, f: FACES[f], pose: ['down', 'down', 1], mouth: 0, blink: 0, look: [0, 0], t: 1.2, talk: 0 }); for (let i = 0; i < 48; i++) w.drawImage(F, Math.cos(i * Math.PI / 24) * 16, Math.sin(i * Math.PI / 24) * 16); w.globalCompositeOperation = 'source-in'; w.fillStyle = '#fff'; w.fillRect(0, 0, 1080, 1920); h.drawImage(W, 0, 0); h.drawImage(F, 0, 0); g.drawImage(S, 0, 0) }
+  seite(links, '#ffe27a', '#f2901c', '#ffffff30', cv.links, cv.fl); seite(rechts, '#6a3f8f', '#1a1533', '#ffffff12', cv.rechts, cv.fr); line(g, naht, INK, 34); line(g, naht, '#fff', 14)
+  const gr = g.createLinearGradient(0, 200, 0, 720); gr.addColorStop(0, '#0a0814cc'); gr.addColorStop(.75, '#0a081499'); gr.addColorStop(1, '#0a081400'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 720)
+  cv.zeilen.forEach((z, i) => { let s = i ? 190 : 120; g.font = `800 ${s}px Poppins`; s = Math.min(s, s * 960 / g.measureText(z).width); g.font = `800 ${s}px Poppins`; g.textAlign = 'center'; g.textBaseline = 'middle'; const y = [330, 490][i]; g.strokeStyle = INK; g.lineWidth = 40; g.strokeText(z, 540, y); g.fillStyle = i ? '#ffd034' : '#fff'; g.fillText(z, 540, y) })
+  if (cv.unten) { g.font = '800 62px Poppins'; const w = g.measureText(cv.unten).width + 90; g.save(); g.translate(540, 1590); g.rotate(-.03); rr(g, -w / 2, -62, w, 124, 26, '#c8322a', 12); text(g, cv.unten, 0, 4, 62, '#fff'); g.restore() }
+  return C
 }
