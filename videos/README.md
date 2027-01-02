@@ -179,3 +179,5 @@ Name aus „irre“ und „wahr“, Handle @irrwahr (am 2.1.2027 auf TikTok kein
 - August 2012, Eldgjá, Island: umgezogen und frisch gemacht, nicht wiedererkannt, vom Busfahrer vermisst gemeldet, Beschreibung rund 160 cm, dunkle Kleidung; sie erkannte sich darin nicht und suchte mit; rund 50 Leute zu Fuß und mit Fahrzeugen; gegen 3 Uhr nachts fiel es auf. Quellen: mentalfloss.com/article/655153, nbcnews.com (flna974158), grough.co.uk 29.8.2012, npr.org 29.8.2012
 - Hubschrauber der Küstenwache: je nach Quelle vorbereitet oder durch Nebel verzögert, daher „startklar gemacht“.
 - Erfunden oder ausgeschmückt: Steckbrief mit Foto, Schaf, „Moment mal“-Satz, die Scham. Herkunft der Frau bewusst weggelassen.
+- Sound-Vorschlag: „Clumsy Situations“ (Eitan Epstein Music), Evergreen, kein belegter aktueller Trend.
+- Rechenzeit hängt stark vom Rechner ab: Ohne bf16-Befehle Stimme mit `STAPEL=3` starten (rund 2 Minuten je Dreiergruppe, allein laufen lassen), Film 20 bis 30 statt 10 Minuten.
