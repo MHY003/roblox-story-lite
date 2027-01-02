@@ -21,10 +21,11 @@ json.dump(G,open('voice/story-gruppen.json','w'),ensure_ascii=False)
 os.makedirs('voice/st',exist_ok=True); torch.set_num_threads(4); key=lambda g,k:f'voice/st/{g}-{k}'
 todo=[(g,k) for k in range(K) for g in range(len(G)) if not (os.path.exists(key(g,k)+'.txt') and open(key(g,k)+'.txt').read()==' '.join(G[g]))]
 if todo:
-    m=Qwen3TTSModel.from_pretrained(os.environ['MODEL'],device_map='cpu',dtype=torch.bfloat16)
+    m=Qwen3TTSModel.from_pretrained(os.environ['MODEL'],device_map='cpu',dtype=torch.bfloat16 if re.search('avx512_bf16|amx_bf16',open('/proc/cpuinfo').read()) else torch.float32)   # ohne bf16-Befehle ist bfloat16 zigfach langsamer
     ref=m.create_voice_clone_prompt(ref_audio=E+'/stimmen/erzaehler.flac',ref_text=open(E+'/stimmen/erzaehler.txt').read().strip())
-    for i in range(0,len(todo),9):
-        b=todo[i:i+9]; torch.manual_seed(int(os.environ.get("SAAT",40))+b[0][1]*7+i); t=time.time()
+    ST=int(os.environ.get('STAPEL',9))   # ohne bf16 braucht es doppelt so viel Speicher: STAPEL=3
+    for i in range(0,len(todo),ST):
+        b=todo[i:i+ST]; torch.manual_seed(int(os.environ.get("SAAT",40))+b[0][1]*7+i); t=time.time()
         ws,sr=m.generate_voice_clone(text=[' '.join(map(sp,G[g])) for g,k in b],language=['German']*len(b),voice_clone_prompt=ref*len(b),max_new_tokens=260)
         for (g,k),w in zip(b,ws): sf.write(key(g,k)+'.wav',np.asarray(w,np.float32),sr); open(key(g,k)+'.txt','w').write(' '.join(G[g]))
         print('Stapel',i,round(time.time()-t),'s',flush=True)
