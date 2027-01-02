@@ -170,3 +170,12 @@ Geräusche: `fertig(abstand=15,spitze=10)` hält sie im Mittel mindestens 15 dB 
 - 6.1.1995, zwei Banken im Raum Pittsburgh ohne Maske, Zitronensaft im Gesicht; Polaroid-Test ohne Gesicht auf dem Bild; im April nach TV-Bericht binnen rund einer Stunde verhaftet; „But I wore the juice“; 24½ Jahre Haft; Aufhänger der Dunning-Kruger-Studie (1999). Quelle: https://en.wikipedia.org/wiki/1995_Greater_Pittsburgh_bank_robberies
 - Vereinfacht: Er war nicht allein (Komplize, wenige Tage später gefasst, 5 Jahre); die Überfälle waren bewaffnet, im Film bewusst ohne Waffe. Der echte Name fällt im Film absichtlich nicht, die Figur ist frei erfunden gezeichnet. „Danebengeknipst“ ist nur die Vermutung der Ermittler („wohl“).
 - Sound: „panzerknacker.wav“ (LENNSKO) passt inhaltlich, TikTok-Trend nicht belegt.
+
+## Kanal „Irrwahr“ (ab `selbstsuche`)
+Name aus „irre“ und „wahr“, Handle @irrwahr (am 2.1.2027 auf TikTok kein Profil gefunden; @echtpassiert ist vergeben). Serienschild: `overlay.json` → `serie`: `[[satz,wort],[satz,wort],"IRRWAHR · FOLGE 7"]`, am Ende „NÄCHSTE FOLGE“ mit konkretem Ausblick. Gezählt werden die 3D-Trickfilme (malloy = 1). Cover unten: „Irrwahr · Folge N“. Profilfoto: `kanal/profilfoto.png` (`PROFIL=1 … szenen.py cover`, dann `engine/profil.py`), Markenfarben Violett und Gelb.
+**Folge 8 ist versprochen:** Jack, der Pavian im Stellwerk (Südafrika, 1880er, rund neun Jahre, angeblich nie ein Fehler). Figur `AF`, Lok, Signal und Hebel stehen schon in `selbstsuche/szenen.py`. Quelle: https://en.wikipedia.org/wiki/Jack_(baboon)
+
+## Fakten: Die Frau, die sich selbst suchte (nur über Websuche geprüft)
+- August 2012, Eldgjá, Island: umgezogen und frisch gemacht, nicht wiedererkannt, vom Busfahrer vermisst gemeldet, Beschreibung rund 160 cm, dunkle Kleidung; sie erkannte sich darin nicht und suchte mit; rund 50 Leute zu Fuß und mit Fahrzeugen; gegen 3 Uhr nachts fiel es auf. Quellen: mentalfloss.com/article/655153, nbcnews.com (flna974158), grough.co.uk 29.8.2012, npr.org 29.8.2012
+- Hubschrauber der Küstenwache: je nach Quelle vorbereitet oder durch Nebel verzögert, daher „startklar gemacht“.
+- Erfunden oder ausgeschmückt: Steckbrief mit Foto, Schaf, „Moment mal“-Satz, die Scham. Herkunft der Frau bewusst weggelassen.

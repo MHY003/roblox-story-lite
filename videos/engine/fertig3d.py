@@ -15,6 +15,7 @@ for s in WO:
     cap.append(g)
 cap=[(g[0][1]-.04,' '.join(x for x,_ in g)) for g in cap]; cap=[(a,b,x) for (a,x),b in zip(cap,[c[0] for c in cap[1:]]+[D])]
 VS=[(WO[i-1][0][1]-.05,x) for i,x in J.get('versuche',[])]; UE=[WO[i-1][j][1]+.12 for i,j in J.get('ueberlebt',[])]; FA=[(WO[a-1][b][1]-.05,WO[c-1][e][1]+.1,x,k) for (a,b),(c,e),x,k in J.get('fragen',[])]   # offene Frage: von, gelöst ab, Text, Art (0 bleibt offen, 1 gelöst, 2 nein); ENDE=WO[min(len(WO),J.get('ende',13))-1][0][1]-.1
+SE=[(max(0,WO[a-1][b][1]-.05),WO[c-1][d][1],x) for (a,b),(c,d),x in J.get('serie',[])]
 FO=[s['t'] for s in SCH if s['n'] in J['folgen']]; C={}; FREI=[(s['t'],s['e']) for s in SCH if s['n'] in J.get('frei',[])]
 def bild_(k,fn):
     if k not in C: C[k]=np.array(fn()).astype(np.float32)[...,[2,1,0,3]]
@@ -30,6 +31,8 @@ def frage(t,k):   # Schild mit offener Frage, k: 0 offen, 1 gelöst, 2 nein
     if k==1: d.line([(50,74),(69,95),(101,52)],fill=c,width=15,joint='curve')
     if k==2: [d.line(z,fill=c,width=15) for z in([(55,53),(95,93)],[(95,53),(55,93)])]
     return im
+def serie(t):
+    f=ImageFont.truetype(FT,66); w=int(f.getlength(t))+100; im=Image.new('RGBA',(w+20,150),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((10,18,w+10,142),34,fill=(0,0,0,120)); d.rounded_rectangle((10,8,w+10,132),34,fill=(255,206,46,255),outline=(24,20,40,255),width=8); d.text((w/2+10,70),t,font=f,anchor='mm',fill=(24,20,40,255)); return im
 def punkte(n,neu):
     im=Image.new('RGBA',(620,100),(0,0,0,0)); d=ImageDraw.Draw(im)
     for i in range(7):
@@ -53,6 +56,8 @@ def frame(i):
         for z in UE:
             v=t-z
             if 0<=v<min(.95,max(.3,min([a for a,_ in FREI if a>z] or [99])-z)): q=min(1,v/.12); lege(fr,bild_('st',stempel),W/2,505,(1+1.6*(1-q)**2)*(1 if v<.8 else max(.05,1-(v-.8)/.15)),7)
+    for j,(a,z,x) in enumerate(SE):   # Serien-Aufkleber (Kanalname, Folge, Ausblick)
+        if a<=t<z: u=t-a; q=bild_(('serie',x),lambda:serie(x)); lege(fr,q,W/2,245,(1+.5*math.exp(-u*11)*math.cos(u*20))*max(.05,min(1,(z-t)/.12)),-1.5)
     for a,b_,x in cap:
         if a<=t<b_: q=min(1,(t-a)/.1); lege(fr,A.schrift(x.upper().rstrip('.,:'),any(k in x for k in J['gelb'])),W/2,1400,1+.28*(1-q)**2,0)
     for a in FO:
